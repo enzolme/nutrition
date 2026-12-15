@@ -221,9 +221,24 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <p class="note">Repères : potassium 3 500 mg/jour minimum (EFSA, OMS), objectif réglé à 4 500 mg ; sel sous 5 g/jour (OMS) ; rapport potassium/sodium : moins de 1 mauvais, 1 à 1,75 moyen, 1,75 à 2,5 bon, 2,5 et plus très bon. Eau : 3,5 L de boissons, plus 0,5 à 0,75 L par heure de sport intense. Aliments de base : moyennes USDA et Ciqual. Produits scannés : Open Food Facts.</p>
   </details>
 
+  <details id="sydet">
+    <summary>Synchronisation Mac ↔ téléphone</summary>
+    <div id="syout">
+      <p class="note" style="margin-top:0">Connecte-toi avec le même compte sur chaque appareil : tout ce que tu enregistres apparaît partout. Première fois : « Créer mon compte ».</p>
+      <input id="syem" type="email" autocomplete="username" placeholder="E-mail" style="width:100%;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;background:var(--bg);font-size:16px">
+      <input id="sypw" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" style="width:100%;margin-top:8px;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;background:var(--bg);font-size:16px">
+      <div class="brow"><button id="syin" class="pri">Se connecter</button><button id="syup">Créer mon compte</button></div>
+    </div>
+    <div id="syin2" hidden>
+      <p class="note" style="margin-top:0" id="syme"></p>
+      <div class="brow"><button id="synow" class="pri">Synchroniser maintenant</button><button id="syout2">Se déconnecter</button></div>
+    </div>
+    <div class="msg" id="symsg"></div>
+  </details>
+
   <details>
     <summary>Sauvegarde et export</summary>
-    <p class="note" style="margin-top:0">Tes données restent sur cet appareil. Pour les passer sur un autre appareil, exporte une sauvegarde ici puis importe-la là-bas.</p>
+    <p class="note" style="margin-top:0">Copie de secours de tes données, ou import depuis l'ancienne app.</p>
     <div class="brow"><button id="bkx">Exporter la sauvegarde</button><button id="bki">Importer une sauvegarde</button></div>
     <input type="file" id="bkf" accept="application/json,.json" hidden>
     <textarea id="bkt" placeholder="Colle ici la sauvegarde copiée depuis l'ancienne app" style="width:100%;height:90px;margin-top:10px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);font-size:14px"></textarea>
@@ -271,7 +286,7 @@ const fold=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 /* ---------- Stockage local ---------- */
 const P="nt:";
 const get=k=>{try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}};
-const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){$("msg").textContent="Mémoire pleine : exporte une sauvegarde."}};
+const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v));SY.dirty(P+k)}catch(e){$("msg").textContent="Mémoire pleine : exporte une sauvegarde."}};
 
 function totals(en=entries){const t={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};for(const e of en)for(const[k]of F)t[k]+=(+(e.v&&e.v[k])||0)*(+e.g||0)/100;return t}
 function render(){
@@ -430,7 +445,7 @@ function importText(txt){
       else localStorage.setItem(k,o.data[k]);days++}
     else if(k===P+"foods"){const cur=get("foods"),inc=JSON.parse(o.data[k]),m=new Map();for(const f of[...((inc&&inc.items)||[]),...((cur&&cur.items)||[])])m.set(String(f.n).toLowerCase(),f);localStorage.setItem(k,JSON.stringify({items:[...m.values()].slice(-400)}))}
     else localStorage.setItem(k,o.data[k]);n++}
-  init();return days;
+  init();SY.dirtyAll();return days;
 }
 $("bkf").onchange=async()=>{const f=$("bkf").files[0];$("bkf").value="";if(!f)return;
   try{const d=importText(await f.text());bmsg("Sauvegarde importée : "+d+" jour(s).")}catch(e){bmsg("Ce fichier n'est pas une sauvegarde de l'app.")}};
@@ -447,6 +462,67 @@ $("xbtn").onclick=()=>{
   download("nutrition_"+iso(now)+".csv",rows.join("\n")+"\n","text/csv");bmsg(filled+" jour(s) exporté(s).");
 };
 
+
+/* ---------- Synchronisation (Supabase) ---------- */
+const SY=(()=>{
+  const URL_="https://gwovfllaajfdhvhlmebo.supabase.co",KEY="sb_publishable_R6LCI35pz2_igutOEZ3-Ig_JGvslAkG";
+  const ls=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage.getItem("ntsync:"+k))}catch(e){return null}}if(v===null)localStorage.removeItem("ntsync:"+k);else localStorage.setItem("ntsync:"+k,JSON.stringify(v))};
+  let sess=ls("sess"),busy=false,timer=null,again=false;
+  const msg=t=>{$("symsg").textContent=t||""};
+  const hdr=(tok)=>({"apikey":KEY,"Authorization":"Bearer "+(tok||KEY),"Content-Type":"application/json"});
+  async function auth(path,body){const r=await fetch(URL_+"/auth/v1/"+path,{method:"POST",headers:hdr(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||("Erreur "+r.status));return j}
+  function keep(j){if(!j.access_token)throw new Error("Compte créé : confirme ton e-mail puis connecte-toi.");sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user.id,email:j.user.email};ls("sess",sess)}
+  async function token(){if(!sess)throw new Error("off");if(Date.now()>sess.exp){try{keep(await auth("token?grant_type=refresh_token",{refresh_token:sess.rt}))}catch(e){if(navigator.onLine){sess=null;ls("sess",null);ui();throw new Error("Session expirée : reconnecte-toi.")}throw e}}return sess.at}
+  async function api(path,opt={}){const t=await token();const r=await fetch(URL_+"/rest/v1/"+path,{...opt,headers:{...hdr(t),...(opt.headers||{})}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||("Erreur "+r.status))}return r.status===204?null:r.json().catch(()=>null)}
+  const dirtyMap=()=>ls("dirty")||{};
+  function dirty(k){const d=dirtyMap();d[k]=Date.now();ls("dirty",d);schedule(1500)}
+  function dirtyAll(){const d=dirtyMap();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))d[k]=Date.now()}ls("dirty",d);schedule(500)}
+  function schedule(ms){if(!sess)return;clearTimeout(timer);timer=setTimeout(run,ms)}
+  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);return out}
+  function mergeFoods(a,b){const m=new Map();for(const f of[...((b&&b.items)||[]),...((a&&a.items)||[])])m.set(String(f.n).toLowerCase(),f);return{items:[...m.values()].slice(-400)}}
+  async function run(){
+    if(!sess)return;if(busy){again=true;return}busy=true;msg("Synchronisation…");
+    try{
+      const first=!ls("done");const seen=ls("seen")||{};let d=dirtyMap();let changed=false;
+      const list=await api("kv?select=key,updated_at");
+      const need=list.filter(r=>seen[r.key]!==r.updated_at).map(r=>r.key);
+      for(let i=0;i<need.length;i+=80){const part=need.slice(i,i+80);
+        const rows=await api("kv?select=key,value,updated_at&key=in."+encodeURIComponent("("+part.map(k=>'"'+k.replace(/"/g,'\\"')+'"').join(",")+")"));
+        for(const r of rows){const k=r.key,localRaw=localStorage.getItem(k),local=localRaw?JSON.parse(localRaw):null;
+          if(local&&(d[k]||first)){ // les deux ont changé : on fusionne
+            let m=null;if(k.startsWith(P+"day-"))m=mergeDay(local,r.value);else if(k===P+"foods")m=mergeFoods(local,r.value);
+            if(m){localStorage.setItem(k,JSON.stringify(m));d[k]=Date.now();changed=true}
+            else if(first){localStorage.setItem(k,JSON.stringify(r.value));delete d[k];changed=true}
+          }else{localStorage.setItem(k,JSON.stringify(r.value));changed=true}
+          seen[k]=r.updated_at}}
+      if(first){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P)&&!list.some(r=>r.key===k))d[k]=Date.now()}}
+      ls("dirty",d);ls("seen",seen);
+      if(changed)init();
+      const keys=Object.keys(d);
+      for(let i=0;i<keys.length;i+=100){const part=keys.slice(i,i+100),now=new Date().toISOString();
+        const body=part.map(k=>{const v=localStorage.getItem(k);return v==null?null:{user_id:sess.uid,key:k,value:JSON.parse(v),updated_at:now}}).filter(Boolean);
+        const back=body.length?await api("kv?on_conflict=user_id,key&select=key,updated_at",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify(body)}):[];
+        const cur=dirtyMap();for(const k of part)if(cur[k]===d[k])delete cur[k];ls("dirty",cur);
+        for(const r of back||[])seen[r.key]=r.updated_at;ls("seen",seen)}
+      ls("done",true);ls("last",Date.now());msg("");ui();
+    }catch(e){msg(navigator.onLine?("Synchro impossible : "+e.message):"Hors ligne : tes ajouts seront envoyés dès le retour du réseau.")}
+    finally{busy=false;if(again){again=false;schedule(300)}}
+  }
+  function ui(){const on=!!sess;$("syout").hidden=on;$("syin2").hidden=!on;
+    if(on){const l=ls("last");$("syme").textContent="Connecté : "+sess.email+(l?" · dernière synchro "+new Date(l).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}):"")}}
+  async function login(up){const em=$("syem").value.trim(),pw=$("sypw").value;if(!em||pw.length<6){msg("Entre ton e-mail et un mot de passe de 6 caractères minimum.");return}
+    msg(up?"Création du compte…":"Connexion…");
+    try{keep(await auth(up?"signup":"token?grant_type=password",{email:em,password:pw}));$("sypw").value="";ls("done",null);ls("seen",null);ui();await run();if(sess)msg("C'est bon : cet appareil est synchronisé.")}
+    catch(e){const m=e.message||"";msg(/invalid login/i.test(m)?"E-mail ou mot de passe incorrect.":/already registered/i.test(m)?"Ce compte existe déjà : clique sur « Se connecter ».":m)}}
+  $("syin").onclick=()=>login(false);$("syup").onclick=()=>login(true);
+  $("synow").onclick=()=>run();
+  $("syout2").onclick=()=>{sess=null;["sess","seen","done","last"].forEach(k=>ls(k,null));ui();msg("Déconnecté. Tes données restent sur cet appareil.")};
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(200)});
+  addEventListener("online",()=>schedule(200));
+  setInterval(()=>{if(!document.hidden)schedule(0)},60000);
+  return{dirty,dirtyAll,ui,run,start(){ui();if(sess)schedule(100)}};
+})();
+
 /* ---------- Démarrage ---------- */
 function init(){
   const s=get("settings");if(s&&s.goals)goals={...goals,...s.goals};
@@ -456,6 +532,7 @@ function init(){
 $("bk").innerHTML=[[3,7,0,6,"a",7],[11,9,-2.5,8,"b",8],[6,8,-5,4.5,"a",6],[12,6.5,-1.2,9,"b",7],[4,10,-7,5.5,"b",9],[10,7.5,-4,7,"a",5],[7,8.5,-6.2,6.5,"a",6]].map(([t,d,dl,s,c,z])=>`<span class="pc ${c}" style="top:${t}px;--d:${d}s;--dl:${dl}s;--s:${s}s;--z:${z}px"></span>`).join("");
 init();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(new Date())!==iso(day)&&!entries.length){day=new Date();loadDay()}});
+SY.start();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
