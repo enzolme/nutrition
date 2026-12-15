@@ -244,6 +244,7 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <textarea id="bkt" placeholder="Colle ici la sauvegarde copiée depuis l'ancienne app" style="width:100%;height:90px;margin-top:10px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);font-size:14px"></textarea>
     <button id="bkp" class="pri" style="width:100%;margin-top:8px">Importer le texte collé</button>
     <div class="brow"><select id="xper" aria-label="Période" style="flex:1;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;background:var(--bg)"><option value="30">30 derniers jours</option><option value="90" selected>90 derniers jours</option><option value="180">180 derniers jours</option></select><button id="xbtn">Export CSV</button></div>
+    <p class="note" id="syst" hidden style="margin:10px 0 0">Synchro Mac ↔ téléphone active. <a href="#" id="sygo">Gérer</a></p>
     <div class="msg" id="bmsg"></div>
   </details>
 </div>
@@ -467,7 +468,7 @@ $("xbtn").onclick=()=>{
 const SY=(()=>{
   const URL_="https://gwovfllaajfdhvhlmebo.supabase.co",KEY="sb_publishable_R6LCI35pz2_igutOEZ3-Ig_JGvslAkG";
   const ls=(k,v)=>{if(v===undefined){try{return JSON.parse(localStorage.getItem("ntsync:"+k))}catch(e){return null}}if(v===null)localStorage.removeItem("ntsync:"+k);else localStorage.setItem("ntsync:"+k,JSON.stringify(v))};
-  let sess=ls("sess"),busy=false,timer=null,again=false;
+  let sess=ls("sess"),show=false,busy=false,timer=null,again=false;
   const msg=t=>{$("symsg").textContent=t||""};
   const hdr=(tok)=>({"apikey":KEY,"Authorization":"Bearer "+(tok||KEY),"Content-Type":"application/json"});
   async function auth(path,body){const r=await fetch(URL_+"/auth/v1/"+path,{method:"POST",headers:hdr(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||("Erreur "+r.status));return j}
@@ -508,7 +509,7 @@ const SY=(()=>{
     }catch(e){msg(navigator.onLine?("Synchro impossible : "+e.message):"Hors ligne : tes ajouts seront envoyés dès le retour du réseau.")}
     finally{busy=false;if(again){again=false;schedule(300)}}
   }
-  function ui(){const on=!!sess;$("syout").hidden=on;$("syin2").hidden=!on;
+  function ui(){const on=!!sess;$("syout").hidden=on;$("syin2").hidden=!on;$("sydet").hidden=on&&!show;$("syst").hidden=!on;
     if(on){const l=ls("last");$("syme").textContent="Connecté : "+sess.email+(l?" · dernière synchro "+new Date(l).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}):"")}}
   async function login(up){const em=$("syem").value.trim(),pw=$("sypw").value;if(!em||pw.length<6){msg("Entre ton e-mail et un mot de passe de 6 caractères minimum.");return}
     msg(up?"Création du compte…":"Connexion…");
@@ -516,6 +517,7 @@ const SY=(()=>{
     catch(e){const m=e.message||"";msg(/invalid login/i.test(m)?"E-mail ou mot de passe incorrect.":/already registered/i.test(m)?"Ce compte existe déjà : clique sur « Se connecter ».":m)}}
   $("syin").onclick=()=>login(false);$("syup").onclick=()=>login(true);
   $("synow").onclick=()=>run();
+  $("sygo").onclick=e=>{e.preventDefault();show=true;ui();$("sydet").open=true;$("sydet").scrollIntoView({behavior:"smooth"})};
   $("syout2").onclick=()=>{sess=null;["sess","seen","done","last"].forEach(k=>ls(k,null));ui();msg("Déconnecté. Tes données restent sur cet appareil.")};
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(200)});
   addEventListener("online",()=>schedule(200));
