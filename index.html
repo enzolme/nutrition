@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suivi nutrition</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nutrition">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#f2f2ef,#1d1d1b);--line:light-dark(#111,#e9e9e4);--mut:light-dark(#5d5d58,#a3a39c);--k:light-dark(#12a39a,#3fcabe);--warn:light-dark(#cf2f22,#ff6a5a);--p:light-dark(#111,#f1f1ee);--w:light-dark(#1f6fc4,#5aa6f0)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 80px) max(14px,env(safe-area-inset-left))}
+h1{font:900 30px/1.05 Archivo,system-ui,sans-serif;font-stretch:80%;margin:0}
+h2{font:800 20px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dnav{display:flex;align-items:center;gap:4px}
+.dnav b{font-weight:700;font-size:15px;white-space:nowrap;min-width:92px;text-align:center}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.ico{width:44px;padding:0;font-size:20px}
+.ico[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big{width:100%;min-height:56px;font-size:18px}
+input{border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;font-size:16px;background:var(--bg);width:100%}
+.label{border:3px solid var(--line);padding:12px 14px 10px;border-radius:4px}
+.label .t{font:900 22px/1 Archivo,system-ui,sans-serif;font-stretch:80%;border-bottom:10px solid var(--line);padding-bottom:8px}
+.kc{display:flex;align-items:baseline;justify-content:space-between;border-bottom:5px solid var(--line);padding:6px 0}
+.kc span{font-weight:800}.kc b{font:900 clamp(40px,13vw,58px)/1 Archivo,system-ui,sans-serif;font-stretch:80%}
+.kc small{color:var(--mut);font-size:14px;font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:800}.row .v{font-weight:800;text-align:right;white-space:nowrap}
+.row .v small{color:var(--mut);font-weight:600}
+.row.sub .n{padding-left:16px;font-weight:500}
+.bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);width:0;transition:width .4s}
+.bar.k i{background:var(--k)}.bar.s i{background:var(--warn)}
+.ratio{display:flex;justify-content:space-between;gap:8px;padding-top:8px;font-size:14px;font-weight:600}
+.bad{color:var(--warn)}
+#tr{font-weight:800}.r0{color:var(--warn)}.r1{color:light-dark(#b58600,#f2cd3a)}.r2{color:light-dark(#2a9a4c,#4cc46e)}.r3{color:var(--w)}
+section{margin-top:22px}
+.calp{border:3px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px;background:var(--bg)}
+.calp[hidden]{display:none}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calh b{font-weight:800;text-transform:capitalize}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calg .wd{font-size:12px;font-weight:700;color:var(--mut)}
+.calg button{min-height:42px;padding:0;border:2px solid transparent;border-radius:8px;font-weight:700;position:relative}
+.calg button.has::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--k)}
+.calg button.td{border-color:var(--mut)}
+.calg button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr;gap:10px}
+.list{list-style:none;margin:6px 0 0;padding:0;border:2px solid var(--line);border-radius:10px;max-height:300px;overflow:auto}
+.list:empty{display:none}
+.list li button{width:100%;border:0;border-bottom:1px solid var(--soft);border-radius:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;padding:8px 14px}
+.list li small{color:var(--mut);white-space:nowrap}
+.list li.off button{color:var(--k)}
+.panel{border:3px solid var(--line);border-radius:12px;padding:14px;background:var(--soft);margin-top:10px}
+.panel[hidden]{display:none}
+.g7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g7 label{font-size:12px;font-weight:700;color:var(--mut)}
+.g7 input{padding:0 6px;text-align:right;min-height:40px}
+.wt{display:flex;gap:8px;align-items:center;margin:12px 0}
+.wt input{font:900 28px/1 Archivo,system-ui,sans-serif;text-align:right;min-height:58px}
+.wt span{font-weight:800;font-size:20px}
+.prev{font-weight:700;font-size:15px;margin-bottom:10px}
+.src{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.msg{min-height:22px;font-size:14px;font-weight:600;margin-top:8px}
+.ent{list-style:none;margin:0;padding:0}
+.ent li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.ent .nm{font-weight:800}.ent .mt{font-size:13px;color:var(--mut);grid-column:1}
+.ent .bt{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.ent .bt button{min-width:44px;padding:0 10px}
+.empty{color:var(--mut);padding:12px 0}
+details{margin-top:22px;border-top:3px solid var(--line);padding-top:12px}
+summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.goals label{font-size:13px;font-weight:700;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.brow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.brow button{flex:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(1turn)}}
+/* scanner */
+.scm{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+.scm[hidden]{display:none}
+.scbox{width:100%;max-width:480px;background:var(--bg);border-radius:16px;padding:14px;display:grid;gap:10px}
+#reader{width:100%;min-height:240px;border-radius:12px;overflow:hidden;background:#000}
+#reader video{border-radius:12px}
+.mrow{display:flex;gap:8px}
+/* eau */
+.water{border:3px solid var(--line);border-radius:4px;padding:12px 14px}
+.wtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wtop b{font:900 40px/1 Archivo,system-ui,sans-serif;font-stretch:80%}.wtop small{color:var(--mut);font-weight:600}
+#wg.done{color:var(--w);font-weight:800}
+.wbtn{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.bar.w{margin:10px 0 12px;height:20px;border-radius:10px}
+.bar.w i{position:relative;overflow:hidden;border-radius:10px;background-color:var(--w);background-image:radial-gradient(circle at 20% 72%,rgba(255,255,255,.6) 0 1.6px,transparent 2.2px),radial-gradient(circle at 65% 45%,rgba(255,255,255,.45) 0 1.2px,transparent 1.8px),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,30,80,.28));background-size:54px 20px,76px 20px,100% 100%;background-repeat:repeat-x,repeat-x,no-repeat;animation:bub 1.9s linear infinite}
+.bar.w i::before,.bar.w i::after{content:"";position:absolute;inset:0;background-repeat:repeat-x}
+.bar.w i::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Cpath d='M0 7 Q10 1 20 7 T40 7 T60 7 T80 7 V20 H0Z' fill='white' fill-opacity='.30'/%3E%3C/svg%3E");background-size:80px 20px;animation:river 2.6s linear infinite}
+.bar.w i::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cpath d='M0 11 Q15 7 30 11 T60 11 T90 11 T120 11 V20 H0Z' fill='white' fill-opacity='.18'/%3E%3C/svg%3E");background-size:120px 20px;animation:river2 4.2s linear infinite}
+@keyframes river{from{background-position:0 0}to{background-position:80px 0}}
+@keyframes river2{from{background-position:0 0}to{background-position:120px 0}}
+@keyframes bub{from{background-position:0 0,0 0,0 0}to{background-position:54px 0,76px 0,0 0}}
+.bar.w.full{animation:glow 2s ease-in-out infinite;overflow:visible}
+.bar.w.full i{filter:brightness(1.15) saturate(1.25)}
+@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(90,166,240,.45)}50%{box-shadow:0 0 18px 3px rgba(90,166,240,.85)}}
+/* potassium : rondelles de banane */
+.bar.k{height:20px;border-radius:10px}
+.bar.k i{position:relative;overflow:hidden;border-radius:10px;background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(0,40,40,.25))}
+.pc{position:absolute;left:-12px;width:calc(var(--z,7px) + 3px);height:calc(var(--z,7px) + 3px);border-radius:50%;background:radial-gradient(circle,#fff7d1 0 20%,#7d6a2c 21% 30%,#fff7d1 31% 58%,#f3db72 59% 76%,#d4b03e 77%);box-shadow:0 1px 1px rgba(0,0,0,.18);animation:drift var(--d,7s) linear var(--dl,0s) infinite,turn var(--s,5s) linear infinite}
+.pc.b{filter:brightness(.93)}
+@keyframes drift{from{left:-12px}to{left:calc(100% + 4px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* protéines : fibre musculaire */
+.bar.p{position:relative;height:20px;border-radius:10px}
+.bar.p i{position:relative;overflow:hidden;border-radius:10px;background-color:#c7354f;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(90,0,20,.18) 22px 24px),linear-gradient(180deg,#e8667c,#c7354f 50%,#8f1f36);transform-origin:left center;animation:flex 2.2s ease-in-out infinite}
+.bar.p i::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,220,200,.55),transparent);animation:pump 2.2s ease-in-out infinite}
+@keyframes flex{0%,100%{transform:scaleY(.88)}45%{transform:scaleY(1.06)}}
+@keyframes pump{0%{left:-40%}70%,100%{left:110%}}
+/* sel : cristaux + alerte */
+.bar.s{height:20px;border-radius:10px}
+.bar.s i{position:relative;overflow:hidden;border-radius:10px}
+.bar.s i::before,.bar.s i::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;animation:tw 2.4s ease-in-out infinite}
+.bar.s i::before{background-image:radial-gradient(circle at 15% 30%,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 58% 72%,#fff 0 1.1px,transparent 1.7px);background-size:40px 20px}
+.bar.s i::after{background-image:radial-gradient(circle at 35% 62%,#fff 0 1.3px,transparent 1.9px),radial-gradient(circle at 82% 25%,#fff 0 1px,transparent 1.6px);background-size:52px 20px;animation-delay:-1.2s}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+.bar.s.hot i{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.3)}}
+.bar.s.over i{background:light-dark(#9e1c12,#d8392c)}
+.bar.s.over{animation:shake 2.5s ease-in-out infinite}
+@keyframes shake{0%,20%,100%{transform:translateX(0)}4%{transform:translateX(-3px)}8%{transform:translateX(3px)}12%{transform:translateX(-2px)}16%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.bar.w.full,.bar.p i,.bar.p i::after,.bar.s i::before,.bar.s i::after,.bar.s.hot i,.bar.s.over,.pc,.spin,.bar.w i,.bar.w i::before,.bar.w i::after{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Mon suivi</h1>
+    <div class="dnav">
+      <button class="ico" id="cal" aria-label="Ouvrir le calendrier" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+      <button class="ico" id="prev" aria-label="Jour précédent">‹</button>
+      <b id="dlab">Aujourd'hui</b>
+      <button class="ico" id="next" aria-label="Jour suivant">›</button>
+    </div>
+  </div>
+
+  <div class="calp" id="calp" hidden>
+    <div class="calh"><button class="ico" id="cmp" aria-label="Mois précédent">‹</button><b id="cml"></b><button class="ico" id="cmn" aria-label="Mois suivant">›</button></div>
+    <div class="calg" id="calg"></div>
+    <div class="note" style="margin-top:6px">• = jour rempli</div>
+  </div>
+
+  <div class="label" aria-live="polite">
+    <div class="t">Valeurs du jour</div>
+    <div class="kc"><span>Calories</span><div><b id="tk">0</b> <small>kcal</small></div></div>
+    <div class="row"><span class="n">Protéines</span><span class="v" id="tp"></span><div class="bar p"><i id="bp"></i></div></div>
+    <div class="row"><span class="n">Potassium</span><span class="v" id="tka"></span><div class="bar k"><i id="bk"></i></div></div>
+    <div class="row"><span class="n">Sel</span><span class="v" id="ts"></span><div class="bar s"><i id="bs"></i></div></div>
+    <div class="row"><span class="n">Glucides</span><span class="v" id="tc"></span></div>
+    <div class="row sub"><span class="n">dont sucres</span><span class="v" id="tsu"></span></div>
+    <div class="row"><span class="n">Lipides</span><span class="v" id="tf"></span></div>
+    <div class="ratio"><span>Rapport potassium / sodium</span><span id="tr">–</span></div>
+  </div>
+
+  <section>
+    <h2>Eau</h2>
+    <div class="water">
+      <div class="wtop"><span><b id="ww">0</b> <small>ml</small></span><small id="wg"></small></div>
+      <div class="bar w"><i id="bw"></i></div>
+      <div class="wbtn"><button data-w="250">+ 250 ml</button><button data-w="500">+ 500 ml</button><button data-w="-250" aria-label="Retirer 250 ml">− 250</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ajouter un aliment</h2>
+    <div class="acts">
+      <button class="pri big" id="scan">Scanner un code-barres</button>
+      <div>
+        <input id="q" placeholder="Chercher un aliment (ex. banane, skyr…)" autocomplete="off" enterkeyhint="search">
+        <ul class="list" id="res"></ul>
+      </div>
+      <button id="manual">Saisir les valeurs à la main</button>
+    </div>
+    <div class="msg" id="msg"></div>
+
+    <div class="panel" id="pan" hidden>
+      <input id="fn" aria-label="Nom de l'aliment" style="font-weight:800">
+      <div class="src" id="fsrc">Valeurs pour 100 g</div>
+      <div class="g7" id="fv"></div>
+      <div class="wt"><input id="fw" type="number" inputmode="decimal" min="0" placeholder="Poids" aria-label="Poids en grammes"><span>g</span></div>
+      <div class="prev" id="fprev"></div>
+      <div style="display:flex;gap:8px"><button class="pri big" id="add">Ajouter</button><button id="cancel">Annuler</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Journal</h2>
+    <ul class="ent" id="ent"></ul>
+  </section>
+
+  <details>
+    <summary>Objectifs</summary>
+    <div class="goals">
+      <div><label for="gp">Protéines (g)</label><input id="gp" type="number" inputmode="numeric"></div>
+      <div><label for="gka">Potassium (mg)</label><input id="gka" type="number" inputmode="numeric"></div>
+      <div><label for="gw">Eau (ml)</label><input id="gw" type="number" inputmode="numeric" step="250"></div>
+      <div><label for="gs">Sel max (g)</label><input id="gs" type="number" inputmode="decimal" step="0.1"></div>
+    </div>
+    <p class="note">Repères : potassium 3 500 mg/jour minimum (EFSA, OMS), objectif réglé à 4 500 mg ; sel sous 5 g/jour (OMS) ; rapport potassium/sodium : moins de 1 mauvais, 1 à 1,75 moyen, 1,75 à 2,5 bon, 2,5 et plus très bon. Eau : 3,5 L de boissons, plus 0,5 à 0,75 L par heure de sport intense. Aliments de base : moyennes USDA et Ciqual. Produits scannés : Open Food Facts.</p>
+  </details>
+
+  <details>
+    <summary>Sauvegarde et export</summary>
+    <p class="note" style="margin-top:0">Tes données restent sur cet appareil. Pour les passer sur un autre appareil, exporte une sauvegarde ici puis importe-la là-bas.</p>
+    <div class="brow"><button id="bkx">Exporter la sauvegarde</button><button id="bki">Importer une sauvegarde</button></div>
+    <input type="file" id="bkf" accept="application/json,.json" hidden>
+    <div class="brow"><select id="xper" aria-label="Période" style="flex:1;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;background:var(--bg)"><option value="30">30 derniers jours</option><option value="90" selected>90 derniers jours</option><option value="180">180 derniers jours</option></select><button id="xbtn">Export CSV</button></div>
+    <div class="msg" id="bmsg"></div>
+  </details>
+</div>
+
+<div class="scm" id="scm" hidden role="dialog" aria-label="Scanner un code-barres">
+  <div class="scbox">
+    <div id="reader"></div>
+    <p class="note" id="scnote" style="margin:0">Vise le code-barres du produit.</p>
+    <div class="mrow"><input id="ean" inputmode="numeric" placeholder="ou tape le code-barres" autocomplete="off"><button id="eanok" class="pri">OK</button></div>
+    <button id="scx">Fermer</button>
+  </div>
+</div>
+
+<script src="html5-qrcode.min.js" defer></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=[["kcal","kcal"],["p","Prot. g"],["c","Gluc. g"],["s","Sucres g"],["f","Lip. g"],["sel","Sel g"],["k","Potass. mg"]];
+// aliments de base, pour 100 g : kcal, prot, gluc, sucres, lip, sel, potassium mg
+const BASE=[
+["Avocat",160,2,8.5,.7,14.7,.02,485],["Rumsteck cuit",170,29,0,0,6,.15,330],["Riz basmati cuit",130,2.7,28.2,.1,.3,0,35],
+["Riz thaï cuit",130,2.7,28.2,.05,.3,0,35],["Pâtes cuites",157,5.8,30.7,.6,.9,.01,44],["Œufs entiers (crus)",143,12.6,.7,.4,9.5,.36,138],
+["Cheddar Wyke Farms",416,25.4,.1,.1,34.9,1.8,76],["Parmesan",400,33,0,0,29,1.6,92],["Beurre doux",740,.7,.6,.6,82,.02,24],
+["Huile d'olive",900,0,0,0,100,0,1],["Carotte",41,.9,9.6,4.7,.2,.17,320],["Lait entier",64,3.3,4.8,4.8,3.6,.1,150],
+["Faisselle entière",95,6.5,3.8,3.8,6,.1,130],["Crème fraîche 30 %",292,2.4,3,3,30,.08,90],["Pâté lorrain",330,11.5,22.5,1,21.5,1.4,180],
+["Banane",89,1.1,22.8,12.2,.3,0,358],["Pomme de terre cuite",87,1.9,20,.9,.1,.01,380],["Lentilles cuites",116,9,20,1.8,.4,.01,369],
+["Skyr nature",63,10,4,4,.2,.1,150],["Blanc de poulet cuit",165,31,0,0,3.6,.18,256],["Épinards cuits",23,3,3.8,.4,.3,.18,466],
+["Chili poulet haricots rouges (maison)",115,13,7,2.5,4,.8,290],["Lasagnes maison (bolognaise + béchamel)",150,8.5,12.5,3,7.5,.6,230],
+["Tarte aux pommes maison sans sucre",214,2.7,28.6,8.1,10.1,.11,110],["Miel",304,.3,82,82,0,0,52],["Kiwi jaune (SunGold)",63,1,13.5,12,.3,0,315],
+["Guacamole maison",155,2,8.5,1,14,.6,450],["Viande hachée 5 % cuite",170,27,0,0,7,.2,350]
+].map(a=>({n:a[0],v:{kcal:a[1],p:a[2],c:a[3],s:a[4],f:a[5],sel:a[6],k:a[7]},src:"Moyenne USDA / Ciqual"}));
+
+let day=new Date(),entries=[],foods=[],goals={p:140,k:4500,sel:5,w:3500},water=0,cur=null;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nf=(x,d=0)=>(Math.round(x*10**d)/10**d).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(t,spin)=>{$("msg").innerHTML=(spin?'<span class="spin"></span>':"")+esc(t||"")};
+const fold=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* ---------- Stockage local ---------- */
+const P="nt:";
+const get=k=>{try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){$("msg").textContent="Mémoire pleine : exporte une sauvegarde."}};
+
+function totals(en=entries){const t={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};for(const e of en)for(const[k]of F)t[k]+=(+(e.v&&e.v[k])||0)*(+e.g||0)/100;return t}
+function render(){
+  const t=totals(),today=iso(new Date()),d=iso(day);
+  $("dlab").textContent=d===today?"Aujourd'hui":day.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+  $("next").disabled=d>=today;
+  $("tk").textContent=nf(t.kcal);
+  $("tp").innerHTML=nf(t.p,1)+" g <small>/ "+nf(goals.p)+"</small>";
+  $("tka").innerHTML=nf(t.k)+" mg <small>/ "+nf(goals.k)+"</small>";
+  $("ts").innerHTML=nf(t.sel,2)+" g <small>max "+nf(goals.sel,1)+"</small>";
+  $("tc").textContent=nf(t.c,1)+" g";$("tsu").textContent=nf(t.s,1)+" g";$("tf").textContent=nf(t.f,1)+" g";
+  $("bp").style.width=Math.min(100,t.p/goals.p*100)+"%";$("bk").style.width=Math.min(100,t.k/goals.k*100)+"%";$("bs").style.width=Math.min(100,t.sel/goals.sel*100)+"%";
+  $("ts").className="v"+(t.sel>goals.sel?" bad":"");
+  {const sb=$("bs").parentNode,rs=t.sel/goals.sel;sb.classList.toggle("hot",rs>=.8&&rs<=1);sb.classList.toggle("over",rs>1)}
+  $("ww").textContent=nf(water);
+  {const full=water>=goals.w;$("wg").textContent=full?"objectif atteint ✓":"objectif "+nf(goals.w)+" ml";$("wg").classList.toggle("done",full);$("bw").parentNode.classList.toggle("full",full)}
+  $("bw").style.width=Math.min(100,water/goals.w*100)+"%";
+  const na=t.sel/2.5*1000,r=na>0?t.k/na:null;
+  const lv=r==null?null:r<1?["mauvais","r0"]:r<1.75?["moyen","r1"]:r<2.5?["bon","r2"]:["très bon","r3"];
+  $("tr").textContent=lv?nf(r,2)+" · "+lv[0]:"–";$("tr").className=lv?lv[1]:"";
+  $("ent").innerHTML=entries.length?entries.map((e,i)=>`<li><span class="nm">${esc(e.n)}</span><span class="mt">${e.h?esc(e.h)+" · ":""}${nf(e.g)} g · ${nf(e.v.kcal*e.g/100)} kcal · ${nf(e.v.p*e.g/100,1)} g prot. · ${nf(e.v.k*e.g/100)} mg K</span><span class="bt"><button data-e="${i}" aria-label="Modifier">Modif.</button><button data-d="${i}" aria-label="Supprimer">✕</button></span></li>`).join(""):'<li class="empty">Rien pour ce jour. Scanne un produit ou cherche un aliment.</li>';
+}
+function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;render()}
+const saveDay=()=>put("day-"+iso(day),{entries,water});
+document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;water=Math.max(0,water+ +b.dataset.w);saveDay();render()};
+
+/* ---------- Recherche ---------- */
+function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
+let hits=[],offHits=[],offTimer=0;
+function drawRes(){
+  const s=$("q").value.trim();
+  if(!s){$("res").innerHTML="";return}
+  $("res").innerHTML=hits.map((f,i)=>`<li><button data-h="${i}"><span>${esc(f.n)}</span><small>${nf(f.v.kcal)} kcal/100 g</small></button></li>`).join("")
+    +offHits.map((f,i)=>`<li><button data-o="${i}"><span>${esc(f.n)}</span><small>${nf(f.v.kcal)} kcal · OFF</small></button></li>`).join("")
+    +(s.length>=2?`<li class="off"><button data-off="1"><span>Chercher « ${esc(s)} » sur Open Food Facts</span><small>produits du commerce</small></button></li>`:"");
+}
+function search(){const s=fold($("q").value.trim());offHits=[];hits=s?allFoods().filter(f=>fold(f.n).includes(s)).slice(0,8):[];drawRes()}
+const num=x=>{const n=+String(x??"").replace(",",".");return isFinite(n)&&n>0?n:0};
+function fromOFF(p,code){
+  const nm=p.nutriments||{};
+  const kcal=num(nm["energy-kcal_100g"])||num(nm["energy_100g"])/4.184;
+  const sel=num(nm.salt_100g)||num(nm.sodium_100g)*2.5;
+  let k=num(nm.potassium_100g);if(k)k=k*1000; // OFF donne le potassium en g
+  const name=[p.product_name_fr||p.product_name,p.brands&&String(p.brands).split(",")[0]].filter(Boolean).join(" · ")||("Produit "+code);
+  return{n:name.slice(0,80),v:{kcal:Math.round(kcal*10)/10,p:num(nm.proteins_100g),c:num(nm.carbohydrates_100g),s:num(nm.sugars_100g),f:num(nm.fat_100g),sel:Math.round(sel*100)/100,k:Math.round(k)},src:"Open Food Facts"+(code?" · "+code:"")+(k?"":" · potassium non renseigné"),code:code||""};
+}
+async function searchOFF(s){
+  msg("Recherche sur Open Food Facts…",1);
+  try{
+    const r=await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_fr,brands,nutriments&search_terms="+encodeURIComponent(s));
+    const j=await r.json();
+    offHits=(j.products||[]).filter(p=>p.nutriments&&(p.nutriments["energy-kcal_100g"]||p.nutriments["energy_100g"])).map(p=>fromOFF(p,p.code));
+    msg(offHits.length?"":"Aucun produit trouvé. Essaie un autre mot ou saisis les valeurs à la main.");
+    hits=[];drawRes();
+  }catch(e){msg("Pas de connexion à Open Food Facts pour le moment.")}
+}
+$("q").addEventListener("input",search);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const s=$("q").value.trim();if(s.length>=2)searchOFF(s)}});
+$("res").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.h!=null)open(hits[+b.dataset.h]);
+  else if(b.dataset.o!=null)open(offHits[+b.dataset.o]);
+  else if(b.dataset.off)searchOFF($("q").value.trim())};
+$("manual").onclick=()=>open({n:"",v:{kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},src:"Saisie manuelle"});
+
+/* ---------- Fiche aliment ---------- */
+function open(f,g,editIdx){
+  if(!f)return;
+  cur={n:f.n,v:{...f.v},src:f.src||"",code:f.code||"",edit:editIdx};
+  $("fn").value=f.n;$("fn").placeholder="Nom de l'aliment";$("fsrc").textContent="Valeurs pour 100 g"+(f.src?" · "+f.src:"");
+  $("fv").innerHTML=F.map(([k,l])=>`<div><label for="v_${k}">${l}</label><input id="v_${k}" data-k="${k}" type="number" inputmode="decimal" step="any" value="${+f.v[k]||0}"></div>`).join("");
+  $("fw").value=g||"";$("add").textContent=editIdx!=null?"Enregistrer":"Ajouter";
+  $("pan").hidden=false;$("res").innerHTML="";$("q").value="";hits=[];offHits=[];preview();
+  $("pan").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>(f.n?$("fw"):$("fn")).focus(),300);
+}
+function preview(){if(!cur)return;const g=+$("fw").value||0,v=cur.v;$("fprev").textContent=g?`${nf(v.kcal*g/100)} kcal · ${nf(v.p*g/100,1)} g prot. · ${nf(v.c*g/100,1)} g gluc. · ${nf(v.f*g/100,1)} g lip. · ${nf(v.k*g/100)} mg K · ${nf(v.sel*g/100,2)} g sel`:"Entre le poids en grammes."}
+$("fv").addEventListener("input",e=>{const k=e.target.dataset.k;if(k&&cur){cur.v[k]=+e.target.value||0;preview()}});
+$("fw").addEventListener("input",preview);
+$("cancel").onclick=()=>{cur=null;$("pan").hidden=true};
+$("add").onclick=()=>{
+  const g=+$("fw").value;if(!cur||!(g>0)){$("fw").focus();return}
+  const name=$("fn").value.trim();if(!name){$("fn").focus();return}
+  const e={n:name,g,v:{...cur.v}};
+  if(cur.edit!=null){if(entries[cur.edit]&&entries[cur.edit].h)e.h=entries[cur.edit].h;entries[cur.edit]=e}
+  else{if(iso(day)===iso(new Date())){const n=new Date();e.h=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}entries.push(e)}
+  saveDay();
+  const known=BASE.find(b=>b.n.toLowerCase()===e.n.toLowerCase());
+  if(!known||JSON.stringify(known.v)!==JSON.stringify(e.v)){foods=foods.filter(f=>f.n.toLowerCase()!==e.n.toLowerCase()&&!(cur.code&&f.code===cur.code));foods.push({n:e.n,v:e.v,src:cur.src||"Mes aliments",code:cur.code||""});foods=foods.slice(-400);put("foods",{items:foods})}
+  cur=null;$("pan").hidden=true;msg("");render();
+};
+$("ent").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d!=null){entries.splice(+b.dataset.d,1);saveDay();render()}
+  else if(b.dataset.e!=null){const x=entries[+b.dataset.e];open({n:x.n,v:x.v,src:""},x.g,+b.dataset.e)}};
+
+/* ---------- Scanner ---------- */
+let qr=null,busy=false;
+async function lookup(code){
+  code=String(code||"").replace(/\D/g,"");if(code.length<6){$("scnote").textContent="Code-barres incomplet.";return}
+  await stopScan();
+  const mine=foods.find(f=>f.code===code);if(mine){msg("");open(mine);return}
+  msg("Recherche du produit…",1);
+  try{
+    const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,product_name_fr,brands,nutriments");
+    const j=await r.json();
+    if(j&&j.status===1&&j.product){const f=fromOFF(j.product,code);msg(f.v.k?"Produit trouvé. Entre le poids.":"Produit trouvé. Le potassium n'est pas renseigné : complète-le si tu le connais.");open(f)}
+    else{msg("Produit inconnu d'Open Food Facts : entre les valeurs de l'étiquette.");open({n:"",v:{kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},src:"Code "+code,code})}
+  }catch(e){msg("Pas de connexion : entre les valeurs à la main.");open({n:"",v:{kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},src:"Code "+code,code})}
+}
+async function startScan(){
+  $("scm").hidden=false;$("ean").value="";$("scnote").textContent="Vise le code-barres du produit.";busy=false;
+  if(!window.Html5Qrcode){$("scnote").textContent="Scanner en cours de chargement… tu peux aussi taper le code.";return}
+  try{
+    const S=window.Html5QrcodeSupportedFormats;
+    qr=new Html5Qrcode("reader",{formatsToSupport:[S.EAN_13,S.EAN_8,S.UPC_A,S.UPC_E],verbose:false});
+    await qr.start({facingMode:"environment"},{fps:12,qrbox:(w,h)=>({width:Math.floor(Math.min(300,w*.85)),height:Math.floor(Math.min(150,h*.45))}),aspectRatio:1.333},code=>{if(busy)return;busy=true;if(navigator.vibrate)navigator.vibrate(60);lookup(code)});
+  }catch(e){$("scnote").textContent="Caméra indisponible : autorise l'accès à la caméra ou tape le code-barres.";qr=null}
+}
+async function stopScan(){if(qr){try{await qr.stop()}catch(e){}try{qr.clear()}catch(e){}qr=null}$("scm").hidden=true}
+$("scan").onclick=startScan;
+$("scx").onclick=stopScan;
+$("eanok").onclick=()=>lookup($("ean").value);
+$("ean").addEventListener("keydown",e=>{if(e.key==="Enter")lookup($("ean").value)});
+
+/* ---------- Calendrier ---------- */
+let cm=null;
+function drawCal(){
+  const y=cm.getFullYear(),m=cm.getMonth(),now=new Date(),today=iso(now),sel=iso(day);
+  $("cml").textContent=cm.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+  $("cmn").disabled=y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth());
+  const n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+  let h=["L","M","M","J","V","S","D"].map(d=>`<span class="wd">${d}</span>`).join("")+"<span></span>".repeat(off);
+  for(let i=1;i<=n;i++){const d=iso(new Date(y,m,i)),v=d>today?null:get("day-"+d),has=v&&((Array.isArray(v.entries)&&v.entries.length)||+v.water>0);
+    h+=`<button data-day="${d}" class="${d===today?"td ":""}${d===sel?"sel ":""}${has?"has":""}"${d>today?" disabled":""} aria-label="${d}">${i}</button>`}
+  $("calg").innerHTML=h;
+}
+$("cal").onclick=()=>{const p=$("calp"),o=p.hidden;p.hidden=!o;$("cal").setAttribute("aria-expanded",String(o));if(o){cm=new Date(day.getFullYear(),day.getMonth(),1);drawCal()}};
+$("cmp").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);drawCal()};
+$("cmn").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);drawCal()};
+$("calg").onclick=e=>{const b=e.target.closest("button[data-day]");if(!b||b.disabled)return;const[y,m,d]=b.dataset.day.split("-").map(Number);day=new Date(y,m-1,d);$("calp").hidden=true;$("cal").setAttribute("aria-expanded","false");loadDay()};
+$("prev").onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-1);loadDay()};
+$("next").onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);loadDay()};
+
+/* ---------- Objectifs ---------- */
+for(const[id,k]of[["gw","w"],["gp","p"],["gka","k"],["gs","sel"]])$(id).addEventListener("change",()=>{const v=+$(id).value;if(v>0){goals[k]=v;put("settings",{goals});render()}});
+const showGoals=()=>{$("gw").value=goals.w;$("gp").value=goals.p;$("gka").value=goals.k;$("gs").value=goals.sel};
+
+/* ---------- Sauvegarde / export ---------- */
+const bmsg=t=>{$("bmsg").textContent=t||""};
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$("bkx").onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))data[k]=localStorage.getItem(k)}download("suivi-nutrition-sauvegarde-"+iso(new Date())+".json",JSON.stringify({app:"suivi-nutrition",v:1,data}),"application/json");bmsg("Sauvegarde exportée.")};
+$("bki").onclick=()=>$("bkf").click();
+$("bkf").onchange=async()=>{const f=$("bkf").files[0];$("bkf").value="";if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||o.app!=="suivi-nutrition"||!o.data)throw 0;let n=0;for(const k in o.data)if(k.startsWith(P)){localStorage.setItem(k,o.data[k]);n++}
+    init();bmsg("Sauvegarde importée ("+n+" éléments).")}catch(e){bmsg("Ce fichier n'est pas une sauvegarde de l'app.")}};
+const cq=s=>{s=String(s);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const r1=x=>Math.round(x*10)/10;
+$("xbtn").onclick=()=>{
+  const n=+$("xper").value||90,now=new Date(),rows=[["date","kcal","proteines_g","glucides_g","sucres_g","lipides_g","sel_g","potassium_mg","ratio_k_na","eau_ml","nb_aliments","heure_dernier_aliment","aliments"].join(",")];let filled=0;
+  for(let i=n-1;i>=0;i--){const d=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)),v=get("day-"+d),en=v&&Array.isArray(v.entries)?v.entries:[],w=v&&+v.water>0?+v.water:0;
+    if(!en.length&&!w)continue;filled++;const t=totals(en),na=t.sel/2.5*1000,hs=en.map(e=>e.h).filter(Boolean).sort();
+    rows.push([d,Math.round(t.kcal),r1(t.p),r1(t.c),r1(t.s),r1(t.f),Math.round(t.sel*100)/100,Math.round(t.k),na>0?Math.round(t.k/na*100)/100:"",w,en.length,hs.length?hs[hs.length-1]:"",cq(en.map(e=>(e.h?e.h+" ":"")+e.n+" ("+Math.round(+e.g||0)+" g)").join(" | "))].join(","))}
+  if(!filled){bmsg("Aucune journée remplie sur cette période.");return}
+  download("nutrition_"+iso(now)+".csv",rows.join("\n")+"\n","text/csv");bmsg(filled+" jour(s) exporté(s).");
+};
+
+/* ---------- Démarrage ---------- */
+function init(){
+  const s=get("settings");if(s&&s.goals)goals={...goals,...s.goals};
+  const f=get("foods");foods=f&&Array.isArray(f.items)?f.items:[];
+  showGoals();loadDay();
+}
+$("bk").innerHTML=[[3,7,0,6,"a",7],[11,9,-2.5,8,"b",8],[6,8,-5,4.5,"a",6],[12,6.5,-1.2,9,"b",7],[4,10,-7,5.5,"b",9],[10,7.5,-4,7,"a",5],[7,8.5,-6.2,6.5,"a",6]].map(([t,d,dl,s,c,z])=>`<span class="pc ${c}" style="top:${t}px;--d:${d}s;--dl:${dl}s;--s:${s}s;--z:${z}px"></span>`).join("");
+init();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(new Date())!==iso(day)&&!entries.length){day=new Date();loadDay()}});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
