@@ -325,18 +325,62 @@ function drawRes(){
 }
 function search(){const s=fold($("q").value.trim());offHits=[];hits=s?allFoods().filter(f=>fold(f.n).includes(s)).slice(0,8):[];drawRes()}
 const num=x=>{const n=+String(x??"").replace(",",".");return isFinite(n)&&n>0?n:0};
+const has=(nm,key)=>nm[key]!==undefined&&nm[key]!==null&&nm[key]!==""&&isFinite(+String(nm[key]).replace(",","."));
+/* Potassium estimé quand Open Food Facts ne le donne pas (mg pour 100 g, moyennes USDA / Ciqual).
+   Ordre : du plus précis au plus général. Testé sur les catégories OFF + le nom du produit. */
+const K_EST=[
+  [/cacao en poudre|cocoa powder|cocoa-powder|poudre-de-cacao/,1520],
+  [/chips|crisps|potato-crisps/,1200],
+  [/beurre de cacahuete|beurre d'arachide|peanut.?butter|pate d'arachide/,650],
+  [/puree d'amande|beurre d'amande|almond.?butter/,750],
+  [/puree de noisette|hazelnut.?butter/,680],[/tahini|tahin|sesame paste/,580],
+  [/pistache|pistachio/,1020],[/amande|almond/,730],[/cacahuete|arachide|peanut/,700],[/cajou|cashew/,660],
+  [/noisette|hazelnut/,680],[/noix de pecan|pecan/,410],[/\bnoix\b(?! de coco)|walnut/,440],[/(fruits a coque|nuts)(?!.*chocolat)/,650],
+  [/graines de courge|pumpkin.?seed/,810],[/tournesol|sunflower.?seed/,645],[/chia/,410],[/graines de lin|\bflax/,810],
+  [/abricots? sec|dried.?apricot/,1160],[/pruneau|prune/,730],[/raisins? sec|raisin/,750],[/\bdattes?\b|\bdates?\b(?! de)/,700],[/fruits? sec|dried.?fruit/,700],
+  [/whey|proteine en poudre|protein.?powder/,450],[/barre proteinee|protein.?bar/,300],
+  [/avoine|\boats?\b|oatmeal/,430],[/muesli|granola/,400],[/cereales? petit|breakfast.?cereal/,200],
+  [/biscuit|cookie|gateau|cake/,150],[/cracker|biscotte/,200],[/pain complet|wholemeal|whole.?wheat.?bread/,250],[/pain|bread/,120],
+  [/pates|pasta|spaghetti|nouilles|noodle/,220],[/\briz\b|\brice\b/,115],[/farine|flour/,110],
+  [/houmous|hummus/,230],[/pois chiches?|chickpea/,290],[/haricots?|beans/,300],[/lentille|lentil/,370],
+  [/sauce tomate|tomato.?sauce|passata|coulis/,300],[/concentre de tomate|tomato.?paste/,1000],[/ketchup/,280],
+  [/skyr|yaourt grec|greek/,140],[/yaourt|yogurt|yoghurt|fromage blanc|faisselle/,150],[/\blaits?\b|\bmilks?\b/,150],
+  [/creme|cream/,95],[/beurre|butter/,24],[/fromage|cheese/,95],
+  [/\boeufs?\b|\beggs?\b/,138],[/jambon|\bhams?\b/,290],[/saumon|salmon/,360],[/thon|tuna/,240],[/poisson|fish|sardine|maquereau|mackerel/,380],
+  [/poulet|chicken|dinde|turkey/,255],[/boeuf|beef|steak/,320],[/porc|pork|saucisse|sausage/,300],
+  [/jus d'orange|orange.?juice/,200],[/jus|juice/,150],[/banane|banana/,358],[/pomme de terre|potato/,420],
+  [/epinard|spinach/,560],[/champignon|mushroom/,320],[/\btomates?\b|\btomato/,240],[/avocat|avocado/,485],[/compote|apple.?sauce/,90],[/\bfruits?\b/,200],[/legume|vegetable/,250],
+  [/confiture|\bjams?\b|marmelade/,80],[/miel|honey/,52],[/\bsucres? (en poudre|blanc|roux|de canne)|\bsugars?\b(?! free)|bonbon|candies|candy/,5],
+  [/soda|cola|boisson gazeuse|soft.?drink/,3],[/\bbieres?\b|\bbeers?\b/,27],[/\bvins?\b|\bwines?\b/,100],[/\beaux?\b|\bwaters?\b/,1],
+  [/huile|\boils?\b/,0],[/mayonnaise/,20]
+];
+function estimateK(p){
+  const txt=fold([p.product_name_fr,p.product_name,(p.categories_tags||[]).join(" ").replace(/\b[a-z]{2}:/g,"").replace(/-/g," "),p.categories].filter(Boolean).join(" | "));
+  if(/chocolat|chocolate/.test(txt)&&!/lait|milk|blanc|white|pate a tartiner|spread|cereale|biscuit|cookie/.test(txt)){
+    const m=txt.match(/(\d{2})\s*%/);const pc=m?+m[1]:0;
+    if(pc>=85)return 830;if(pc>=70)return 715;if(pc>=45||/noir|dark/.test(txt))return 560;
+  }
+  if(/chocolat au lait|milk.?chocolate/.test(txt))return 370;
+  if(/chocolat blanc|white.?chocolate/.test(txt))return 290;
+  if(/pate a tartiner|spread/.test(txt)&&/chocolat|cacao|nutella/.test(txt))return 410;
+  for(const[re,k]of K_EST)if(re.test(txt))return k;
+  return null;
+}
 function fromOFF(p,code){
   const nm=p.nutriments||{};
   const kcal=num(nm["energy-kcal_100g"])||num(nm["energy_100g"])/4.184;
   const sel=num(nm.salt_100g)||num(nm.sodium_100g)*2.5;
-  let k=num(nm.potassium_100g);if(k)k=k*1000; // OFF donne le potassium en g
+  // OFF donne le potassium en g. Valeur présente (même 0) = vraie valeur ; absente = on estime.
+  let k=0,kInfo="";
+  if(has(nm,"potassium_100g"))k=num(nm.potassium_100g)*1000;
+  else{const e=estimateK(p);if(e!=null){k=e;kInfo=" · potassium estimé (moyenne du type d'aliment)"}else kInfo=" · potassium non renseigné"}
   const name=[p.product_name_fr||p.product_name,p.brands&&String(p.brands).split(",")[0]].filter(Boolean).join(" · ")||("Produit "+code);
-  return{n:name.slice(0,80),v:{kcal:Math.round(kcal*10)/10,p:num(nm.proteins_100g),c:num(nm.carbohydrates_100g),s:num(nm.sugars_100g),f:num(nm.fat_100g),sel:Math.round(sel*100)/100,k:Math.round(k)},src:"Open Food Facts"+(code?" · "+code:"")+(k?"":" · potassium non renseigné"),code:code||""};
+  return{n:name.slice(0,80),v:{kcal:Math.round(kcal*10)/10,p:num(nm.proteins_100g),c:num(nm.carbohydrates_100g),s:num(nm.sugars_100g),f:num(nm.fat_100g),sel:Math.round(sel*100)/100,k:Math.round(k)},src:"Open Food Facts"+(code?" · "+code:"")+kInfo,code:code||""};
 }
 async function searchOFF(s){
   msg("Recherche sur Open Food Facts…",1);
   try{
-    const r=await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_fr,brands,nutriments&search_terms="+encodeURIComponent(s));
+    const r=await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_fr,brands,nutriments,categories_tags,categories&search_terms="+encodeURIComponent(s));
     const j=await r.json();
     offHits=(j.products||[]).filter(p=>p.nutriments&&(p.nutriments["energy-kcal_100g"]||p.nutriments["energy_100g"])).map(p=>fromOFF(p,p.code));
     msg(offHits.length?"":"Aucun produit trouvé. Essaie un autre mot ou saisis les valeurs à la main.");
@@ -385,12 +429,14 @@ let qr=null,busy=false;
 async function lookup(code){
   code=String(code||"").replace(/\D/g,"");if(code.length<6){$("scnote").textContent="Code-barres incomplet.";return}
   await stopScan();
-  const mine=foods.find(f=>f.code===code);if(mine){msg("");open(mine);return}
+  // Un produit déjà enregistré est repris tel quel, sauf s'il avait été gardé avec un potassium manquant (ancien 0).
+  const mine=foods.find(f=>f.code===code);
+  if(mine&&!(+mine.v.k===0&&/non renseign/.test(mine.src||""))){msg("");open(mine);return}
   msg("Recherche du produit…",1);
   try{
-    const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,product_name_fr,brands,nutriments");
+    const r=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,product_name_fr,brands,nutriments,categories_tags,categories");
     const j=await r.json();
-    if(j&&j.status===1&&j.product){const f=fromOFF(j.product,code);msg(f.v.k?"Produit trouvé. Entre le poids.":"Produit trouvé. Le potassium n'est pas renseigné : complète-le si tu le connais.");open(f)}
+    if(j&&j.status===1&&j.product){const f=fromOFF(j.product,code);if(mine)f.n=mine.n;msg(/estim/.test(f.src)?"Produit trouvé. Potassium estimé d'après le type d'aliment : corrige-le si l'étiquette le donne.":f.v.k||!/non renseign/.test(f.src)?"Produit trouvé. Entre le poids.":"Produit trouvé. Le potassium n'est pas renseigné : complète-le si tu le connais.");open(f)}
     else{msg("Produit inconnu d'Open Food Facts : entre les valeurs de l'étiquette.");open({n:"",v:{kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},src:"Code "+code,code})}
   }catch(e){msg("Pas de connexion : entre les valeurs à la main.");open({n:"",v:{kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},src:"Code "+code,code})}
 }
