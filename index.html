@@ -246,7 +246,9 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
       <div><label for="gs">Sel max (g)</label><input id="gs" type="number" inputmode="decimal" step="0.1"></div>
     </div>
     <p class="note">Repères : potassium 3 500 mg/jour minimum (EFSA, OMS), objectif réglé à 4 500 mg ; sel sous 5 g/jour (OMS) ; rapport potassium/sodium : moins de 1 mauvais, 1 à 1,75 moyen, 1,75 à 2,5 bon, 2,5 et plus très bon. Eau : 3,5 L de boissons, plus 0,5 à 0,75 L par heure de sport intense. Aliments de base : moyennes USDA et Ciqual. Produits scannés : Open Food Facts.</p>
-    <p class="note">Micronutriments : références Anses pour un homme de 18 à 24 ans. Teneurs moyennes de la table Ciqual 2025 (Anses), kiwi jaune : USDA.</p>
+    <p class="note" style="font-weight:800;color:var(--ink)">Micronutriments</p>
+    <div class="goals" id="mgoals"></div>
+    <p class="note">Vide = valeur par défaut, en gris : profil sportif, homme de 18 à 24 ans. Références Anses, avec le magnésium relevé à 400 mg et le zinc à 14 mg (marge pour la sueur). Teneurs moyennes de la table Ciqual 2025 (Anses), kiwi jaune : USDA.</p>
   </details>
 
   <details id="sydet">
@@ -320,7 +322,7 @@ const put=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v));SY.dirty(P+k)}
 /* ---------- Micronutriments ----------
    Pour 100 g, dans l'ordre de MI. Valeur de l'étiquette (v.m) si on l'a, sinon moyenne Ciqual 2025 du type d'aliment.
    MT : [type, mots reconnus (du plus précis au plus général), valeurs, valeurs si produit sec > 250 kcal]. null = inconnu. */
-const MI=[["ca","Calcium","mg",1000,0],["mg","Magnésium","mg",380,0],["fe","Fer","mg",11,1],["zn","Zinc","mg",11.7,1],["se","Sélénium","µg",70,0],["i","Iode","µg",150,0],
+const MI=[["ca","Calcium","mg",1000,0],["mg","Magnésium","mg",400,0],["fe","Fer","mg",11,1],["zn","Zinc","mg",14,1],["se","Sélénium","µg",70,0],["i","Iode","µg",150,0],
 ["a","Vitamine A","µg",750,0],["c","Vitamine C","mg",110,0],["d","Vitamine D","µg",15,1],["e","Vitamine E","mg",10,1],["b9","Vitamine B9","µg",330,0],["b12","Vitamine B12","µg",4,1]];
 const MT=[
 ["kiwi jaune",/kiwi.{0,6}(jaune|gold)|sungold/,[17,12,.21,.08,0,0,1,161,0,1.4,31,0]],
@@ -525,14 +527,15 @@ function microTotals(en){const t=MI.map(()=>0),by=MI.map(()=>new Map()),miss=new
   for(const e of en){const a=micro(e.n,e.v),g=(+e.g||0)/100;if(a.every(x=>x==null)){miss.add(e.n);continue}
     a.forEach((x,i)=>{if(x){t[i]+=x*g;by[i].set(e.n,(by[i].get(e.n)||0)+x*g)}})}
   return{t,by,miss:[...miss]}}
+const mGoal=i=>goals.m&&+goals.m[MI[i][0]]>0?+goals.m[MI[i][0]]:MI[i][3];
 let mWeek=false,mOpen="";
 function renderMicro(){
   let en=entries,n=1;
   if(mWeek){en=[];n=0;for(let i=0;i<7;i++){const v=get("day-"+iso(new Date(day.getFullYear(),day.getMonth(),day.getDate()-i)));if(v&&Array.isArray(v.entries)&&v.entries.length){en.push(...v.entries);n++}}n=n||1}
   const{t,by,miss}=microTotals(en);
   $("mday").setAttribute("aria-pressed",String(!mWeek));$("mweek").setAttribute("aria-pressed",String(mWeek));
-  $("mcount").textContent=en.length?t.filter((x,i)=>x/n>=MI[i][3]).length+" / "+MI.length+" atteints":"";
-  $("mrows").innerHTML=MI.map(([k,l,u,goal,d],i)=>{const x=t[i]/n,p=x/goal*100;
+  $("mcount").textContent=en.length?t.filter((x,i)=>x/n>=mGoal(i)).length+" / "+MI.length+" atteints":"";
+  $("mrows").innerHTML=MI.map(([k,l,u,,d],i)=>{const goal=mGoal(i),x=t[i]/n,p=x/goal*100;
     const top=mOpen===k?`<span class="top">${[...by[i]].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([a,q])=>esc(a)+" : "+nf(q/n,d)+" "+u).join("<br>")||"Aucun aliment compté."}</span>`:"";
     return`<button class="mr ${p>=100?"ok":p<50?"low":""}" data-m="${k}" aria-expanded="${mOpen===k}"><span class="l"><span>${l}</span><span>${nf(x,d)} ${u} <small>/ ${nf(goal,1)} · ${nf(p)} %</small></span></span><span class="bar"><i style="width:${Math.min(100,p)}%"></i></span>${top}</button>`}).join("");
   $("mnote").textContent=(mWeek?"Moyenne sur "+n+" jour"+(n>1?"s remplis":" rempli")+". ":"")+"Estimation d'après le type d'aliment. Touche une ligne pour voir d'où ça vient. Le sel iodé et la vitamine D du soleil ne sont pas comptés."+(miss.length?" Non comptés : "+miss.slice(0,6).join(", ")+(miss.length>6?"…":"")+".":"");
@@ -743,7 +746,9 @@ $("next").onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate
 
 /* ---------- Objectifs ---------- */
 for(const[id,k]of[["gw","w"],["gp","p"],["gka","k"],["gs","sel"]])$(id).addEventListener("change",()=>{const v=+$(id).value;if(v>0){goals[k]=v;put("settings",{goals});render()}});
-const showGoals=()=>{$("gw").value=goals.w;$("gp").value=goals.p;$("gka").value=goals.k;$("gs").value=goals.sel};
+const showGoals=()=>{$("gw").value=goals.w;$("gp").value=goals.p;$("gka").value=goals.k;$("gs").value=goals.sel;
+  $("mgoals").innerHTML=MI.map(([k,l,u,g])=>`<div><label for="gm_${k}">${l} (${u})</label><input id="gm_${k}" data-g="${k}" type="number" inputmode="decimal" step="any" min="0" placeholder="${nf(g,1)}" value="${goals.m&&+goals.m[k]>0?+goals.m[k]:""}"></div>`).join("")};
+$("mgoals").addEventListener("change",e=>{const k=e.target.dataset.g;if(!k)return;const m={...goals.m},v=+e.target.value;if(v>0)m[k]=v;else{delete m[k];e.target.value=""}goals.m=m;put("settings",{goals});render()});
 
 /* ---------- Sauvegarde / export ---------- */
 const bmsg=t=>{$("bmsg").textContent=t||""};
