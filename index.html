@@ -30,6 +30,7 @@ button{cursor:pointer;border:2px solid var(--line);background:var(--bg);border-r
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
 .ico{width:44px;padding:0;font-size:20px}
+[hidden]{display:none!important}
 .ico[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .big{width:100%;min-height:56px;font-size:18px}
@@ -119,55 +120,57 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 #reader{width:100%;min-height:240px;border-radius:12px;overflow:hidden;background:#000}
 #reader video{border-radius:12px}
 .mrow{display:flex;gap:8px}
-/* eau */
-.water{border:3px solid var(--line);border-radius:4px;padding:12px 14px}
-.wtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.wtop b{font:900 40px/1 Archivo,system-ui,sans-serif;font-stretch:80%}.wtop small{color:var(--mut);font-weight:600}
-#wg.done{color:var(--w);font-weight:800}
-.wbtn{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-.bar.w{margin:10px 0 12px;height:20px;border-radius:10px}
-.bar.w i{position:relative;overflow:hidden;border-radius:10px;background-color:var(--w);background-image:radial-gradient(circle at 20% 72%,rgba(255,255,255,.6) 0 1.6px,transparent 2.2px),radial-gradient(circle at 65% 45%,rgba(255,255,255,.45) 0 1.2px,transparent 1.8px),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,30,80,.28));background-size:54px 20px,76px 20px,100% 100%;background-repeat:repeat-x,repeat-x,no-repeat;animation:bub 1.9s linear infinite}
-.bar.w i::before,.bar.w i::after{content:"";position:absolute;inset:0;background-repeat:repeat-x}
-.bar.w i::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20'%3E%3Cpath d='M0 7 Q10 1 20 7 T40 7 T60 7 T80 7 V20 H0Z' fill='white' fill-opacity='.30'/%3E%3C/svg%3E");background-size:80px 20px;animation:river 2.6s linear infinite}
-.bar.w i::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cpath d='M0 11 Q15 7 30 11 T60 11 T90 11 T120 11 V20 H0Z' fill='white' fill-opacity='.18'/%3E%3C/svg%3E");background-size:120px 20px;animation:river2 4.2s linear infinite}
-@keyframes river{from{background-position:0 0}to{background-position:80px 0}}
-@keyframes river2{from{background-position:0 0}to{background-position:120px 0}}
-@keyframes bub{from{background-position:0 0,0 0,0 0}to{background-position:54px 0,76px 0,0 0}}
-.bar.w.full{animation:glow 2s ease-in-out infinite;overflow:visible}
-.bar.w.full i{filter:brightness(1.15) saturate(1.25)}
-@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(90,166,240,.45)}50%{box-shadow:0 0 18px 3px rgba(90,166,240,.85)}}
-/* potassium : rondelles de banane */
-.bar.k{height:20px;border-radius:10px}
-.bar.k i{position:relative;overflow:hidden;border-radius:10px;background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(0,40,40,.25))}
-.pc{position:absolute;left:-12px;width:calc(var(--z,7px) + 3px);height:calc(var(--z,7px) + 3px);border-radius:50%;background:radial-gradient(circle,#fff7d1 0 20%,#7d6a2c 21% 30%,#fff7d1 31% 58%,#f3db72 59% 76%,#d4b03e 77%);box-shadow:0 1px 1px rgba(0,0,0,.18);animation:drift var(--d,7s) linear var(--dl,0s) infinite,turn var(--s,5s) linear infinite}
-.pc.b{filter:brightness(.93)}
-@keyframes drift{from{left:-12px}to{left:calc(100% + 4px)}}
-@keyframes turn{to{transform:rotate(360deg)}}
+/* onglet Macros */
+.tm{background:#0b0b0c;--bg:#0b0b0c}
+.tm .top{flex-wrap:nowrap}.tm h1{font-size:28px;font-stretch:85%}
+.tm .dnav{background:#19191b;border-radius:22px;gap:0;padding:0 2px}.tm .dnav button{border:0;background:none;width:38px}.tm .dnav #cal[aria-expanded=true]{color:#2fd3c1}.tm .dnav b{min-width:80px;font-size:14px;font-weight:650}
+.mc{background:#19191b;border-radius:20px;padding:14px;margin-bottom:10px}
+.mc b{font-weight:800}.mc .g{color:#a9a9a4}
+.rg{position:relative;flex:none}.rg svg{display:block;transform:rotate(-90deg);overflow:visible}.rg circle{fill:none}
+.rg circle[pathLength]{transition:stroke-dasharray .5s,stroke-dashoffset .5s}
+.rg>b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-stretch:80%;line-height:1.1}
+.mh{display:flex;align-items:center;gap:16px}.mh .rg{width:146px}.mh .rg>b{font-size:34px}.mh .rg small{font-size:13px;font-weight:600;font-stretch:100%;color:#a9a9a4}
+.ml{flex:1;display:grid;grid-template-columns:10px 1fr auto;gap:9px 8px;align-items:center;font-size:14px}.ml i{width:10px;height:10px;border-radius:50%}.ml>:nth-child(3n){text-align:right;white-space:nowrap}
+.mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mt3 .mc{padding:12px 2px;text-align:center}
+.mt3 .rg{width:82px;margin:0 auto 8px}.mt3 .rg>b{font-size:21px}.mt3 .n{font-size:14px;font-weight:650}.mt3 .v{font-size:12px;color:#a9a9a4;white-space:nowrap}.mt3 .v.bad{color:#ff6a5a;font-weight:700}
 /* protéines : fibre musculaire */
-.bar.p{position:relative;height:20px;border-radius:10px}
-.bar.p i{position:relative;overflow:hidden;border-radius:10px;background-color:#c7354f;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(90,0,20,.18) 22px 24px),linear-gradient(180deg,#e8667c,#c7354f 50%,#8f1f36);transform-origin:left center;animation:flex 2.2s ease-in-out infinite}
-.bar.p i::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,220,200,.55),transparent);animation:pump 2.2s ease-in-out infinite}
-@keyframes flex{0%,100%{transform:scaleY(.88)}45%{transform:scaleY(1.06)}}
-@keyframes pump{0%{left:-40%}70%,100%{left:110%}}
+.fib{animation:flex 2.2s ease-in-out infinite}.hl{animation:pump 2.2s ease-in-out infinite}
+@keyframes flex{0%,100%{stroke-width:7}45%{stroke-width:10.5}}
+@keyframes pump{0%{stroke-dashoffset:0;opacity:0}20%{opacity:.7}80%{opacity:.5}100%{stroke-dashoffset:var(--e);opacity:0}}
+/* potassium : rondelles de banane */
+.pc{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff7d1 0 16%,#7d6a2c 18% 32%,#fff7d1 34% 52%,#f3db72 54% 74%,#d4b03e 77%);offset-path:path("M41 8A33 33 0 1 1 40.9 8");animation:drift 7s linear infinite}
+@keyframes drift{0%{offset-distance:0%;opacity:0}8%,92%{opacity:1}100%{offset-distance:var(--e);opacity:0}}
 /* sel : cristaux + alerte */
-.bar.s{height:20px;border-radius:10px}
-.bar.s i{position:relative;overflow:hidden;border-radius:10px}
-.bar.s i::before,.bar.s i::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;animation:tw 2.4s ease-in-out infinite}
-.bar.s i::before{background-image:radial-gradient(circle at 15% 30%,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 58% 72%,#fff 0 1.1px,transparent 1.7px);background-size:40px 20px}
-.bar.s i::after{background-image:radial-gradient(circle at 35% 62%,#fff 0 1.3px,transparent 1.9px),radial-gradient(circle at 82% 25%,#fff 0 1px,transparent 1.6px);background-size:52px 20px;animation-delay:-1.2s}
-@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
-.bar.s.hot i{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{filter:brightness(1.3)}}
-.bar.s.over i{background:light-dark(#9e1c12,#d8392c)}
-.bar.s.over{animation:shake 2.5s ease-in-out infinite}
+.cr{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:1px;background:#fff;offset-path:path("M41 8A33 33 0 1 1 40.9 8");animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:1}}
+.rg.hot #bs{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{stroke:#ff9d90}}
+.rg.over #bs{stroke:#d8392c}.rg.over{animation:shake 2.5s ease-in-out infinite}
 @keyframes shake{0%,20%,100%{transform:translateX(0)}4%{transform:translateX(-3px)}8%{transform:translateX(3px)}12%{transform:translateX(-2px)}16%{transform:translateX(2px)}}
-@media(prefers-reduced-motion:reduce){.bar.w.full,.bar.p i,.bar.p i::after,.bar.s i::before,.bar.s i::after,.bar.s.hot i,.bar.s.over,.pc,.spin,.bar.w i,.bar.w i::before,.bar.w i::after{animation:none}.bar i{transition:none}}
+/* rapport potassium / sodium */
+.mk{display:flex;align-items:center;gap:18px}.mk>div:first-child{flex:1;font-size:14px;font-weight:650}
+.kz{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;position:relative;margin-top:10px}.kz i{height:7px;border-radius:4px}
+.kz em{position:absolute;top:-4px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid #19191b;transition:left .5s}
+#tr{text-align:right;font-size:14px;font-weight:600;line-height:1.2}#tr b{display:block;font-size:24px}
+/* eau */
+.water{position:relative;overflow:hidden;padding:16px 14px}
+.wfill{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s}
+.wfill svg{position:absolute;left:0;top:-7px;width:200%;height:14px;animation:river 4s linear infinite}.wfill::after{content:"";position:absolute;inset:6px 0 0;background:#1d5fa8}
+@keyframes river{to{transform:translateX(-50%)}}
+.bu{position:absolute;z-index:1;bottom:-8px;width:6px;height:6px;border-radius:50%;background:#9cc9f5;animation:bub 3s linear infinite}
+@keyframes bub{to{transform:translateY(-90px);opacity:0}}
+.wtop{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.wtop b{font-size:26px;font-stretch:80%;line-height:1.2}#wg{white-space:nowrap}.wtop .n{font-weight:650}
+.wbtn{display:flex;gap:6px;flex:none}.wbtn button{border:0;background:#f4f4f1;color:#111;border-radius:22px;padding:0 11px;font-size:14px}.wbtn button:last-child{background:#2f3a47;color:#f4f4f1;width:44px;padding:0;font-size:20px}
+.water.full{animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 6px rgba(90,166,240,.35)}50%{box-shadow:0 0 16px 2px rgba(90,166,240,.8)}}
+@media(max-width:359px){.mh{gap:10px}.mh .rg{width:120px}.mh .rg svg{width:120px;height:120px}.mh .rg>b{font-size:27px}.mt3 .v{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.fib,.hl,.pc,.cr,.rg.hot #bs,.rg.over,.wfill svg,.bu,.water.full,.spin{animation:none}.hl{opacity:0}.pc{offset-distance:calc(var(--e)*var(--i)/4)}.bar i{transition:none}}
 </style>
 </head>
-<body>
+<body class="tm">
 <div class="wrap">
   <div class="top">
-    <h1>Mon suivi</h1>
+    <h1 id="ttl">Macros</h1>
     <div class="dnav">
       <button class="ico" id="cal" aria-label="Ouvrir le calendrier" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
       <button class="ico" id="prev" aria-label="Jour précédent">‹</button>
@@ -183,28 +186,22 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
   </div>
 
   <div class="tab" id="t-macros">
-  <div class="label" aria-live="polite">
-    <div class="t">Macronutriments</div>
-    <div class="kc"><span>Calories</span><div><b id="tk">0</b> <small>kcal</small></div></div>
-    <div class="row"><span class="n">Protéines</span><span class="v" id="tp"></span><div class="bar p"><i id="bp"></i></div></div>
-    <div class="row"><span class="n">Potassium</span><span class="v" id="tka"></span><div class="bar k"><i id="bk"></i></div></div>
-    <div class="row"><span class="n">Sel</span><span class="v" id="ts"></span><div class="bar s"><i id="bs"></i></div></div>
-    <div class="row"><span class="n">Glucides</span><span class="v" id="tc"></span></div>
-    <div class="row sub"><span class="n">dont sucres</span><span class="v" id="tsu"></span></div>
-    <div class="row"><span class="n">Lipides</span><span class="v" id="tf"></span></div>
-    <div class="ratio"><span>Rapport potassium / sodium</span><span id="tr">–</span></div>
-  </div>
-
-
-  <section>
-    <h2>Eau</h2>
-    <div class="water">
-      <div class="wtop"><span><b id="ww">0</b> <small>ml</small></span><small id="wg"></small></div>
-      <div class="bar w"><i id="bw"></i></div>
-      <div class="wbtn"><button data-w="250">+ 250 ml</button><button data-w="500">+ 500 ml</button><button data-w="-250" aria-label="Retirer 250 ml">− 250</button></div>
+  <div aria-live="polite">
+    <div class="mc mh">
+      <div class="rg"><svg width="146" height="146" viewBox="0 0 146 146" stroke-width="14" stroke-linecap="round" aria-hidden="true"><circle cx="73" cy="73" r="64" stroke="#2b2b2f" id="k0"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#ff5d6c" id="kp"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#f28b3c" id="kc"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#b9a2ff" id="kf"/></svg><b><span id="tk">0</span><small>kcal</small></b></div>
+      <div class="ml"><i style="background:#ff5d6c"></i><span>Protéines</span><b id="tp2"></b><i style="background:#f28b3c"></i><span>Glucides</span><b id="tc"></b><i></i><span class="g">dont sucres</span><span class="g" id="tsu"></span><i style="background:#b9a2ff"></i><span>Lipides</span><b id="tf"></b></div>
     </div>
-  </section>
-
+    <div class="mt3">
+      <div class="mc"><div class="rg" id="rp"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle class="fib" id="bp" cx="41" cy="41" r="33" pathLength="100" stroke="#d93f56" stroke-width="10" stroke-dasharray="0 100"/><circle class="fib" id="bp2" cx="41" cy="41" r="33" pathLength="100" stroke="#ff8b97" stroke-width="10" stroke-dasharray="0 100"/><circle class="hl" cx="41" cy="41" r="33" pathLength="100" stroke="#ffd9dd" stroke-width="7" stroke-dasharray="8 100"/></svg><b id="pp"></b></div><div class="n">Protéines</div><div class="v" id="tp"></div></div>
+      <div class="mc"><div class="rg" id="rk"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle stroke-linecap="round" id="bk" cx="41" cy="41" r="33" pathLength="100" stroke="#2fd3c1" stroke-width="10" stroke-dasharray="0 100"/></svg><span id="ban"></span><b id="pk"></b></div><div class="n">Potassium</div><div class="v" id="tka"></div></div>
+      <div class="mc"><div class="rg" id="rs"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle stroke-linecap="round" id="bs" cx="41" cy="41" r="33" pathLength="100" stroke="#ff6a5a" stroke-width="10" stroke-dasharray="0 100"/></svg><span id="sal"></span><b id="ps"></b></div><div class="n">Sel</div><div class="v" id="ts"></div></div>
+    </div>
+    <div class="mc mk"><div>Potassium / sodium<div class="kz" aria-hidden="true"><i style="background:#ff6a5a"></i><i style="background:#f2cd3a"></i><i style="background:#4cc46e"></i><i style="background:#5aa6f0"></i><em id="kn" hidden></em></div></div><div id="tr">–</div></div>
+  </div>
+  <div class="mc water" id="wat">
+    <div class="wfill" id="bw"><svg viewBox="0 0 800 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7Q50-5 100 7T200 7T300 7T400 7T500 7T600 7T700 7T800 7V14H0Z" fill="#1d5fa8"/></svg><i class="bu" style="left:18%"></i><i class="bu" style="left:46%;animation-delay:-1s"></i><i class="bu" style="left:72%;animation-delay:-2s"></i></div>
+    <div class="wtop"><div><span class="n">Eau</span><br><b id="ww">0</b> <span id="wg"></span></div><div class="wbtn"><button data-w="250" aria-label="Ajouter 250 ml">+250</button><button data-w="500" aria-label="Ajouter 500 ml">+500</button><button data-w="-250" aria-label="Retirer 250 ml">−</button></div></div>
+  </div>
   </div>
 
   <div class="tab" id="t-micros" hidden>
@@ -571,19 +568,27 @@ function render(){
   $("dlab").textContent=d===today?"Aujourd'hui":day.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
   $("next").disabled=d>=today;
   $("tk").textContent=nf(t.kcal);
-  $("tp").innerHTML=nf(t.p,1)+" g <small>/ "+nf(goals.p)+"</small>";
-  $("tka").innerHTML=nf(t.k)+" mg <small>/ "+nf(goals.k)+"</small>";
-  $("ts").innerHTML=nf(t.sel,2)+" g <small>max "+nf(goals.sel,1)+"</small>";
-  $("tc").textContent=nf(t.c,1)+" g";$("tsu").textContent=nf(t.s,1)+" g";$("tf").textContent=nf(t.f,1)+" g";
-  $("bp").style.width=Math.min(100,t.p/goals.p*100)+"%";$("bk").style.width=Math.min(100,t.k/goals.k*100)+"%";$("bs").style.width=Math.min(100,t.sel/goals.sel*100)+"%";
-  $("ts").className="v"+(t.sel>goals.sel?" bad":"");
-  {const sb=$("bs").parentNode,rs=t.sel/goals.sel;sb.classList.toggle("hot",rs>=.8&&rs<=1);sb.classList.toggle("over",rs>1)}
+  // anneau des calories : part des protéines, glucides et lipides
+  const E=[["kp",t.p*4],["kc",t.c*4],["kf",t.f*9]],es=E.reduce((a,x)=>a+x[1],0);let at=0;
+  for(const[id,x]of E){const s=es?x/es*100:0,o=$(id),one=s>99.5;o.style.opacity=s>0?1:0;o.setAttribute("stroke-dasharray",one?"100 0":Math.max(.01,s-5)+" 100");o.setAttribute("stroke-dashoffset",one?0:-(at+Math.min(2.5,s/2)));at+=s}
+  $("k0").style.opacity=es?0:1;
+  $("tp2").textContent=nf(t.p,1)+" g";$("tc").textContent=nf(t.c,1)+" g";$("tsu").textContent=nf(t.s,1)+" g";$("tf").textContent=nf(t.f,1)+" g";
+  const pct=(x,g)=>Math.max(0,x/g*100),ring=(id,q)=>{q=Math.min(100,q);$(id).style.opacity=q>0?1:0;$(id).setAttribute("stroke-dasharray",q>=100?"100 0":q+" 100");return q};
+  const qp=pct(t.p,goals.p),qk=pct(t.k,goals.k),qs=pct(t.sel,goals.sel);
+  $("pp").textContent=nf(qp)+"%";$("pk").textContent=nf(qk)+"%";$("ps").textContent=nf(qs)+"%";
+  for(const[i,q]of[["pp",qp],["pk",qk],["ps",qs]])$(i).style.fontSize=Math.round(q)>=100?"17px":"";
+  $("tp").textContent=nf(t.p)+" / "+nf(goals.p)+" g";$("tka").textContent=nf(t.k)+" / "+nf(goals.k)+" mg";$("ts").textContent=nf(t.sel,1)+" / max "+nf(goals.sel,1)+" g";
+  {const q=ring("bp",qp),n=Math.floor(q/3);$("bp2").style.opacity=n?1:0;$("bp2").setAttribute("stroke-dasharray",n?Array(n).fill(".7 2.3").join(" ")+" 0 100":"0 100");$("rp").style.setProperty("--e",-Math.max(0,q-8));$("rp").querySelector(".hl").style.display=q>12?"":"none"}
+  {const q=ring("bk",qk);$("rk").style.setProperty("--e",q+"%");$("ban").hidden=q<10}
+  {const q=ring("bs",qs);[...$("sal").children].forEach((c,i)=>c.hidden=2+i*5>q-1);$("rs").classList.toggle("hot",qs>=80&&qs<=100);$("rs").classList.toggle("over",qs>100)}
+  $("ts").className="v"+(qs>100?" bad":"");
   $("ww").textContent=nf(water);
-  {const full=water>=goals.w;$("wg").textContent=full?"objectif atteint ✓":"objectif "+nf(goals.w)+" ml";$("wg").classList.toggle("done",full);$("bw").parentNode.classList.toggle("full",full)}
-  $("bw").style.width=Math.min(100,water/goals.w*100)+"%";
+  {const full=water>=goals.w;$("wg").textContent=full?"ml · objectif atteint ✓":"/ "+nf(goals.w)+" ml";$("wat").classList.toggle("full",full)}
+  $("bw").style.height=water>0?Math.min(100,water/goals.w*100)+(water>=goals.w?10:0)+"%":"0";$("bw").style.visibility=water>0?"":"hidden";
   const na=t.sel/2.5*1000,r=na>0?t.k/na:null;
   const lv=r==null?null:r<1?["mauvais","r0"]:r<1.75?["moyen","r1"]:r<2.5?["bon","r2"]:["très bon","r3"];
-  $("tr").textContent=lv?nf(r,2)+" · "+lv[0]:"–";$("tr").className=lv?lv[1]:"";
+  $("tr").innerHTML=lv?"<b>"+nf(r,2)+"</b>"+lv[0]:"–";$("tr").className=lv?lv[1]:"";
+  $("kn").hidden=!lv;if(lv)$("kn").style.left=Math.min(97,Math.max(3,(r<1?r:1+(r-1)/.75)*25))+"%";
   renderMicro();
   $("ent").innerHTML=entries.length?entries.map((e,i)=>`<li><span class="nm">${esc(e.n)}</span><span class="mt">${e.h?esc(e.h)+" · ":""}${nf(e.g)} g · ${nf(e.v.kcal*e.g/100)} kcal · ${nf(e.v.p*e.g/100,1)} g prot. · ${nf(e.v.k*e.g/100)} mg K</span><span class="bt"><button data-e="${i}" aria-label="Modifier">Modif.</button><button data-d="${i}" aria-label="Supprimer">✕</button></span></li>`).join(""):'<li class="empty">Rien pour ce jour. Scanne un produit ou cherche un aliment.</li>';
 }
@@ -593,7 +598,7 @@ document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");i
 
 /* ---------- Onglets ---------- */
 function setTab(t){document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!=="t-"+t);
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));scrollTo(0,0)}
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));document.body.classList.toggle("tm",t==="macros");$("ttl").textContent=t==="macros"?"Macros":"Mon suivi";scrollTo(0,0)}
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t)};
 
 /* ---------- Recherche ---------- */
@@ -875,11 +880,12 @@ function init(){
   const f=get("foods");foods=f&&Array.isArray(f.items)?f.items:[];
   showGoals();loadDay();
 }
-$("bk").innerHTML=[[3,7,0,6,"a",7],[11,9,-2.5,8,"b",8],[6,8,-5,4.5,"a",6],[12,6.5,-1.2,9,"b",7],[4,10,-7,5.5,"b",9],[10,7.5,-4,7,"a",5],[7,8.5,-6.2,6.5,"a",6]].map(([t,d,dl,s,c,z])=>`<span class="pc ${c}" style="top:${t}px;--d:${d}s;--dl:${dl}s;--s:${s}s;--z:${z}px"></span>`).join("");
+$("ban").innerHTML=[0,1,2,3].map(i=>`<i class="pc" style="--i:${i+.5};animation-delay:${-i*1.75}s"></i>`).join("");
+$("sal").innerHTML=Array.from({length:20},(_,i)=>`<i class="cr" style="offset-distance:${2+i*5}%;margin:${i*7%5-2}px;animation-delay:${-(i*.7%2.4)}s"></i>`).join("");
 init();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(new Date())!==iso(day)&&!entries.length){day=new Date();loadDay()}});
 SY.start();
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{}));
 }
 </script>
 </body>
