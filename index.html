@@ -184,17 +184,9 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 #mq{flex:none;align-self:flex-start;border:0;background:none;padding:0 4px;min-height:28px;font-size:12px;font-weight:600;color:#a9a9a4;text-align:left;text-decoration:underline;text-underline-offset:3px}
 #mnote{flex:none;font-size:13px;line-height:1.4;color:#a9a9a4;margin:2px 4px 0}
 /* protéines : fibre musculaire */
-.fib{animation:flex 2.2s ease-in-out infinite}.hl{animation:pump 2.2s ease-in-out infinite}
-@keyframes flex{0%,100%{stroke-width:7}45%{stroke-width:10.5}}
-@keyframes pump{0%{stroke-dashoffset:0;opacity:0}20%{opacity:.7}80%{opacity:.5}100%{stroke-dashoffset:var(--e);opacity:0}}
 /* potassium : rondelles de banane */
-.pc{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff7d1 0 16%,#7d6a2c 18% 32%,#fff7d1 34% 52%,#f3db72 54% 74%,#d4b03e 77%);offset-path:path("M41 8A33 33 0 1 1 40.9 8");animation:drift 7s linear infinite}
-@keyframes drift{0%{offset-distance:0%;opacity:0}8%,92%{opacity:1}100%{offset-distance:var(--e);opacity:0}}
 /* sel : cristaux + alerte */
-.cr{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:1px;background:#fff;offset-path:path("M41 8A33 33 0 1 1 40.9 8");animation:tw 2.4s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.1}50%{opacity:1}}
-.rg.hot #bs{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{stroke:#ff9d90}}
-.rg.over #bs{stroke:#d8392c}.rg.over{animation:shake 2.5s ease-in-out infinite}
+.mt3 .rg{height:82px}.mt3 canvas{position:absolute;left:-3px;top:-4px;width:88px;height:88px}.rg.over{animation:shake 2.5s ease-in-out infinite}
 @keyframes shake{0%,20%,100%{transform:translateX(0)}4%{transform:translateX(-3px)}8%{transform:translateX(3px)}12%{transform:translateX(-2px)}16%{transform:translateX(2px)}}
 /* rapport potassium / sodium */
 .mk{display:flex;align-items:center;gap:18px}.mk>div:first-child{flex:1;font-size:14px;font-weight:650}
@@ -214,7 +206,7 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 .water.full{animation:glow 2s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 6px rgba(90,166,240,.35)}50%{box-shadow:0 0 16px 2px rgba(90,166,240,.8)}}
 @media(max-width:359px){.mh{gap:10px}.mh .rg{width:120px}.mh .rg svg{width:120px;height:120px}.mh .rg>b{font-size:27px}.mt3 .v{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.fib,.hl,.pc,.cr,.rg.hot #bs,.rg.over,.wfill svg,.bu,.water.full,.spin{animation:none}.hl{opacity:0}.pc{offset-distance:calc(var(--e)*var(--i)/4)}.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.rg.over,.wfill svg,.bu,.water.full,.spin{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body class="tm">
@@ -242,9 +234,9 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
       <div class="ml"><i style="background:#ff5d6c"></i><span>Protéines</span><b id="tp2"></b><i style="background:#f28b3c"></i><span>Glucides</span><b id="tc"></b><i></i><span class="g">dont sucres</span><span class="g" id="tsu"></span><i style="background:#b9a2ff"></i><span>Lipides</span><b id="tf"></b></div>
     </div>
     <div class="mt3">
-      <div class="mc"><div class="rg" id="rp"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle class="fib" id="bp" cx="41" cy="41" r="33" pathLength="100" stroke="#d93f56" stroke-width="10" stroke-dasharray="0 100"/><circle class="fib" id="bp2" cx="41" cy="41" r="33" pathLength="100" stroke="#ff8b97" stroke-width="10" stroke-dasharray="0 100"/><circle class="hl" cx="41" cy="41" r="33" pathLength="100" stroke="#ffd9dd" stroke-width="7" stroke-dasharray="8 100"/></svg><b id="pp"></b></div><div class="n">Protéines</div><div class="v" id="tp"></div></div>
-      <div class="mc"><div class="rg" id="rk"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle stroke-linecap="round" id="bk" cx="41" cy="41" r="33" pathLength="100" stroke="#2fd3c1" stroke-width="10" stroke-dasharray="0 100"/></svg><span id="ban"></span><b id="pk"></b></div><div class="n">Potassium</div><div class="v" id="tka"></div></div>
-      <div class="mc"><div class="rg" id="rs"><svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true"><circle cx="41" cy="41" r="33" stroke="#2b2b2f" stroke-width="10"/><circle stroke-linecap="round" id="bs" cx="41" cy="41" r="33" pathLength="100" stroke="#ff6a5a" stroke-width="10" stroke-dasharray="0 100"/></svg><span id="sal"></span><b id="ps"></b></div><div class="n">Sel</div><div class="v" id="ts"></div></div>
+      <div class="mc"><div class="rg" id="rp"><canvas aria-hidden="true"></canvas><b id="pp"></b></div><div class="n">Protéines</div><div class="v" id="tp"></div></div>
+      <div class="mc"><div class="rg" id="rk"><canvas aria-hidden="true"></canvas><b id="pk"></b></div><div class="n">Potassium</div><div class="v" id="tka"></div></div>
+      <div class="mc"><div class="rg" id="rs"><canvas aria-hidden="true"></canvas><b id="ps"></b></div><div class="n">Sel</div><div class="v" id="ts"></div></div>
     </div>
     <div class="mc mk"><div>Potassium / sodium<div class="kz" aria-hidden="true"><i style="background:#ff6a5a"></i><i style="background:#f2cd3a"></i><i style="background:#4cc46e"></i><i style="background:#5aa6f0"></i><em id="kn" hidden></em></div></div><div id="tr">–</div></div>
   </div>
@@ -726,14 +718,12 @@ function render(){
   for(const[id,x]of E){const s=es?x/es*100:0,o=$(id),one=s>99.5;o.style.opacity=s>0?1:0;o.setAttribute("stroke-dasharray",one?"100 0":Math.max(.01,s-5)+" 100");o.setAttribute("stroke-dashoffset",one?0:-(at+Math.min(2.5,s/2)));at+=s}
   $("k0").style.opacity=es?0:1;
   $("tp2").textContent=nf(t.p,1)+" g";$("tc").textContent=nf(t.c,1)+" g";$("tsu").textContent=nf(t.s,1)+" g";$("tf").textContent=nf(t.f,1)+" g";
-  const pct=(x,g)=>Math.max(0,x/g*100),ring=(id,q)=>{q=Math.min(100,q);$(id).style.opacity=q>0?1:0;$(id).setAttribute("stroke-dasharray",q>=100?"100 0":q+" 100");return q};
+  const pct=(x,g)=>Math.max(0,x/g*100);
   const qp=pct(t.p,goals.p),qk=pct(t.k,goals.k),qs=pct(t.sel,goals.sel);
   $("pp").textContent=nf(qp)+"%";$("pk").textContent=nf(qk)+"%";$("ps").textContent=nf(qs)+"%";
   for(const[i,q]of[["pp",qp],["pk",qk],["ps",qs]])$(i).style.fontSize=Math.round(q)>=100?"17px":"";
   $("tp").textContent=nf(t.p)+" / "+nf(goals.p)+" g";$("tka").textContent=nf(t.k)+" / "+nf(goals.k)+" mg";$("ts").textContent=nf(t.sel,1)+" / max "+nf(goals.sel,1)+" g";
-  {const q=ring("bp",qp),n=Math.floor(q/3);$("bp2").style.opacity=n?1:0;$("bp2").setAttribute("stroke-dasharray",n?Array(n).fill(".7 2.3").join(" ")+" 0 100":"0 100");$("rp").style.setProperty("--e",-Math.max(0,q-8));$("rp").querySelector(".hl").style.display=q>12?"":"none"}
-  {const q=ring("bk",qk);$("rk").style.setProperty("--e",q+"%");$("ban").hidden=q<10}
-  {const q=ring("bs",qs);[...$("sal").children].forEach((c,i)=>c.hidden=2+i*5>q-1);$("rs").classList.toggle("hot",qs>=80&&qs<=100);$("rs").classList.toggle("over",qs>100)}
+  $("rs").classList.toggle("over",qs>100);RONDS.set(qp,qk,qs);
   $("ts").className="v"+(qs>100?" bad":"");
   $("ww").textContent=nf(water);
   {const full=water>=goals.w;$("wg").textContent=full?"ml · objectif atteint ✓":"/ "+nf(goals.w)+" ml";$("wat").classList.toggle("full",full)}
@@ -811,13 +801,58 @@ $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)goTab(b.da
 
 /* ---------- Recherche ---------- */
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
+/* ---------- Ronds animés : fibres musculaires, aurore, cristaux de sel ----------
+   Dessinés à 30 images par seconde, seulement quand Macros est à l'écran. */
+const RONDS=(()=>{
+const TAU=Math.PI*2,TOP=-Math.PI/2,R=38,L=(a,b,t)=>a+(b-a)*t,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const noi=(x,s)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return L(rnd(i+s*57),rnd(i+1+s*57),u)*2-1};
+const P=(a,r)=>[50+r*Math.cos(a),50+r*Math.sin(a)];
+const track=(c,w=9)=>{c.lineWidth=w;c.strokeStyle="#242427";c.beginPath();c.arc(50,50,R,0,TAU);c.stroke()};
+const dot=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(.01,r),0,TAU);c.fill()};
+const glow=(c,x,y,r,rgb,o)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${rgb},${o})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+const A={
+faisceau(c,t,q){track(c,3);const end=TAU*q,S=[],N=20,st=.05;c.lineCap="round";
+  for(let s=0;s<N;s++){const ph=s*2.4,ro=s<7?2.2:5.4,ext=(.05+rnd(s)*.3)*cl(q*8),e=end+ext,n=Math.ceil(e/st);let pr=null;
+    for(let i=0;i<=n;i++){const a=i/n*e,w=Math.pow(Math.max(0,Math.sin(a*1.5-t*2.1)),2),nk=cl(a*5+.25),fr=cl((a-end+.55)/.75),f=ph+a*2.6+Math.sin(t*.8+a*1.2)*1.1+t*.35,
+      r=(ro*(.72+.75*w)+noi(a*2.2+t*1.1,s)*1.5)*nk,off=r*Math.cos(f)+fr*fr*(Math.sin(t*(2+rnd(s+3)*2.4)+s*1.9-a*3)*7+(rnd(s+8)-.5)*8),z=Math.sin(f),p=P(TOP+a,Math.max(27.5,Math.min(48.5,R+off)));
+      if(pr)S.push([z,pr,p,s,L(1,.45,fr),w]);pr=p}}
+  S.sort((a,b)=>a[0]-b[0]);for(const[z,a,b,s,w,bu]of S){const k=(z+1)/2,h=s%4;c.lineWidth=L(1.1,2.5,k)*w;c.strokeStyle=`rgb(${L(92,[255,240,255,226][h],k)|0},${L(16,[92,66,132,52][h]+50*bu,k)|0},${L(30,[104,86,128,74][h]+30*bu,k)|0})`;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();
+    if(k>.86&&w>.8){c.lineWidth=.55;c.strokeStyle=`rgba(255,226,220,${(k-.86)*5*(.35+.65*bu)})`;c.stroke()}}},
+aurore(c,t,q){track(c,3);const end=TAU*q,n=90;c.globalCompositeOperation="lighter";
+  const C=["47,211,193","60,150,255","120,235,120","47,211,193","150,120,255"];
+  for(let s=0;s<5;s++){const up=[],dn=[];for(let i=0;i<=n;i++){const a=i/n*end,f=Math.pow(cl(Math.min(a,end-a)*2.2),.7),m=Math.sin(a*(2+s%3)+t*(1.1+s*.23)*(s%2?-1:1)+s*2)*5*f,w=(2.2+2.6*(1+Math.sin(a*3-t*1.7+s*1.7))/2)*f+.4;up.push(P(TOP+a,R+m+w));dn.push(P(TOP+a,R+m-w))}
+    c.fillStyle=`rgba(${C[s]},.42)`;c.beginPath();up.concat(dn.reverse()).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill()}
+  for(let j=0;j<16;j++){const a=((rnd(j)+t*(.03+.05*rnd(j+9)))%1)*end,r=R+Math.sin(t*1.3+j*2)*9,[x,y]=P(TOP+a,r),o=.5+.5*Math.sin(t*3+j*1.7);glow(c,x,y,3.4,"210,255,248",.7*o);dot(c,x,y,.75,`rgba(255,255,255,${o})`)}
+  c.globalCompositeOperation="source-over"},
+geode(c,t,q,hot){track(c,3);const N=74,m=N*q,D=[],end=TAU*q,sw=((t*.24)%1.25)*(end+.8)-.4;
+  for(let i=0;i<m;i++){const k=ease(cl((m-i)/3)),cy=.82+.18*Math.sin(t*1.1+i*2.3),a=TOP+(i+.5)/N*TAU+(rnd(i)-.5)*.05,ins=i%4===3,H=(ins?3.5+rnd(i+3)*3:5.5+rnd(i+3)*7.5)*k*cy;D.push([ins?1:rnd(i+5),a,H,ins,i])}
+  D.sort((x,y)=>x[0]-y[0]);
+  for(const[,a,H,ins,i]of D){const dir=ins?-1:1,b=ins?R-2:R-3.5,w=(1.5+rnd(i+8)*1.35)*Math.min(1,H/3),ti=(rnd(i+2)-.5)*.75+Math.sin(t*.9+i)*.05,[x,y]=P(a,b),d=a+(ins?Math.PI:0)+ti,ux=Math.cos(d),uy=Math.sin(d),vx=-uy,vy=ux,
+      q1=(o,h)=>[x+ux*h+vx*o,y+uy*h+vy*o],sh=H*.74,ri=w*(rnd(i+11)-.5)*.7,l=Math.exp(-Math.pow((a-TOP-sw)/.3,2)),F=(p,col)=>{c.fillStyle=col;c.beginPath();p.forEach((z,n)=>n?c.lineTo(...z):c.moveTo(...z));c.closePath();c.fill()};
+    const li=.5+.5*Math.cos(d+Math.PI*.75),A1=hot?[L(150,235,li),L(20,72,li),L(24,66,li)]:[L(225,255,li),L(112,216,li),L(58,176,li)],B1=hot?[L(235,255,li),L(62,168,li),L(56,156,li)]:[L(255,255,li),L(196,250,li),L(156,238,li)],mx=(v,g)=>`rgb(${v.map(z=>L(z,255,l*g)|0)})`;
+    F([q1(-w,0),q1(-w,sh),q1(ri*.5,H),q1(ri,sh*.92),q1(ri,0)],mx(A1,.6));F([q1(w,0),q1(w,sh),q1(ri*.5,H),q1(ri,sh*.92),q1(ri,0)],mx(B1,1));
+    if(l>.6&&!ins){const[gx,gy]=q1(ri*.5,H);c.globalCompositeOperation="lighter";glow(c,gx,gy,5.5,"255,225,195",(l-.6)*1.7);c.globalCompositeOperation="source-over"}}},
+};
+const O=[["rp",A.faisceau],["rk",A.aurore],["rs",A.geode]].map(([id,a])=>{const e=document.querySelector("#"+id+" canvas");return{e,c:e.getContext("2d"),a,q:0,to:0}});
+const still=matchMedia("(prefers-reduced-motion:reduce)"),seen=()=>!document.hidden&&!document.getElementById("t-macros").hidden;
+let id=0,last=0,T=2,big=true;
+function size(){big=false;for(const o of O){const w=Math.round(o.e.getBoundingClientRect().width*Math.min(3,devicePixelRatio||1));if(w&&o.e.width!==w)o.e.width=o.e.height=w}}
+function draw(){for(const o of O){const k=o.e.width/100,c=o.c;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,100,100);if(o.q<.004)track(c,3);else o.a(c,T,o.q,o.hot)}}
+function step(n){id=0;if(!seen())return;if(big)size();
+  if(still.matches){for(const o of O)o.q=o.to;draw();return}
+  if(n-last>=30){const d=Math.min(.1,(n-last)/1000);last=n;T+=d;for(const o of O){o.q+=(o.to-o.q)*(1-Math.exp(-d*3.4));if(Math.abs(o.to-o.q)<.001)o.q=o.to}draw()}
+  id=requestAnimationFrame(step)}
+const wake=r=>{if(r)big=true;if(!id&&seen())id=requestAnimationFrame(step)};
+document.addEventListener("visibilitychange",()=>wake());
+return{wake,set(...v){v.forEach((x,i)=>O[i].to=Math.max(0,Math.min(1,(+x||0)/100)));O[2].hot=v[2]>100;wake()}}})();
 // Agrandit les anneaux selon la place libre à l'écran (sans jamais faire défiler plus).
 function fit(){
   const m=$("t-macros");if(m.hidden)return;
   const H=m.querySelector(".mh"),T=[...m.querySelectorAll(".mt3 .mc")],all=[H,...T];all.forEach(x=>x.style.removeProperty("--s"));
   const small=innerWidth<360,hh=H.clientHeight,hw=H.clientWidth,t=T[0],th=t.clientHeight,tw=t.clientWidth,txt=t.querySelector(".n").offsetHeight+t.querySelector(".v").offsetHeight;
   const a=small?1:Math.min(1.25,(hh-28)/146,(hw-28-16-165)/146),b=Math.min(1.5,(th-32-txt)/82,(tw-14)/82);
-  H.style.setProperty("--s",Math.max(1,a).toFixed(3));T.forEach(x=>x.style.setProperty("--s",Math.max(1,b).toFixed(3)))}
+  H.style.setProperty("--s",Math.max(1,a).toFixed(3));T.forEach(x=>x.style.setProperty("--s",Math.max(1,b).toFixed(3)));RONDS.wake(true)}
 addEventListener("resize",fit);
 let hits=[],offHits=[],offTimer=0;
 function drawRes(){
@@ -1229,8 +1264,6 @@ function init(){
   const sp=get("supps");supps=sp&&Array.isArray(sp.items)?sp.items:SUP0;drawSups();
   showGoals();loadDay();
 }
-$("ban").innerHTML=[0,1,2,3].map(i=>`<i class="pc" style="--i:${i+.5};animation-delay:${-i*1.75}s"></i>`).join("");
-$("sal").innerHTML=Array.from({length:20},(_,i)=>`<i class="cr" style="offset-distance:${2+i*5}%;margin:${i*7%5-2}px;animation-delay:${-(i*.7%2.4)}s"></i>`).join("");
 init();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(new Date())!==iso(day)&&!entries.length){day=new Date();loadDay()}});
 SY.start();
