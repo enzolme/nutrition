@@ -127,18 +127,20 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mt3 .mc{padding:12px 2px;text-align:center}
 .mt3 .rg{width:82px;margin:calc((var(--s,1) - 1)*41px) auto calc((var(--s,1) - 1)*41px + 8px)}.mt3 .rg>b{font-size:21px}.mt3 .n{font-size:14px;font-weight:650}.mt3 .v{font-size:12px;color:#a9a9a4;white-space:nowrap}.mt3 .v.bad{color:#ff6a5a;font-weight:700}
 /* onglet Micros */
-.mh2{padding:10px 14px;flex:none;min-height:166px;display:flex;align-items:center;gap:14px}
-.mh2 .rg{width:112px}.mh2 .rg>b{font-size:32px}.mh2 .rg small{font-size:12px;font-weight:600;font-stretch:100%;color:#a9a9a4}
-.mi{flex:1 1 0;align-self:stretch;display:flex;flex-direction:column;gap:4px}
-.mseg{display:grid;grid-template-columns:1fr 1fr;background:#0b0b0c;border-radius:20px;padding:3px}.mseg button{border:0;background:none;border-radius:17px;min-height:34px;padding:0;font-size:13px;color:#a9a9a4}.mseg button[aria-pressed=true]{background:#f4f4f1;color:#111}
-#minfo{flex:1;font-size:13px;line-height:1.35;color:#a9a9a4}#minfo b{display:block;font-size:16px;font-stretch:88%;color:#f4f4f1;margin-bottom:2px}#minfo .f{display:flex;justify-content:space-between;gap:8px}#minfo .f span:first-child{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#minfo .f span:last-child{white-space:nowrap;color:#f4f4f1}
-#mq{align-self:flex-start;text-align:left;border:0;background:none;padding:0;min-height:24px;font-size:12px;font-weight:600;color:#a9a9a4;text-decoration:underline;text-underline-offset:3px}
-.mgr{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(100px,1fr);gap:8px}
-.mt{border:2px solid transparent;background:#19191b;border-radius:18px;padding:4px 2px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4f4f1;line-height:1.25}
-.mt[aria-pressed=true]{border-color:#f4f4f1}
-.mt .rg{width:54px;height:54px;margin:calc((var(--s,1) - 1)*27px) 0 calc((var(--s,1) - 1)*27px + 4px)}.mt .rg>b{font-size:14px}
-.mt .n{font-size:13px;font-weight:650}.mt .v{font-size:11px;font-weight:500;color:#a9a9a4;white-space:nowrap}
-.mt .hl{animation-duration:3.6s}
+.mh2{padding:10px 14px;flex:none;display:flex;align-items:center;gap:14px}
+.mh2 .rg{width:84px}.mh2 .rg>b{font-size:25px}.mh2 .rg small{font-size:11px;font-weight:600;font-stretch:100%;color:#a9a9a4}
+.mi{flex:1 1 0;font-size:13px;line-height:1.35;color:#a9a9a4}.mi b{display:block;font-size:18px;font-stretch:88%;color:#f4f4f1;margin-bottom:2px}
+.mseg{flex:none;display:grid;grid-template-columns:1fr 1fr;background:#19191b;border-radius:22px;padding:4px;margin-bottom:10px}.mseg button{border:0;background:none;border-radius:18px;min-height:36px;padding:0;font-size:14px;font-weight:650;color:#a9a9a4}.mseg button[aria-pressed=true]{background:#f4f4f1;color:#111}
+.mls{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-around;padding:5px 14px}
+.mr{display:block;width:100%;border:0;border-radius:0;background:none;min-height:0;padding:7px 0;text-align:left;color:#f4f4f1}
+.mr .l{display:grid;grid-template-columns:1fr auto 44px;align-items:baseline;gap:8px;font-size:15px;font-weight:650;line-height:1.25}.mr .l small{font-size:12px;font-weight:500;color:#a9a9a4;white-space:nowrap}.mr .l b{text-align:right;font-weight:800}
+.mr .bar{display:block;height:7px;margin-top:5px;background:#2b2b2f}.mr .bar i{border-radius:4px}
+.fd{display:block;margin-top:7px;font-size:13px;font-weight:500;line-height:1.45;color:#a9a9a4}.fd .f{display:flex;justify-content:space-between;gap:10px}.fd .f span:first-child{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd .f span:last-child{color:#f4f4f1;white-space:nowrap}
+.mok{flex:none}.mok h3{font-size:14px;font-weight:650;margin:2px 4px 7px}
+.mch{display:flex;flex-wrap:wrap;gap:7px}.mch button{border:2px solid transparent;background:#15301c;color:#c9f2d0;border-radius:18px;min-height:36px;padding:0 11px;font-size:13px;font-weight:600}.mch b{color:#63d471;font-weight:800}.mch button[aria-pressed=true]{border-color:#63d471}
+.mok .fd{background:#19191b;border-radius:14px;padding:9px 12px}
+#mq{flex:none;align-self:flex-start;border:0;background:none;padding:0 4px;min-height:32px;margin-top:4px;font-size:12px;font-weight:600;color:#a9a9a4;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#mnote{flex:none;font-size:13px;line-height:1.4;color:#a9a9a4;margin:2px 4px 0}
 /* protéines : fibre musculaire */
 .fib{animation:flex 2.2s ease-in-out infinite}.hl{animation:pump 2.2s ease-in-out infinite}
 @keyframes flex{0%,100%{stroke-width:7}45%{stroke-width:10.5}}
@@ -212,14 +214,14 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 
   <div class="tab" id="t-micros" hidden>
     <div class="mc mh2">
-      <div class="rg"><svg width="112" height="112" viewBox="0 0 112 112" fill="none" stroke-width="10" stroke-linecap="round" aria-hidden="true" id="mring"></svg><b><span id="mcount">0</span><small>sur 12</small></b></div>
-      <div class="mi">
-        <div class="mseg"><button id="mday" aria-pressed="true">Ce jour</button><button id="mweek" aria-pressed="false">7 jours</button></div>
-        <div id="minfo" aria-live="polite"></div>
-        <button id="mq"></button>
-      </div>
+      <div class="rg"><svg width="84" height="84" viewBox="0 0 112 112" fill="none" stroke-width="11" stroke-linecap="round" aria-hidden="true" id="mring"></svg><b><span id="mcount">0</span><small>sur 12</small></b></div>
+      <div class="mi" id="minfo" aria-live="polite"></div>
     </div>
-    <div class="mgr" id="mrows"></div>
+    <div class="mseg"><button id="mday" aria-pressed="true">Ce jour</button><button id="mweek" aria-pressed="false">7 jours</button></div>
+    <div class="mc mls" id="mrows"></div>
+    <div class="mok" id="mok"></div>
+    <button id="mq" aria-expanded="false"></button>
+    <div id="mnote" hidden></div>
   </div>
 
   <div class="tab" id="t-journal" hidden>
@@ -564,23 +566,23 @@ function renderMicro(){
   $("mday").setAttribute("aria-pressed",String(!mWeek));$("mweek").setAttribute("aria-pressed",String(mWeek));
   $("mcount").textContent=done;
   $("mring").innerHTML=MI.map((m,i)=>{const a=[i*30+7.500,i*30+22.500].map(x=>x*Math.PI/180).map(x=>(56+48*Math.cos(x)).toFixed(2)+" "+(56+48*Math.sin(x)).toFixed(2));return`<path d="M${a[0]}A48 48 0 0 1 ${a[1]}" stroke="${i<done?"#4cc46e":"#2b2b2f"}"/>`}).join("");
-  $("mrows").innerHTML=MI.map(([k,l,u,,d],i)=>{const p=P[i],q=Math.min(100,p),c=p>=100?"#4cc46e":p<50?"#ff6a5a":"#f2cd3a",sh=l.replace("Vitamine","Vit.");
-    return`<button class="mt" data-m="${k}" aria-pressed="${mOpen===k}"><span class="rg" style="--e:-92"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke-width="6" aria-hidden="true"><circle cx="27" cy="27" r="24" stroke="#2b2b2f"/><circle cx="27" cy="27" r="24" pathLength="100" stroke="${c}" stroke-linecap="round" stroke-dasharray="${q>=100?"100 0":q+" 100"}" style="opacity:${q>0?1:0}"/>${p>=100?`<circle class="hl" cx="27" cy="27" r="24" pathLength="100" stroke="#d6ffe0" stroke-width="4" stroke-dasharray="8 100" style="animation-delay:-${i*.5}s"/>`:""}</svg><b>${nf(p)}%</b></span><span class="n">${sh}</span><span class="v">${nf(t[i]/n,d)} / ${nf(mGoal(i),1)} ${u}</span></button>`}).join("");
-  const sel=MI.findIndex(m=>m[0]===mOpen);let o;
-  if(mOpen==="?")o="<b>Estimation</b>D'après le type d'aliment. Sel iodé et soleil (vitamine D) non comptés."+(miss.length?" Aliments non reconnus : "+esc(miss.slice(0,4).join(", "))+(miss.length>4?"…":"")+".":"");
-  else if(sel>=0){const[,l,u,,d]=MI[sel],top=[...by[sel]].sort((a,b)=>b[1]-a[1]).slice(0,3);
-    o=`<b>${l}</b>`+(top.map(([a,q])=>`<div class="f"><span>${esc(a)}</span><span>${nf(q/n,d)} ${u}</span></div>`).join("")||"Rien pour l'instant. Pense à : "+MIDEA[mOpen]+".")}
-  else if(!en.length)o="<b>Rien de noté</b>Ajoute un aliment dans Journal pour remplir les anneaux.";
-  else if(done===MI.length)o="<b>Tout est atteint</b>Tes 12 objectifs sont remplis.";
-  else{const w=P.indexOf(Math.min(...P));o=`<b>${MI.length-done} à compléter</b>Surtout ${MI[w][1].replace(/^./,c=>c.toLowerCase())} : ${MIDEA[MI[w][0]]}.`}
-  $("minfo").innerHTML=o;
-  $("mq").textContent=mOpen?"Retour":miss.length?miss.length+(miss.length>1?" aliments non comptés":" aliment non compté"):mWeek?"Moyenne sur "+n+" jour"+(n>1?"s":""):"D'où viennent ces chiffres ?";
-  fit();
+  const foods3=i=>{const[k,,u,,d]=MI[i],top=[...by[i]].sort((a,b)=>b[1]-a[1]).slice(0,3);
+    return`<span class="fd">${top.map(([a,q])=>`<span class="f"><span>${esc(a)}</span><span>${nf(q/n,d)} ${u}</span></span>`).join("")||"Rien pour l'instant."}${P[i]<100?`<span style="display:block">Pense à : ${MIDEA[k]}.</span>`:""}</span>`};
+  const low=P.map((p,i)=>i).filter(i=>P[i]<100).sort((a,b)=>P[a]-P[b]),ok=P.map((p,i)=>i).filter(i=>P[i]>=100);
+  $("mrows").hidden=!low.length;
+  $("mrows").innerHTML=low.map(i=>{const[k,l,u,,d]=MI[i],p=P[i],o=mOpen===k;
+    return`<button class="mr" data-m="${k}" aria-expanded="${o}"><span class="l"><span>${l}</span><small>${nf(t[i]/n,d)} / ${nf(mGoal(i),1)} ${u}</small><b>${Math.floor(p)}%</b></span><span class="bar"><i style="width:${p}%;background:${p<50?"#ff5d6c":"#ffc53d"}"></i></span>${o?foods3(i):""}</button>`}).join("");
+  const os=ok.find(i=>MI[i][0]===mOpen);
+  $("mok").innerHTML=ok.length?`<h3>Atteints</h3><div class="mch">${ok.map(i=>`<button data-m="${MI[i][0]}" aria-pressed="${mOpen===MI[i][0]}">${MI[i][1].replace("Vitamine","Vit.")} <b>${nf(P[i])}%</b></button>`).join("")}</div>${os!=null?foods3(os):""}`:"";
+  const w=low[0];
+  $("minfo").innerHTML=!en.length?"<b>Rien de noté</b>Ajoute un aliment dans Journal.":!low.length?"<b>Tout est atteint</b>Tes 12 objectifs sont remplis.":`<b>${low.length} à compléter</b>Surtout ${MI[w][1].replace(/^./,c=>c.toLowerCase())} : ${MIDEA[MI[w][0]]}.`;
+  $("mq").textContent=miss.length?miss.length+(miss.length>1?" aliments non comptés":" aliment non compté"):"D'où viennent ces chiffres ?";
+  $("mnote").textContent=(mWeek?"Moyenne sur "+n+" jour"+(n>1?"s remplis":" rempli")+". ":"")+"Estimation d'après le type d'aliment. Le sel iodé et la vitamine D du soleil ne sont pas comptés."+(miss.length?" Non reconnus : "+miss.slice(0,6).join(", ")+(miss.length>6?"…":"")+".":"");
 }
 // aliments riches (table Ciqual), proposés pour le micronutriment le plus en retard
 const MIDEA={ca:"emmental, yaourt ou sardines",mg:"graines de courge, amandes ou chocolat noir",fe:"bœuf, lentilles ou épinards",zn:"bœuf, emmental ou graines de courge",se:"noix du Brésil, thon ou maquereau",i:"cabillaud, moules ou œufs",a:"carotte, patate douce ou épinards",c:"kiwi, orange ou poivron",d:"sardines, saumon ou maquereau",e:"amandes, noisettes ou huile de colza",b9:"épinards, lentilles ou avocat",b12:"sardines, maquereau ou bœuf"};
-$("mrows").onclick=e=>{const b=e.target.closest("button[data-m]");if(b){mOpen=mOpen===b.dataset.m?"":b.dataset.m;renderMicro()}};
-$("mq").onclick=()=>{mOpen=mOpen?"":"?";renderMicro()};
+$("t-micros").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b){mOpen=mOpen===b.dataset.m?"":b.dataset.m;renderMicro()}});
+$("mq").onclick=()=>{const x=$("mnote");x.hidden=!x.hidden;$("mq").setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden)x.scrollIntoView({behavior:"smooth",block:"center"})};
 $("mday").onclick=()=>{mWeek=false;renderMicro()};$("mweek").onclick=()=>{mWeek=true;renderMicro()};
 
 function totals(en=entries){const t={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};for(const e of en)for(const[k]of F)t[k]+=(+(e.v&&e.v[k])||0)*(+e.g||0)/100;return t}
@@ -626,8 +628,6 @@ $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.d
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
 // Agrandit les anneaux selon la place libre à l'écran (sans jamais faire défiler plus).
 function fit(){
-  if(!$("t-micros").hidden){const T=[...document.querySelectorAll("#mrows .mt")];T.forEach(x=>x.style.removeProperty("--s"));if(!T.length)return;
-    const t=T[0],b=Math.min(1.6,(t.clientHeight-14-t.querySelector(".n").offsetHeight-t.querySelector(".v").offsetHeight)/54,(t.clientWidth-16)/54);T.forEach(x=>x.style.setProperty("--s",Math.max(1,b).toFixed(3)));return}
   const m=$("t-macros");if(m.hidden)return;
   const H=m.querySelector(".mh"),T=[...m.querySelectorAll(".mt3 .mc")],all=[H,...T];all.forEach(x=>x.style.removeProperty("--s"));
   const small=innerWidth<360,hh=H.clientHeight,hw=H.clientWidth,t=T[0],th=t.clientHeight,tw=t.clientWidth,txt=t.querySelector(".n").offsetHeight+t.querySelector(".v").offsetHeight;
