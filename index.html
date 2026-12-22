@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 80px) max(14px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 96px) max(14px,env(safe-area-inset-left))}
 h1{font:900 30px/1.05 Archivo,system-ui,sans-serif;font-stretch:80%;margin:0}
 h2{font:800 20px/1.1 Archivo,system-ui,sans-serif;font-stretch:85%;margin:0 0 10px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
@@ -91,14 +91,18 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .brow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.brow button{flex:1}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes r{to{transform:rotate(1turn)}}
+/* onglets */
+.tab[hidden]{display:none}.tab>:first-child{margin-top:0}.tab>details:first-child{border-top:0;padding-top:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:2px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tabs button{border:0;border-radius:0;background:none;min-height:64px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut)}
+.tabs button:focus-visible{outline-offset:-4px}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs [aria-current=page]{color:var(--ink);font-weight:800}.tabs [aria-current=page] svg{stroke-width:2.6}
 /* micronutriments */
 .mic{border:3px solid var(--line);border-radius:4px;padding:0 14px;margin-top:12px}
-.mic>summary{min-height:52px;gap:8px;list-style:none}
-.mic>summary::-webkit-details-marker{display:none}
-.mic>summary::after{content:"+";font:900 24px/1 Archivo,system-ui,sans-serif}
-.mic[open]>summary::after{content:"−"}
-.mic>summary b{font:900 18px/1 Archivo,system-ui,sans-serif;font-stretch:80%}
-.mic>summary small{margin-left:auto;color:var(--mut);font-weight:600;font-size:14px}
+.mich{display:flex;align-items:center;gap:8px;min-height:52px}
+.mich b{font:900 22px/1 Archivo,system-ui,sans-serif;font-stretch:80%}
+.mich small{margin-left:auto;color:var(--mut);font-weight:600;font-size:14px}
 .mseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 6px}
 .mseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mr{display:block;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;text-align:left;background:none}
@@ -178,8 +182,9 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <div class="note" style="margin-top:6px">• = jour rempli</div>
   </div>
 
+  <div class="tab" id="t-macros">
   <div class="label" aria-live="polite">
-    <div class="t">Valeurs du jour</div>
+    <div class="t">Macronutriments</div>
     <div class="kc"><span>Calories</span><div><b id="tk">0</b> <small>kcal</small></div></div>
     <div class="row"><span class="n">Protéines</span><span class="v" id="tp"></span><div class="bar p"><i id="bp"></i></div></div>
     <div class="row"><span class="n">Potassium</span><span class="v" id="tka"></span><div class="bar k"><i id="bk"></i></div></div>
@@ -190,12 +195,6 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <div class="ratio"><span>Rapport potassium / sodium</span><span id="tr">–</span></div>
   </div>
 
-  <details class="mic" id="mic">
-    <summary><b>Micronutriments</b><small id="mcount"></small></summary>
-    <div class="mseg"><button id="mday" aria-pressed="true">Ce jour</button><button id="mweek" aria-pressed="false">Moyenne 7 jours</button></div>
-    <div id="mrows"></div>
-    <p class="note" id="mnote"></p>
-  </details>
 
   <section>
     <h2>Eau</h2>
@@ -206,6 +205,18 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     </div>
   </section>
 
+  </div>
+
+  <div class="tab" id="t-micros" hidden>
+  <div class="mic" id="mic">
+    <div class="mich"><b>Micronutriments</b><small id="mcount"></small></div>
+    <div class="mseg"><button id="mday" aria-pressed="true">Ce jour</button><button id="mweek" aria-pressed="false">Moyenne 7 jours</button></div>
+    <div id="mrows"></div>
+    <p class="note" id="mnote"></p>
+  </div>
+  </div>
+
+  <div class="tab" id="t-journal" hidden>
   <section>
     <h2>Ajouter un aliment</h2>
     <div class="acts">
@@ -237,6 +248,9 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <ul class="ent" id="ent"></ul>
   </section>
 
+  </div>
+
+  <div class="tab" id="t-reglages" hidden>
   <details>
     <summary>Objectifs</summary>
     <div class="goals">
@@ -277,7 +291,15 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <p class="note" id="syst" hidden style="margin:10px 0 0">Synchro Mac ↔ téléphone active. <a href="#" id="sygo">Gérer</a></p>
     <div class="msg" id="bmsg"></div>
   </details>
+  </div>
 </div>
+
+<nav class="tabs" id="tabs" aria-label="Onglets">
+  <button data-t="macros" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3.2 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .9-3.5 2.1-4.6.2 1.6 1 2.4 1.9 2.7C10 9 10.300 5.600 12 3z"/></svg><span>Macros</span></button>
+  <button data-t="micros"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r=".8"/></svg><span>Micros</span></button>
+  <button data-t="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M7 5v14M10.500 5v14M14 5v14M17.500 5v14M21 5v14"/></svg><span>Journal</span></button>
+  <button data-t="reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/><circle cx="12" cy="12" r="6.800"/></svg><span>Réglages</span></button>
+</nav>
 
 <div class="scm" id="scm" hidden role="dialog" aria-label="Scanner un code-barres">
   <div class="scbox">
@@ -568,6 +590,11 @@ function render(){
 function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;render()}
 const saveDay=()=>put("day-"+iso(day),{entries,water});
 document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;water=Math.max(0,water+ +b.dataset.w);saveDay();render()};
+
+/* ---------- Onglets ---------- */
+function setTab(t){document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!=="t-"+t);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));scrollTo(0,0)}
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t)};
 
 /* ---------- Recherche ---------- */
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
