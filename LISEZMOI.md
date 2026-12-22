@@ -20,7 +20,7 @@ NUTRI|nom=Kebab poulet|g=380|kcal=225|prot=12|gluc=21|sucres=3|lip=10.3|sel=1.3|
 Facultatif : `code` (code-barres, pour que le scan reconnaisse le produit ensuite), `ca`, `mg`, `fe`, `zn`, `vitc`, `vite` (mg), `se`, `i`, `vita`, `vitd`, `b9`, `b12` (µg). Sel en g, potassium en mg.
 L'ancien format de sauvegarde JSON est aussi accepté.
 
-## Poids et maintien (ligne « Poids » du Journal)
+## Poids et maintien (bouton balance du Journal)
 
 La pesée du matin est enregistrée dans la journée (`kg`), une journée exclue porte `nc`.
 Fenêtre de 42 jours. Tendance = médiane des pentes entre toutes les pesées. Maintien = calories moyennes des jours comptés − pente (kg par jour) × 7 700.

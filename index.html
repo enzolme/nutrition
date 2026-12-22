@@ -130,6 +130,10 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 .xb{width:44px;padding:0;border:0;border-radius:22px;background:#2b2b2f;display:grid;place-items:center}.sv{border:0;border-radius:22px;font-weight:750}.dl{width:100%;border:0;background:none;color:#ff6a5a;margin-top:6px}#sfd{width:auto;min-width:150px}
 .add .ti{--c:#a9a9a4}.nod .dnav{display:none}.nod .top{min-height:44px}
 /* poids et maintien */
+.ja{gap:8px}#paste{width:104px;font-size:16px;gap:7px}#scan{gap:9px;font-size:17px}#manual{width:52px}
+.ja #pdp{flex:none;width:52px;padding:0;background:#13273b;color:#5aa6f0;display:grid;place-items:center;position:relative}
+#pdp.ok::after{content:"✓";position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:#63d471;color:#0b0b0c;font-size:13px;font-weight:900;line-height:20px;text-align:center;box-shadow:0 0 0 3px #0b0b0c}
+@media(max-width:359px){#paste{width:74px}#scan{font-size:16px}.ja #pdp,#manual{width:48px}}
 .pr{display:flex;align-items:center;gap:8px}.pr .fr{flex:1}.pr>.tg{flex:none}.ck.bl{background:#13273b;color:#5aa6f0}
 .nb{border-radius:18px;padding:12px 15px;font-size:15px;line-height:1.4;margin-bottom:14px;background:#2d2611;color:#f6e6bd}.nb b{color:#ffc53d}.nb.ok{background:#102a28;color:#d9f5f1;margin:0 0 12px}.nb.ok b{color:#2fd3c1}
 #pdw input{width:4.2ch}
@@ -262,13 +266,12 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
   </div>
 
   <div class="tab" id="t-journal" hidden>
-    <div class="ja"><button id="scan"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>Scanner</button><button id="paste"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Coller</button><button id="manual" aria-label="Saisir un aliment à la main"><svg class="ic" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button></div>
+    <div class="ja"><button id="scan"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>Scanner</button><button id="paste"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Coller</button><button id="pdp" aria-label="Entrer mon poids"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9.500a7 7 0 0 1 10 0l-2.200 3a4 4 0 0 0-5.600 0z"/><path d="M12 11l1-2.500"/></svg></button><button id="manual" aria-label="Saisir un aliment à la main"><svg class="ic" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button></div>
     <div class="se"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="q" placeholder="Chercher un aliment" aria-label="Chercher un aliment" autocomplete="off" enterkeyhint="search"></div>
     <ul class="list" id="res"></ul>
     <div class="msg" id="msg" aria-live="polite"></div>
     <div class="tl"><b id="jn"></b><span id="jt"></span></div>
     <ul class="jl" id="ent"></ul>
-    <ul class="jl" id="pdj"></ul>
     <ul class="jl" id="supj"></ul>
 
     <div class="shade" id="pdsh" hidden></div>
@@ -277,6 +280,7 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
       <label class="wt" id="pdw"><input id="pdk" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Poids en kilos"><span>kg</span></label>
       <div class="nb" id="pdn" aria-live="polite" hidden></div>
       <button class="big sv" id="pdok">Enregistrer</button>
+      <button class="dl" id="pdv" style="color:#a9a9a4">Voir mon maintien</button>
       <button class="dl" id="pddel" hidden>Supprimer cette pesée</button>
     </div>
     <div class="sheet" id="pdd" role="dialog" aria-label="Poids et maintien" hidden>
@@ -1011,8 +1015,7 @@ function pdStats(){
     r.err=Math.max(150,Math.ceil(2*se*KG/50)*50)}
   return r}
 const r50=x=>Math.round(x/50)*50,kgf=x=>x.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}),sgn=x=>(x>0?"+":x<0?"−":"")+kgf(Math.abs(x));
-function drawPd(){const r=pdStats();
-  $("pdj").innerHTML=`<li class="pr"><button class="fr" id="pdo">${tile("scale")}<span class="fx"><b>Poids</b><small>${r.n>=3?"Tendance "+kgf(r.trend)+" kg":"Pour mesurer ton maintien"}</small></span></button><button class="tg" id="pdp"><span class="ck${kg?"":" bl"}">${kg?kgf(kg)+" kg ✓":"Me peser"}</span></button></li>`}
+function drawPd(){const b=$("pdp");b.classList.toggle("ok",!!kg);b.setAttribute("aria-label",kg?"Poids : "+kgf(kg)+" kg, voir mon maintien":"Entrer mon poids")}
 const pdLock=o=>{$("pdsh").hidden=!o;document.documentElement.style.overflow=o?"hidden":""};
 function shutPd(){if(document.activeElement)document.activeElement.blur();for(const i of["pdf","pdd"]){$(i).hidden=true;$(i).style.bottom=$(i).style.maxHeight=""}pdLock(false)}
 const pdVal=()=>{const v=num($("pdk").value.trim());return v>=30&&v<=250?Math.round(v*10)/10:0};
@@ -1023,7 +1026,7 @@ function pdNote(){const v=pdVal(),n=$("pdn");n.hidden=true;$("pdw").classList.re
   n.innerHTML=Math.abs(x)>=4?`<b>${sgn(x)} kg ${q} : vérifie le chiffre</b>`:`<b>${sgn(x)} kg ${q} : surtout de l'eau</b><br>${r.n>=3?"Ta tendance est à "+kgf(r.trend)+" kg.":"C'est la tendance sur plusieurs semaines qui compte."}`;n.hidden=false}
 function openPd(){const t=iso(day)===iso(new Date());$("pdt").textContent=t?"Poids de ce matin":"Poids du "+day.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
   let last=0;for(let k=1;k<=14&&!last;k++){const q=get("day-"+iso(dAt(day,-k)));last=q&&+q.kg||0}
-  $("pdk").value=kg?kgf(kg):"";$("pdk").placeholder=last?kgf(last):"0";$("pddel").hidden=!kg;$("pdd").hidden=true;$("pdf").hidden=false;pdLock(true);pdNote();lift();$("pdk").focus({preventScroll:true});$("pdk").select()}
+  $("pdk").value=kg?kgf(kg):"";$("pdk").placeholder=last?kgf(last):"0";$("pddel").hidden=!kg;$("pdv").hidden=!pdStats().n;$("pdd").hidden=true;$("pdf").hidden=false;pdLock(true);pdNote();lift();$("pdk").focus({preventScroll:true});$("pdk").select()}
 function pdChart(r){const W=r.W,all=W.map(o=>o.kg),y0=r.b+r.sl*r.a,y1=r.b+r.sl*r.z;let lo=Math.min(...all,y0,y1),hi=Math.max(...all,y0,y1);const st=hi-lo>3?2:hi-lo>1.4?1:.5;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi<=lo)hi=lo+st;
   const X=x=>6+(x-r.a)/(r.z-r.a)*288,Y=v=>10+(hi-v)/(hi-lo)*130;let g="";for(let v=lo;v<=hi+.001;v+=st)g+=`<line x1="0" x2="300" y1="${Y(v)}" y2="${Y(v)}" stroke="#2b2b2f"/><text x="335" y="${Y(v)+4}" text-anchor="end" fill="#a9a9a4" font-size="12">${nf(v,1)}</text>`;
   return`<svg viewBox="0 0 335 150" width="100%" style="display:block" role="img" aria-label="Poids : tendance de ${kgf(y0)} à ${kgf(y1)} kg">${g}${W.map(o=>`<circle cx="${X(o.x).toFixed(1)}" cy="${Y(o.kg).toFixed(1)}" r="3.400" fill="#77777c"/>`).join("")}<line x1="${X(r.a)}" y1="${Y(y0).toFixed(1)}" x2="${X(r.z)}" y2="${Y(y1).toFixed(1)}" stroke="#2fd3c1" stroke-width="4" stroke-linecap="round"/></svg>`}
@@ -1041,7 +1044,8 @@ function drawPdd(){const r=pdStats(),t=iso(day)===iso(new Date()),low=!t&&totals
   H+=`<button class="big sv" id="pdgo">${kg?"Modifier mon poids":"Entrer mon poids"}${t?"":" du "+day.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</button><p style="margin-top:14px">Les jours sous ${nf(LOW)} kcal sont ignorés, pour qu'un oubli ne fausse pas tout. Pour un jour mal noté, va sur ce jour et touche « Exclure ». S'il y en a beaucoup, le résultat est moins précis.</p>`;
   $("pdb").innerHTML=H}
 function openPdd(){drawPdd();$("pdd").hidden=false;$("pdd").scrollTop=0;pdLock(true);lift()}
-$("pdj").onclick=e=>{if(e.target.closest("#pdp"))openPd();else if(e.target.closest("#pdo")){if(pdStats().n)openPdd();else openPd()}};
+$("pdp").onclick=()=>kg?openPdd():openPd();
+$("pdv").onclick=()=>{if(document.activeElement)document.activeElement.blur();$("pdf").hidden=true;openPdd()};
 $("pdx").onclick=$("pdy").onclick=$("pdsh").onclick=shutPd;
 $("pdk").oninput=pdNote;$("pdk").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("pdok").click()}};
 $("pdok").onclick=()=>{const v=pdVal();if(!v){$("pdw").classList.add("err");$("pdk").focus();return}kg=v;saveDay();shutPd();render()};
