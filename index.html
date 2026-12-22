@@ -122,17 +122,22 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .mrow{display:flex;gap:8px}
 /* onglet Macros */
 .tm{background:#0b0b0c;--bg:#0b0b0c}
+.tm .wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:calc(env(safe-area-inset-top) + 22px);padding-bottom:calc(env(safe-area-inset-bottom) + 78px)}
+.tm .top,.tm .calp{flex:none}
+#t-macros:not([hidden]){flex:1;display:flex;flex-direction:column}.mg{flex:5 0 auto;display:flex;flex-direction:column}
+.mg .mh{flex:2 0 auto}.mg .mt3{flex:2.4 0 auto}.mg .mk{flex:.8 0 auto}#t-macros .water{flex:1.6 0 auto;margin-bottom:0;display:flex;flex-direction:column;justify-content:center}
+.mt3 .mc{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tm .top{flex-wrap:nowrap}.tm h1{font-size:28px;font-stretch:85%}
 .tm .dnav{background:#19191b;border-radius:22px;gap:0;padding:0 2px}.tm .dnav button{border:0;background:none;width:38px}.tm .dnav #cal[aria-expanded=true]{color:#2fd3c1}.tm .dnav b{min-width:80px;font-size:14px;font-weight:650}
 .mc{background:#19191b;border-radius:20px;padding:14px;margin-bottom:10px}
 .mc b{font-weight:800}.mc .g{color:#a9a9a4}
-.rg{position:relative;flex:none}.rg svg{display:block;transform:rotate(-90deg);overflow:visible}.rg circle{fill:none}
+.rg{position:relative;flex:none;scale:var(--s,1)}.rg svg{display:block;transform:rotate(-90deg);overflow:visible}.rg circle{fill:none}
 .rg circle[pathLength]{transition:stroke-dasharray .5s,stroke-dashoffset .5s}
 .rg>b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-stretch:80%;line-height:1.1}
-.mh{display:flex;align-items:center;gap:16px}.mh .rg{width:146px}.mh .rg>b{font-size:34px}.mh .rg small{font-size:13px;font-weight:600;font-stretch:100%;color:#a9a9a4}
+.mh{display:flex;align-items:center;gap:16px}.mh .rg{width:146px;margin:calc((var(--s,1) - 1)*73px)}.mh .rg>b{font-size:34px}.mh .rg small{font-size:13px;font-weight:600;font-stretch:100%;color:#a9a9a4}
 .ml{flex:1;display:grid;grid-template-columns:10px 1fr auto;gap:9px 8px;align-items:center;font-size:14px}.ml i{width:10px;height:10px;border-radius:50%}.ml>:nth-child(3n){text-align:right;white-space:nowrap}
 .mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mt3 .mc{padding:12px 2px;text-align:center}
-.mt3 .rg{width:82px;margin:0 auto 8px}.mt3 .rg>b{font-size:21px}.mt3 .n{font-size:14px;font-weight:650}.mt3 .v{font-size:12px;color:#a9a9a4;white-space:nowrap}.mt3 .v.bad{color:#ff6a5a;font-weight:700}
+.mt3 .rg{width:82px;margin:calc((var(--s,1) - 1)*41px) auto calc((var(--s,1) - 1)*41px + 8px)}.mt3 .rg>b{font-size:21px}.mt3 .n{font-size:14px;font-weight:650}.mt3 .v{font-size:12px;color:#a9a9a4;white-space:nowrap}.mt3 .v.bad{color:#ff6a5a;font-weight:700}
 /* protéines : fibre musculaire */
 .fib{animation:flex 2.2s ease-in-out infinite}.hl{animation:pump 2.2s ease-in-out infinite}
 @keyframes flex{0%,100%{stroke-width:7}45%{stroke-width:10.5}}
@@ -157,7 +162,7 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .wfill svg{position:absolute;left:0;top:-7px;width:200%;height:14px;animation:river 4s linear infinite}.wfill::after{content:"";position:absolute;inset:6px 0 0;background:#1d5fa8}
 @keyframes river{to{transform:translateX(-50%)}}
 .bu{position:absolute;z-index:1;bottom:-8px;width:6px;height:6px;border-radius:50%;background:#9cc9f5;animation:bub 3s linear infinite}
-@keyframes bub{to{transform:translateY(-90px);opacity:0}}
+@keyframes bub{to{transform:translateY(-170px);opacity:0}}
 .wtop{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
 .wtop b{font-size:26px;font-stretch:80%;line-height:1.2}#wg{white-space:nowrap}.wtop .n{font-weight:650}
 .wbtn{display:flex;gap:6px;flex:none}.wbtn button{border:0;background:#f4f4f1;color:#111;border-radius:22px;padding:0 11px;font-size:14px}.wbtn button:last-child{background:#2f3a47;color:#f4f4f1;width:44px;padding:0;font-size:20px}
@@ -186,7 +191,7 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
   </div>
 
   <div class="tab" id="t-macros">
-  <div aria-live="polite">
+  <div class="mg" aria-live="polite">
     <div class="mc mh">
       <div class="rg"><svg width="146" height="146" viewBox="0 0 146 146" stroke-width="14" stroke-linecap="round" aria-hidden="true"><circle cx="73" cy="73" r="64" stroke="#2b2b2f" id="k0"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#ff5d6c" id="kp"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#f28b3c" id="kc"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#b9a2ff" id="kf"/></svg><b><span id="tk">0</span><small>kcal</small></b></div>
       <div class="ml"><i style="background:#ff5d6c"></i><span>Protéines</span><b id="tp2"></b><i style="background:#f28b3c"></i><span>Glucides</span><b id="tc"></b><i></i><span class="g">dont sucres</span><span class="g" id="tsu"></span><i style="background:#b9a2ff"></i><span>Lipides</span><b id="tf"></b></div>
@@ -589,7 +594,7 @@ function render(){
   const lv=r==null?null:r<1?["mauvais","r0"]:r<1.75?["moyen","r1"]:r<2.5?["bon","r2"]:["très bon","r3"];
   $("tr").innerHTML=lv?"<b>"+nf(r,2)+"</b>"+lv[0]:"–";$("tr").className=lv?lv[1]:"";
   $("kn").hidden=!lv;if(lv)$("kn").style.left=Math.min(97,Math.max(3,(r<1?r:1+(r-1)/.75)*25))+"%";
-  renderMicro();
+  renderMicro();fit();
   $("ent").innerHTML=entries.length?entries.map((e,i)=>`<li><span class="nm">${esc(e.n)}</span><span class="mt">${e.h?esc(e.h)+" · ":""}${nf(e.g)} g · ${nf(e.v.kcal*e.g/100)} kcal · ${nf(e.v.p*e.g/100,1)} g prot. · ${nf(e.v.k*e.g/100)} mg K</span><span class="bt"><button data-e="${i}" aria-label="Modifier">Modif.</button><button data-d="${i}" aria-label="Supprimer">✕</button></span></li>`).join(""):'<li class="empty">Rien pour ce jour. Scanne un produit ou cherche un aliment.</li>';
 }
 function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;render()}
@@ -598,11 +603,18 @@ document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");i
 
 /* ---------- Onglets ---------- */
 function setTab(t){document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!=="t-"+t);
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));document.body.classList.toggle("tm",t==="macros");$("ttl").textContent=t==="macros"?"Macros":"Mon suivi";scrollTo(0,0)}
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));document.body.classList.toggle("tm",t==="macros");$("ttl").textContent=t==="macros"?"Macros":"Mon suivi";scrollTo(0,0);fit()}
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t)};
 
 /* ---------- Recherche ---------- */
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
+// Agrandit les anneaux selon la place libre à l'écran (sans jamais faire défiler plus).
+function fit(){const m=$("t-macros");if(m.hidden)return;
+  const H=m.querySelector(".mh"),T=[...m.querySelectorAll(".mt3 .mc")],all=[H,...T];all.forEach(x=>x.style.removeProperty("--s"));
+  const small=innerWidth<360,hh=H.clientHeight,hw=H.clientWidth,t=T[0],th=t.clientHeight,tw=t.clientWidth,txt=t.querySelector(".n").offsetHeight+t.querySelector(".v").offsetHeight;
+  const a=small?1:Math.min(1.25,(hh-28)/146,(hw-28-16-165)/146),b=Math.min(1.5,(th-32-txt)/82,(tw-14)/82);
+  H.style.setProperty("--s",Math.max(1,a).toFixed(3));T.forEach(x=>x.style.setProperty("--s",Math.max(1,b).toFixed(3)))}
+addEventListener("resize",fit);
 let hits=[],offHits=[],offTimer=0;
 function drawRes(){
   const s=$("q").value.trim();
@@ -769,7 +781,7 @@ function drawCal(){
     h+=`<button data-day="${d}" class="${d===today?"td ":""}${d===sel?"sel ":""}${has?"has":""}"${d>today?" disabled":""} aria-label="${d}">${i}</button>`}
   $("calg").innerHTML=h;
 }
-$("cal").onclick=()=>{const p=$("calp"),o=p.hidden;p.hidden=!o;$("cal").setAttribute("aria-expanded",String(o));if(o){cm=new Date(day.getFullYear(),day.getMonth(),1);drawCal()}};
+$("cal").onclick=()=>{const p=$("calp"),o=p.hidden;p.hidden=!o;$("cal").setAttribute("aria-expanded",String(o));if(o){cm=new Date(day.getFullYear(),day.getMonth(),1);drawCal()}fit()};
 $("cmp").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);drawCal()};
 $("cmn").onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);drawCal()};
 $("calg").onclick=e=>{const b=e.target.closest("button[data-day]");if(!b||b.disabled)return;const[y,m,d]=b.dataset.day.split("-").map(Number);day=new Date(y,m-1,d);$("calp").hidden=true;$("cal").setAttribute("aria-expanded","false");loadDay()};
