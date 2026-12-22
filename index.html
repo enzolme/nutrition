@@ -99,6 +99,10 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .tabs button:focus-visible{outline-offset:-4px}
 .tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs [aria-current=page]{color:var(--ink);font-weight:800}.tabs [aria-current=page] svg{stroke-width:2.6}
+/* compléments */
+.sup{list-style:none;margin:0;padding:0}.sup li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.sup .nm{font-weight:800}.sup .mt{font-size:13px;color:var(--mut)}.sup .bt{display:flex;gap:6px}.sup .bt button{min-width:44px;padding:0 10px}
+.sup button.on{background:var(--ink);color:var(--bg)}
 /* fiche aliment : micronutriments */
 .mfd{margin:12px 0 0;border:0;padding:0}.mfd summary{font-size:14px}
 /* scanner */
@@ -250,6 +254,7 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
   <section>
     <h2>Journal</h2>
     <ul class="ent" id="ent"></ul>
+    <ul class="sup" id="supj"></ul>
   </section>
 
   </div>
@@ -267,6 +272,21 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
     <p class="note" style="font-weight:800;color:var(--ink)">Micronutriments</p>
     <div class="goals" id="mgoals"></div>
     <p class="note">Vide = valeur par défaut, en gris : profil sportif, homme de 18 à 24 ans. Références Anses, avec le magnésium relevé à 400 mg et le zinc à 14 mg (marge pour la sueur). Teneurs moyennes de la table Ciqual 2025 (Anses), kiwi jaune : USDA.</p>
+  </details>
+
+  <details id="supd">
+    <summary>Compléments</summary>
+    <p class="note" style="margin-top:0">Comptés tout seuls chaque jour à partir de leur date de début. Un jour où tu en oublies un, touche « Pris » dans Journal.</p>
+    <ul class="sup" id="sups"></ul>
+    <button id="supn" style="width:100%;margin-top:10px">Ajouter un complément</button>
+    <div class="panel" id="supf" hidden>
+      <input id="sfn" placeholder="Nom (ex. Magnésium)" aria-label="Nom du complément" style="font-weight:800">
+      <div class="note" style="margin:8px 0">Valeurs pour ta dose d'une journée, d'après l'étiquette. Laisse vide ce qui n'y est pas.</div>
+      <div class="g7" id="sfv"></div>
+      <div style="margin-top:10px"><label for="sfd" class="note">Compté à partir du</label><input id="sfd" type="date"></div>
+      <div class="msg" id="sfm"></div>
+      <div style="display:flex;gap:8px"><button class="pri big" id="sfok">Enregistrer</button><button id="sfx">Annuler</button></div>
+    </div>
   </details>
 
   <details id="sydet">
@@ -550,14 +570,22 @@ function mRow(n,v){ // moyenne du type d'aliment, d'après son nom puis d'après
   const r=t&&MT.find(r=>r[0]===t);return r?(r[3]&&+v.kcal>250?r[3]:r[2]):null}
 function micro(n,v){const r=mRow(n,v),m=(v&&v.m)||{};return MI.map(([k],i)=>m[k]!=null?+m[k]:r?r[i]:null)}
 function microTotals(en){const t=MI.map(()=>0),by=MI.map(()=>new Map()),miss=new Set();
-  for(const e of en){const a=micro(e.n,e.v),g=(+e.g||0)/100;if(a.every(x=>x==null)){miss.add(e.n);continue}
+  for(const e of en){const a=micro(e.n,e.v),g=(+e.g||0)/100;if(a.every(x=>x==null)){if(!e.sup)miss.add(e.n);continue}
     a.forEach((x,i)=>{if(x){t[i]+=x*g;by[i].set(e.n,(by[i].get(e.n)||0)+x*g)}})}
   return{t,by,miss:[...miss]}}
 const mGoal=i=>goals.m&&+goals.m[MI[i][0]]>0?+goals.m[MI[i][0]]:MI[i][3];
+/* ---------- Compléments : ajoutés tout seuls chaque jour, sans rien écrire dans le journal ---------- */
+const Z={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};
+// valeurs pour la dose d'une journée ; multivitamine : fiche Nutrimuscle « Multivitamines en gélules », 1 gélule
+const SUP0=[{id:"multi",n:"Multivitamines Nutrimuscle",i:"1 gélule",from:"2026-12-22",v:{...Z,m:{c:367.6,a:816,b9:282,d:60,b12:4.24}}},
+{id:"o3",n:"Oméga-3 Nutrimuscle",i:"4 capsules · EPA 1 520 mg · DHA 760 mg",from:"2026-12-22",v:{...Z,kcal:36,f:4,m:{}}}];
+let supps=SUP0,skip=[];
+const supOf=(d,sk)=>supps.filter(s=>!s.off&&d>=s.from).map(s=>({n:s.n,g:100,v:s.v,sup:s.id,no:(sk||[]).includes(s.id)}));
+const supOn=(d,sk)=>supOf(d,sk).filter(s=>!s.no);
 let mWeek=false,mOpen="";
 function renderMicro(){
-  let en=entries,n=1;
-  if(mWeek){en=[];n=0;for(let i=0;i<7;i++){const v=get("day-"+iso(new Date(day.getFullYear(),day.getMonth(),day.getDate()-i)));if(v&&Array.isArray(v.entries)&&v.entries.length){en.push(...v.entries);n++}}n=n||1}
+  let en=[...entries,...supOn(iso(day),skip)],n=1;
+  if(mWeek){en=[];n=0;for(let i=0;i<7;i++){const dd=iso(new Date(day.getFullYear(),day.getMonth(),day.getDate()-i)),v=get("day-"+dd);if(v&&Array.isArray(v.entries)&&v.entries.length){en.push(...v.entries,...supOn(dd,v.skip));n++}}n=n||1}
   const{t,by,miss}=microTotals(en),P=MI.map((m,i)=>t[i]/n/mGoal(i)*100),done=P.filter(p=>p>=100).length;
   $("mday").setAttribute("aria-pressed",String(!mWeek));$("mweek").setAttribute("aria-pressed",String(mWeek));
   $("mcount").textContent=done;
@@ -580,7 +608,7 @@ $("mday").onclick=()=>{mWeek=false;renderMicro()};$("mweek").onclick=()=>{mWeek=
 
 function totals(en=entries){const t={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};for(const e of en)for(const[k]of F)t[k]+=(+(e.v&&e.v[k])||0)*(+e.g||0)/100;return t}
 function render(){
-  const t=totals(),today=iso(new Date()),d=iso(day);
+  const t=totals([...entries,...supOn(iso(day),skip)]),today=iso(new Date()),d=iso(day);
   $("dlab").textContent=d===today?"Aujourd'hui":day.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
   $("next").disabled=d>=today;
   $("tk").textContent=nf(t.kcal);
@@ -606,10 +634,11 @@ function render(){
   $("tr").innerHTML=lv?"<b>"+nf(r,2)+"</b>"+lv[0]:"–";$("tr").className=lv?lv[1]:"";
   $("kn").hidden=!lv;if(lv)$("kn").style.left=Math.min(97,Math.max(3,(r<1?r:1+(r-1)/.75)*25))+"%";
   renderMicro();fit();
+  $("supj").innerHTML=supOf(d,skip).map(s=>`<li><div><div class="nm">${esc(s.n)}</div><div class="mt">Complément · compté tout seul</div></div><button data-s="${esc(s.sup)}" class="${s.no?"":"on"}" aria-pressed="${!s.no}">${s.no?"Pas pris":"Pris ✓"}</button></li>`).join("");
   $("ent").innerHTML=entries.length?entries.map((e,i)=>`<li><span class="nm">${esc(e.n)}</span><span class="mt">${e.h?esc(e.h)+" · ":""}${nf(e.g)} g · ${nf(e.v.kcal*e.g/100)} kcal · ${nf(e.v.p*e.g/100,1)} g prot. · ${nf(e.v.k*e.g/100)} mg K</span><span class="bt"><button data-e="${i}" aria-label="Modifier">Modif.</button><button data-d="${i}" aria-label="Supprimer">✕</button></span></li>`).join(""):'<li class="empty">Rien pour ce jour. Scanne un produit ou cherche un aliment.</li>';
 }
-function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;render()}
-const saveDay=()=>put("day-"+iso(day),{entries,water});
+function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;skip=v&&Array.isArray(v.skip)?v.skip:[];render()}
+const saveDay=()=>put("day-"+iso(day),{entries,water,...(skip.length?{skip}:{})});
 document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;water=Math.max(0,water+ +b.dataset.w);saveDay();render()};
 
 /* ---------- Onglets ---------- */
@@ -748,6 +777,25 @@ $("ent").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.d!=null){entries.splice(+b.dataset.d,1);saveDay();render()}
   else if(b.dataset.e!=null){const x=entries[+b.dataset.e];open({n:x.n,v:x.v,src:""},x.g,+b.dataset.e)}};
 
+/* ---------- Compléments (réglages) ---------- */
+let supEd=null;
+$("supj").onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;const k=b.dataset.s;skip=skip.includes(k)?skip.filter(x=>x!==k):[...skip,k];saveDay();render()};
+const SF=[["kcal","kcal"],["p","Prot. g"],["f","Lip. g"],["k","Potass. mg"]];
+function drawSups(){$("sups").innerHTML=supps.map((s,i)=>{const l=s.i||MI.filter(([k])=>s.v.m&&s.v.m[k]>0).map(([k,l,u])=>l.replace("Vitamine","Vit.")+" "+nf(s.v.m[k],1)+" "+u).join(" · ");
+    return`<li><div><div class="nm">${esc(s.n)}</div><div class="mt">${esc(l||"Aucune valeur")}</div></div><span class="bt"><button data-se="${i}" aria-label="Modifier ${esc(s.n)}">Modif.</button><button data-sd="${i}" aria-label="Supprimer ${esc(s.n)}">✕</button></span></li>`}).join("")||'<li class="mt">Aucun complément.</li>'}
+const saveSups=()=>{put("supps",{items:supps});drawSups();render()};
+function openSup(i){supEd=i;const s=i==null?{n:"",v:{...Z,m:{}},from:iso(new Date())}:supps[i];$("sfn").value=s.n;$("sfd").value=s.from;$("sfm").textContent="";
+  $("sfv").innerHTML=[...SF.map(([k,l])=>[k,l,s.v[k]||""]),...MI.map(([k,l,u])=>["m."+k,l.replace("Vitamine","Vit.").replace("Magnésium","Magnés.")+" "+u,s.v.m&&s.v.m[k]!=null?s.v.m[k]:""])].map(([k,l,v])=>`<div><label for="sf_${k}">${l}</label><input id="sf_${k}" data-sf="${k}" type="number" inputmode="decimal" step="any" min="0" value="${v}"></div>`).join("");
+  $("supf").hidden=false;$("supf").scrollIntoView({behavior:"smooth",block:"start"})}
+$("supn").onclick=()=>openSup(null);$("sfx").onclick=()=>{$("supf").hidden=true};
+$("sups").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.se!=null)openSup(+b.dataset.se);
+  else if(confirm("Supprimer « "+supps[+b.dataset.sd].n+" » ? Il ne sera plus compté, même les jours passés.")){supps=supps.filter((x,i)=>i!==+b.dataset.sd);$("supf").hidden=true;saveSups()}};
+$("sfok").onclick=()=>{const n=$("sfn").value.trim();if(!n){$("sfm").textContent="Donne-lui un nom.";$("sfn").focus();return}
+  const v={...Z,m:{}};$("sfv").querySelectorAll("input").forEach(x=>{const k=x.dataset.sf,q=+x.value;if(!(q>0))return;if(k.startsWith("m."))v.m[k.slice(2)]=q;else v[k]=q});
+  const o=supEd==null?null:supps[supEd],s={...(o||{id:"s"+Date.now()}),n,v,from:$("sfd").value||iso(new Date())};
+  if(o&&o.i&&JSON.stringify(o.v)!==JSON.stringify(v)&&o.id!=="o3")delete s.i;
+  supps=o?supps.map((x,i)=>i===supEd?s:x):[...supps,s];$("supf").hidden=true;saveSups()};
+
 /* ---------- Scanner ---------- */
 let qr=null,busy=false;
 async function lookup(code){
@@ -830,8 +878,8 @@ const r1=x=>Math.round(x*10)/10;
 $("xbtn").onclick=()=>{
   const n=+$("xper").value||90,now=new Date(),rows=[["date","kcal","proteines_g","glucides_g","sucres_g","lipides_g","sel_g","potassium_mg","ratio_k_na","eau_ml","nb_aliments","heure_dernier_aliment","aliments",...MI.map(m=>fold(m[1]).replace(/ /g,"_")+"_"+m[2].replace("µ","u"))].join(",")];let filled=0;
   for(let i=n-1;i>=0;i--){const d=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)),v=get("day-"+d),en=v&&Array.isArray(v.entries)?v.entries:[],w=v&&+v.water>0?+v.water:0;
-    if(!en.length&&!w)continue;filled++;const t=totals(en),na=t.sel/2.5*1000,hs=en.map(e=>e.h).filter(Boolean).sort();
-    rows.push([d,Math.round(t.kcal),r1(t.p),r1(t.c),r1(t.s),r1(t.f),Math.round(t.sel*100)/100,Math.round(t.k),na>0?Math.round(t.k/na*100)/100:"",w,en.length,hs.length?hs[hs.length-1]:"",cq(en.map(e=>(e.h?e.h+" ":"")+e.n+" ("+Math.round(+e.g||0)+" g)").join(" | ")),...microTotals(en).t.map(x=>Math.round(x*100)/100)].join(","))}
+    if(!en.length&&!w)continue;filled++;const al=[...en,...supOn(d,v.skip)],t=totals(al),na=t.sel/2.5*1000,hs=en.map(e=>e.h).filter(Boolean).sort();
+    rows.push([d,Math.round(t.kcal),r1(t.p),r1(t.c),r1(t.s),r1(t.f),Math.round(t.sel*100)/100,Math.round(t.k),na>0?Math.round(t.k/na*100)/100:"",w,en.length,hs.length?hs[hs.length-1]:"",cq(en.map(e=>(e.h?e.h+" ":"")+e.n+" ("+Math.round(+e.g||0)+" g)").join(" | ")),...microTotals(al).t.map(x=>Math.round(x*100)/100)].join(","))}
   if(!filled){bmsg("Aucune journée remplie sur cette période.");return}
   download("nutrition_"+iso(now)+".csv",rows.join("\n")+"\n","text/csv");bmsg(filled+" jour(s) exporté(s).");
 };
@@ -852,7 +900,7 @@ const SY=(()=>{
   function dirty(k){const d=dirtyMap();d[k]=Date.now();ls("dirty",d);schedule(1500)}
   function dirtyAll(){const d=dirtyMap();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))d[k]=Date.now()}ls("dirty",d);schedule(500)}
   function schedule(ms){if(!sess)return;clearTimeout(timer);timer=setTimeout(run,ms)}
-  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);return out}
+  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);const sk=[...new Set([...(a.skip||[]),...(b.skip||[])])];if(sk.length)out.skip=sk;return out}
   function mergeFoods(a,b){const m=new Map();for(const f of[...((b&&b.items)||[]),...((a&&a.items)||[])])m.set(String(f.n).toLowerCase(),f);return{items:[...m.values()].slice(-400)}}
   async function run(){
     if(!sess)return;if(busy){again=true;return}busy=true;msg("Synchronisation…");
@@ -902,6 +950,7 @@ const SY=(()=>{
 function init(){
   const s=get("settings");if(s&&s.goals)goals={...goals,...s.goals};
   const f=get("foods");foods=f&&Array.isArray(f.items)?f.items:[];
+  const sp=get("supps");supps=sp&&Array.isArray(sp.items)?sp.items:SUP0;drawSups();
   showGoals();loadDay();
 }
 $("ban").innerHTML=[0,1,2,3].map(i=>`<i class="pc" style="--i:${i+.5};animation-delay:${-i*1.75}s"></i>`).join("");
