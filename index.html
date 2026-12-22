@@ -85,7 +85,7 @@ summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:
 .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ti{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
 .ja{display:flex;gap:10px;margin-bottom:10px}.ja button{border:0;border-radius:20px;min-height:58px}
-#scan{flex:1;background:#f4f4f1;color:#111;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:750}#manual{width:58px;padding:0;background:#19191b;display:grid;place-items:center}
+#scan{flex:1;padding:0;background:#f4f4f1;color:#111;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:750}#paste{flex:none;width:118px;padding:0;background:#102a28;color:#2fd3c1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:750}#manual{flex:none;width:54px;padding:0;background:#19191b;display:grid;place-items:center}
 .se{position:relative}.se .ic{position:absolute;left:16px;top:15px;color:#a9a9a4;pointer-events:none}#q{border:0;border-radius:20px;min-height:50px;padding:0 16px 0 48px;background:#19191b}#q::placeholder{color:#a9a9a4}
 .list{list-style:none;margin:8px 0 0;padding:4px 14px;background:#19191b;border-radius:20px}.list:empty{display:none}
 .fr{display:flex;align-items:center;gap:13px;width:100%;border:0;border-radius:0;background:none;padding:7px 0;text-align:left;color:#f4f4f1;font-weight:500}
@@ -97,6 +97,12 @@ li+li>.fr{border-top:1px solid #2b2b2f}
 .ck{background:#15301c;color:#63d471;font-weight:700;font-size:14px;border-radius:16px;padding:8px 13px;white-space:nowrap}.ck.no{background:#2b2b2f;color:#c9c9c4}
 .jl .tg{border:0;min-height:44px;background:none;padding:0}.sl2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0 3px 57px;font-size:14px;font-weight:600}
 #msg:empty{display:none}
+/* coller depuis Claude */
+#pt{width:100%;height:84px;border:0;border-radius:16px;background:#0b0b0c;color:#f4f4f1;font-size:16px;padding:12px;display:block;resize:none}
+#pst .b2 button,#pst .full{border:0;border-radius:18px;min-height:52px;padding:0 8px;background:#2b2b2f;color:#f4f4f1;font-size:16px;font-weight:700;width:100%}#pst .w{background:#f4f4f1!important;color:#111!important}
+#pst p{font-size:14px;line-height:1.45;color:#a9a9a4;margin:14px 0 12px}#pst .err{color:#ffc53d}#pst .msg{min-height:0}#pst .msg:empty{display:none}
+#pls{list-style:none;margin:12px 0 14px;padding:0}#pls .gv input{background:#0b0b0c;width:70px;text-align:center;border-radius:12px}#pls .bad input{outline:2px solid #ff5d6c}
+@media(max-width:359px){#scan .ic,#paste .ic{display:none}#paste{width:86px}}
 /* fiche aliment */
 .shade{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.72)}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:15;max-width:560px;margin:0 auto;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);overflow:auto;overscroll-behavior:contain;background:#19191b;border-radius:28px 28px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 14px)}
@@ -245,7 +251,7 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
   </div>
 
   <div class="tab" id="t-journal" hidden>
-    <div class="ja"><button id="scan"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>Scanner</button><button id="manual" aria-label="Saisir un aliment à la main"><svg class="ic" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button></div>
+    <div class="ja"><button id="scan"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>Scanner</button><button id="paste"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Coller</button><button id="manual" aria-label="Saisir un aliment à la main"><svg class="ic" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button></div>
     <div class="se"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="q" placeholder="Chercher un aliment" aria-label="Chercher un aliment" autocomplete="off" enterkeyhint="search"></div>
     <ul class="list" id="res"></ul>
     <div class="msg" id="msg" aria-live="polite"></div>
@@ -253,6 +259,19 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
     <ul class="jl" id="ent"></ul>
     <ul class="jl" id="supj"></ul>
 
+    <div class="shade" id="psh" hidden></div>
+    <div class="sheet" id="pst" role="dialog" aria-label="Coller depuis Claude" hidden>
+      <div class="sf"><span class="ti" style="--c:#2fd3c1"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span><div class="fx"><b id="ptt" style="font-size:20px">Coller depuis Claude</b><small id="pts"></small></div><button id="ptx" class="xb" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="ptA">
+        <p id="pte"></p>
+        <textarea id="pt" placeholder="Colle ici la réponse de Claude" aria-label="Réponse de Claude"></textarea>
+        <button id="ptok" class="full w" style="margin-top:10px">Lire ce texte</button>
+        <p>Pour une nouvelle photo : copie la consigne, puis envoie-la à Claude avec ta photo. Copie sa réponse et reviens toucher « Coller ».</p>
+        <button id="ptc" class="full">Copier la consigne</button>
+        <div class="msg" id="ptm" aria-live="polite"></div>
+      </div>
+      <div id="ptB" hidden><ul id="pls"></ul><button id="ptadd" class="full w"></button></div>
+    </div>
     <div class="shade" id="shade" hidden></div>
     <div class="sheet" id="pan" role="dialog" aria-label="Aliment" hidden>
       <div class="sf"><span class="ti" id="fic"></span><div class="fx"><input id="fn" aria-label="Nom de l'aliment" autocomplete="off"><small id="fsub"></small></div><button id="cancel" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -823,7 +842,7 @@ function open(f,g,editIdx){
 function shut(){cur=null;document.activeElement&&document.activeElement.blur();$("pan").hidden=true;$("shade").hidden=true;$("pan").style.bottom=$("pan").style.maxHeight="";document.documentElement.style.overflow=""}
 // garde la fiche au-dessus du clavier de l'iPhone
 function lift(){const v=window.visualViewport;if(!v)return;const k=Math.max(0,innerHeight-v.height-v.offsetTop);
-  for(const id of["pan","supf"]){const o=$(id);if(o.hidden)continue;o.style.bottom=k>60?k+"px":"";o.style.maxHeight=k>60?v.height-12+"px":""}}
+  for(const id of["pan","supf","pst"]){const o=$(id);if(o.hidden)continue;o.style.bottom=k>60?k+"px":"";o.style.maxHeight=k>60?v.height-12+"px":""}}
 if(window.visualViewport)for(const e of["resize","scroll"])visualViewport.addEventListener(e,lift);
 const fwg=()=>num($("fw").value.trim());
 function mHint(){if(!cur)return;const r=mRow($("fn").value.trim(),cur.v);MI.forEach(([k],i)=>{$("m_"+k).placeholder=r&&r[i]!=null?nf(r[i],2):"?"});
@@ -840,18 +859,60 @@ $("fw").addEventListener("input",()=>{$("fwt").classList.remove("err");preview()
 $("fw").addEventListener("keydown",e=>{if(e.key==="Enter")$("add").click()});
 $("cancel").onclick=$("shade").onclick=shut;
 $("del").onclick=()=>{if(!cur||cur.edit==null)return;entries.splice(cur.edit,1);saveDay();shut();render()};
+function pushEntry(e){if(iso(day)===iso(new Date())){const n=new Date();e.h=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}entries.push(e)}
+function keepFood(e,src,code){const known=BASE.find(b=>b.n.toLowerCase()===e.n.toLowerCase());
+  if(!known||code||JSON.stringify(known.v)!==JSON.stringify(e.v)){foods=foods.filter(f=>f.n.toLowerCase()!==e.n.toLowerCase()&&!(code&&f.code===code));foods.push({n:e.n,v:e.v,src:src||"Mes aliments",code:code||""});foods=foods.slice(-400);put("foods",{items:foods})}}
 $("add").onclick=()=>{
   const g=fwg();if(!cur)return;if(!(g>0)){$("fwt").classList.add("err");$("fw").focus();return}
   const name=$("fn").value.trim();if(!name){$("fn").focus();return}
   const e={n:name,g,v:{...cur.v}};
   if(cur.edit!=null){if(entries[cur.edit]&&entries[cur.edit].h)e.h=entries[cur.edit].h;entries[cur.edit]=e}
-  else{if(iso(day)===iso(new Date())){const n=new Date();e.h=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}entries.push(e)}
+  else pushEntry(e);
   saveDay();
-  const known=BASE.find(b=>b.n.toLowerCase()===e.n.toLowerCase());
-  if(!known||JSON.stringify(known.v)!==JSON.stringify(e.v)){foods=foods.filter(f=>f.n.toLowerCase()!==e.n.toLowerCase()&&!(cur.code&&f.code===cur.code));foods.push({n:e.n,v:e.v,src:cur.src||"Mes aliments",code:cur.code||""});foods=foods.slice(-400);put("foods",{items:foods})}
+  keepFood(e,cur.src,cur.code);
   shut();msg("");render();
 };
 $("ent").onclick=e=>{const b=e.target.closest("button[data-e]");if(b){const x=entries[+b.dataset.e];if(x)open({n:x.n,v:x.v,src:""},x.g,+b.dataset.e)}};
+
+/* ---------- Coller depuis Claude ----------
+   Une ligne par aliment, valeurs pour 100 g, g = poids mangé :
+   NUTRI|nom=Kebab poulet|g=380|kcal=225|prot=12|gluc=21|sucres=3|lip=10.3|sel=1.3|potassium=240|source=estimation
+   Facultatif : code (code-barres), ca, mg, fe, zn, se, i, vita, vitc, vitd, vite, b9, b12. */
+const PKEY={kcal:"kcal",prot:"p",gluc:"c",sucres:"s",lip:"f",sel:"sel",potassium:"k"},PMIC={ca:"ca",mg:"mg",fe:"fe",zn:"zn",se:"se",i:"i",vita:"a",vitc:"c",vitd:"d",vite:"e",b9:"b9",b12:"b12"};
+const CONSIGNE=`Voici la photo d'un aliment, d'une étiquette ou d'un repas. Donne-moi ses valeurs pour mon appli Suivi nutrition.
+Lis le tableau nutritionnel s'il est visible. Sinon, identifie le produit, cherche ses vraies valeurs, et à défaut estime-les (Ciqual, USDA).
+Réponds avec une phrase courte, puis un bloc de code à copier avec une ligne par aliment, exactement dans ce format :
+NUTRI|nom=Kebab poulet|g=380|kcal=225|prot=12|gluc=21|sucres=3|lip=10.3|sel=1.3|potassium=240|source=estimation
+Règles : toutes les valeurs sont pour 100 g. g est le poids que je mange, en grammes ; enlève g si tu ne peux pas l'estimer. sel en grammes (sodium x 2,5), potassium en mg, estimé s'il manque. source vaut etiquette ou estimation. Le nom est court, en français, sans le caractère |.
+Ajoute si tu les connais : code (chiffres du code-barres), ca, mg, fe, zn, vitc, vite (en mg), se, i, vita, vitd, b9, b12 (en µg).`;
+function parseNutri(t){const out=[];for(const l of String(t||"").split(/\r?\n/)){const at=l.search(/NUTRI\s*\|/i);if(at<0)continue;
+    const o={};for(const x of l.slice(at).split("|").slice(1)){const q=x.indexOf("=");if(q>0)o[fold(x.slice(0,q)).trim()]=x.slice(q+1).replace(/`/g,"").trim()}
+    const n=(o.nom||"").slice(0,80);if(!n||o.kcal===undefined)continue;
+    const v={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0},m={};for(const k in PKEY)v[PKEY[k]]=num(o[k]);for(const k in PMIC)if(o[k]!==undefined&&o[k]!==""&&isFinite(+o[k].replace(",",".")))m[PMIC[k]]=num(o[k]);
+    if(v.kcal>930||v.p+v.c+v.f>105||v.sel>100)continue; // pas des valeurs pour 100 g
+    if(Object.keys(m).length)v.m=m;v.t="";
+    const code=(o.code||"").replace(/\D/g,"");out.push({n,v,g:num(o.g),code:code.length>=6?code:"",src:/etiquette/.test(fold(o.source||""))?"Lu sur l'étiquette par Claude":"Estimation de Claude"})}
+  return out}
+let pList=[];
+const lock=x=>{document.documentElement.style.overflow=x?"hidden":""};
+function shutPst(){document.activeElement&&document.activeElement.blur();$("pst").hidden=true;$("psh").hidden=true;$("pst").style.bottom=$("pst").style.maxHeight="";lock(false)}
+function showPst(multi,err){$("ptA").hidden=multi;$("ptB").hidden=!multi;$("ptt").textContent=multi?pList.length+" aliments":"Coller depuis Claude";$("pts").textContent=multi?"Vérifie les poids avant d'ajouter":"";
+  $("pte").textContent=err||"";$("pte").hidden=!err;$("pte").className=err?"err":"";$("ptm").textContent="";$("pst").hidden=false;$("psh").hidden=false;$("pst").scrollTop=0;lock(true)}
+function usePaste(t){
+  if(String(t||"").includes(CONSIGNE.slice(0,60))){$("pt").value="";showPst(false,"C'est la consigne que tu as copiée. Envoie-la à Claude avec ta photo, puis copie sa réponse.");return}
+  const L=parseNutri(t);
+  if(L.length===1){shutPst();const f=L[0];msg(/étiquette/.test(f.src)?"Lu sur l'étiquette par Claude"+(f.g?"":" : entre le poids")+".":"Estimé par Claude, vérifie le poids.");open(f,f.g||"");return}
+  if(L.length>1){pList=L;$("pls").innerHTML=L.map((f,i)=>`<li><div class="fr">${tile(icoOf(f.n,f.v))}<span class="fx"><b>${esc(f.n)}</b><small>${nf(f.v.kcal)} kcal pour 100 g</small></span><label class="gv"><input data-pg="${i}" type="text" inputmode="decimal" placeholder="0" value="${f.g?String(f.g).replace(".",","):""}" aria-label="Poids de ${esc(f.n)} en grammes"><span>g</span></label></div></li>`).join("");$("ptadd").textContent="Ajouter les "+L.length+" aliments";showPst(true);return}
+  if(/"app"\s*:\s*"suivi-nutrition"/.test(t)){const j=String(t).slice(String(t).indexOf("{"),String(t).lastIndexOf("}")+1);try{importText(j);shutPst();msg("C'est ajouté.");return}catch(e){}}
+  const s=String(t||"").trim();$("pt").value="";showPst(false,/NUTRI\s*\|/i.test(s)?"Ces valeurs ne sont pas pour 100 g, ou il en manque. Redemande à Claude avec la consigne.":s?"Le texte copié ne contient pas d'aliment. Rien n'a été ajouté.":"");
+}
+$("paste").onclick=async()=>{msg("");let t="";try{t=await navigator.clipboard.readText()}catch(e){t=""}usePaste(t)};
+$("ptok").onclick=()=>{const t=$("pt").value.trim();if(t)usePaste(t);else $("pt").focus()};
+$("ptx").onclick=$("psh").onclick=shutPst;
+$("ptc").onclick=async()=>{try{await navigator.clipboard.writeText(CONSIGNE);$("ptm").textContent="Consigne copiée ✓"}catch(e){$("pt").value=CONSIGNE;$("pt").select();$("ptm").textContent="Copie le texte de la case."}};
+$("ptadd").onclick=()=>{let ok=true;$("pls").querySelectorAll("input").forEach(x=>{const g=num(x.value.trim());pList[+x.dataset.pg].g=g;x.closest(".fr").classList.toggle("bad",!g);if(!g&&ok){ok=false;x.focus()}});if(!ok)return;
+  for(const f of pList){const e={n:f.n,g:f.g,v:f.v};pushEntry(e);keepFood(e,f.src,f.code)}
+  saveDay();shutPst();render()};
 
 /* ---------- Compléments (réglages) ---------- */
 let supEd=null;
