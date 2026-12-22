@@ -739,7 +739,7 @@ function cascade(t){if(calm())return;const L=[$("ttl")],b=$("t-"+t),
   sel={macros:".mh,.mt3>.mc,.mk,.water",micros:".mh2,.mseg,.mls,.mls>*,#mq",journal:".ja>*,.se,.tl,.jl,.jl>li",reglages:".gh,.jl,.jl>li"}[t];
   L.push(...b.querySelectorAll(sel));const H=innerHeight;
   for(const x of L){const r=x.getBoundingClientRect();if(!r.height||r.top>H)continue;
-    x.animate([{opacity:0,transform:"translateY(-7px)"},{opacity:1,transform:"none"}],{duration:260,delay:Math.max(0,r.top)/H*330,easing:"cubic-bezier(.2,.7,.3,1)",fill:"backwards"})}}
+    x.animate([{opacity:0,transform:"translateY(-7px)"},{opacity:1,transform:"none"}],{duration:600,delay:Math.max(0,r.top)/H*560,easing:"cubic-bezier(.3,.1,.25,1)",fill:"backwards"})}}
 function goTab(t){if(swEnd)swEnd();if(t===curTab()){scrollTo({top:0,behavior:calm()?"auto":"smooth"});return}
   if(document.activeElement)document.activeElement.blur();setTab(t);cascade(t)}
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)goTab(b.dataset.t)};
