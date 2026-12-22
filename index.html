@@ -1036,17 +1036,17 @@ function drawPdd(){const r=pdStats(),t=iso(day)===iso(new Date()),low=!t&&totals
     <div class="re"><div><b>${kgf(r.trend)} kg</b>tendance</div><div><b style="color:#2fd3c1">${sgn(pm)} kg</b>par mois</div><div><b>${nf(r.kcal)}</b>kcal par jour</div></div>
     <div class="nb ok"><b>Prise propre : ${nf(r50(r.raw+.5*KG/30))} kcal par jour</b><br>Pour prendre environ 0,5 kg par mois.</div>${row}`}
   else{const l=r.n?r.left:NEED;$("pds").textContent=r.n?"Mesure en cours":"Pas encore commencé";
-    H=`<div class="mb">Ton maintien mesuré<b class="sm">Encore ${l} jour${l>1?"s":""}</b><small>${r.n?"Il faut au moins "+NEED+" jours de mesure":"Pèse-toi un matin pour commencer"}</small></div><div class="pb"><i style="width:${Math.round((NEED-l)/NEED*100)}%"></i></div>
+    H=`<div class="mb">Ton maintien mesuré<b class="sm">Encore ${l} jour${l>1?"s":""}</b><small>${r.n?"Il faut au moins "+NEED+" jours de mesure":"Entre ton premier poids pour commencer"}</small></div><div class="pb"><i style="width:${Math.round((NEED-l)/NEED*100)}%"></i></div>
     ${r.n?`<ul class="jl"><li><div class="fr"><span class="fx"><b>Pesées</b></span><b>${r.n} sur ${r.days} jour${r.days>1?"s":""}</b></div></li><li><div class="fr"><span class="fx"><b>Journées bien notées</b></span><b>${r.past?r.full+" sur "+r.past+" jour"+(r.past>1?"s":""):"dès demain"}</b></div></li></ul>`:""}${row}`}
-  H+=`<p>Les jours sous ${nf(LOW)} kcal sont ignorés, pour qu'un oubli ne fausse pas tout. Pour un jour mal noté, va sur ce jour et touche « Exclure ». S'il y en a beaucoup, le résultat est moins précis.</p>`;
+  H+=`<button class="big sv" id="pdgo">${kg?"Modifier mon poids":"Entrer mon poids"}${t?"":" du "+day.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</button><p style="margin-top:14px">Les jours sous ${nf(LOW)} kcal sont ignorés, pour qu'un oubli ne fausse pas tout. Pour un jour mal noté, va sur ce jour et touche « Exclure ». S'il y en a beaucoup, le résultat est moins précis.</p>`;
   $("pdb").innerHTML=H}
 function openPdd(){drawPdd();$("pdd").hidden=false;$("pdd").scrollTop=0;pdLock(true);lift()}
-$("pdj").onclick=e=>{if(e.target.closest("#pdp"))openPd();else if(e.target.closest("#pdo"))openPdd()};
+$("pdj").onclick=e=>{if(e.target.closest("#pdp"))openPd();else if(e.target.closest("#pdo")){if(pdStats().n)openPdd();else openPd()}};
 $("pdx").onclick=$("pdy").onclick=$("pdsh").onclick=shutPd;
 $("pdk").oninput=pdNote;$("pdk").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("pdok").click()}};
 $("pdok").onclick=()=>{const v=pdVal();if(!v){$("pdw").classList.add("err");$("pdk").focus();return}kg=v;saveDay();shutPd();render()};
 $("pddel").onclick=()=>{kg=0;saveDay();shutPd();render()};
-$("pdb").onclick=e=>{if(!e.target.closest("#pdnc"))return;nc=!nc;saveDay();render();drawPdd()};
+$("pdb").onclick=e=>{if(e.target.closest("#pdgo")){openPd();return}if(!e.target.closest("#pdnc"))return;nc=!nc;saveDay();render();drawPdd()};
 
 /* ---------- Compléments (réglages) ---------- */
 let supEd=null;
