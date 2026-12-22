@@ -129,6 +129,22 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 .nmi{border:0;background:none;padding:0;min-height:30px;font-size:20px;font-weight:750;border-radius:6px}.nmi:placeholder-shown{border-bottom:2px solid #55555a;border-radius:0}
 .xb{width:44px;padding:0;border:0;border-radius:22px;background:#2b2b2f;display:grid;place-items:center}.sv{border:0;border-radius:22px;font-weight:750}.dl{width:100%;border:0;background:none;color:#ff6a5a;margin-top:6px}#sfd{width:auto;min-width:150px}
 .add .ti{--c:#a9a9a4}.nod .dnav{display:none}.nod .top{min-height:44px}
+/* passage d'un onglet à l'autre : au doigt, ou en se transformant */
+.wrap{position:relative;overflow-x:clip;touch-action:pan-y pinch-zoom}
+.tab.nx{position:absolute;left:14px;right:14px}.tab.mv{will-change:transform}.tab.go{transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.vt #tabs{view-transition-name:nav}.vt #ttl{view-transition-name:ttl}.vt .dnav{view-transition-name:day}
+.vt .mg .mh,.vt .mh2,.vt .ja,.vt #t-reglages>ul:nth-of-type(1){view-transition-name:m1}
+.vt .mg .mt3,.vt .mseg,.vt .se,.vt #t-reglages>h3:nth-of-type(2){view-transition-name:m2}
+.vt .mg .mk,.vt .mls,.vt #ent,.vt #sups{view-transition-name:m3}
+.vt .water,.vt #supj,.vt #t-reglages>ul:nth-of-type(3){view-transition-name:m4}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.3,1.16,.4,1)}
+::view-transition-group(m1),::view-transition-group(m2),::view-transition-group(m3),::view-transition-group(m4){overflow:clip;border-radius:20px}
+::view-transition-group(nav){z-index:9}
+::view-transition-old(*),::view-transition-new(*){animation-duration:.34s}
+::view-transition-old(m1),::view-transition-old(m2),::view-transition-old(m3),::view-transition-old(m4){animation-name:mOut}
+::view-transition-new(m1),::view-transition-new(m2),::view-transition-new(m3),::view-transition-new(m4){animation-name:mIn}
+@keyframes mOut{to{opacity:0;filter:blur(9px)}}@keyframes mIn{from{opacity:0;filter:blur(9px)}}
 /* fiche aliment : micronutriments */
 .mfd{margin:12px 0 0;border:0;padding:0}.mfd summary{font-size:14px}
 /* scanner */
@@ -724,10 +740,50 @@ const saveDay=()=>put("day-"+iso(day),{entries,water,...(skip.length?{skip}:{})}
 document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;water=Math.max(0,water+ +b.dataset.w);saveDay();render()};
 
 /* ---------- Onglets ---------- */
+const NAMES={macros:"Macros",micros:"Micros",journal:"Journal",reglages:"Réglages"};
 function setTab(t){document.querySelectorAll(".tab").forEach(x=>x.hidden=x.id!=="t-"+t);
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));document.body.classList.toggle("nod",t==="reglages");if(t==="reglages"){$("calp").hidden=true;$("cal").setAttribute("aria-expanded","false")}
-  $("ttl").textContent={macros:"Macros",micros:"Micros",journal:"Journal",reglages:"Réglages"}[t];scrollTo(0,0);fit()}
-$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t)};
+  $("ttl").textContent=NAMES[t];scrollTo(0,0);fit()}
+const TABS=["macros","micros","journal","reglages"],curTab=()=>TABS.find(t=>!$("t-"+t).hidden&&!$("t-"+t).classList.contains("nx"));
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+let swEnd=null; // termine tout de suite un glissement en cours
+function morphTo(t){if(swEnd)swEnd();if(t===curTab()){scrollTo({top:0,behavior:calm()?"auto":"smooth"});return}
+  if(document.activeElement)document.activeElement.blur();
+  if(calm()){setTab(t);return}
+  if(!document.startViewTransition){setTab(t);$("t-"+t).animate([{opacity:0,transform:"scale(.96)",filter:"blur(8px)"},{opacity:1,transform:"none",filter:"none"}],{duration:300,easing:"cubic-bezier(.22,.8,.3,1)"});return}
+  const r=document.documentElement;r.classList.add("vt");const v=document.startViewTransition(()=>setTab(t));morphTo.v=v;
+  for(const k of["ready","updateCallbackDone"])v[k].catch(()=>{});
+  const f=()=>{if(morphTo.v===v)r.classList.remove("vt")};v.finished.then(f,f)}
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)morphTo(b.dataset.t)};
+/* Glisser le doigt : l'onglet voisin suit. Pas de boucle entre Macros et Réglages. */
+(()=>{
+  const W=document.querySelector(".wrap");let s=null;
+  const clean=x=>{x.classList.remove("nx","mv","go");x.style.transform=x.style.top=x.style.minHeight=""};
+  function side(d){ // prépare le voisin du côté où va le doigt
+    if(s.d===d)return;if(s.n){s.n.hidden=true;clean(s.n);s.n=null}s.d=d;
+    const t=TABS[TABS.indexOf(s.t)+d];if(!t)return;
+    const n=s.n=$("t-"+t),pb=parseFloat(getComputedStyle(W).paddingBottom);n.classList.add("nx","mv");n.style.top=s.c.offsetTop+scrollY+"px";n.style.minHeight=Math.max(0,innerHeight-s.c.offsetTop-pb)+"px";n.hidden=false;s.nt=t;fit()}
+  function place(x){s.c.style.transform=`translate3d(${x}px,0,0)`;if(s.n)s.n.style.transform=`translate3d(${x+s.d*s.w}px,0,0)`}
+  W.addEventListener("touchstart",e=>{
+    if(e.touches.length>1){if(s&&s.on)drop(false);s=null;return}
+    if(swEnd)swEnd();s=null;const a=document.activeElement;
+    if(document.documentElement.style.overflow==="hidden"||e.target.closest(".sheet,.shade,.scm")||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;
+    const p=e.touches[0],t=curTab();s={x:p.clientX,y:p.clientY,t,c:$("t-"+t),w:W.clientWidth,d:0,n:null,on:false,lx:p.clientX,lt:e.timeStamp,v:0}},{passive:true});
+  W.addEventListener("touchmove",e=>{if(!s)return;const p=e.touches[0],dx=p.clientX-s.x,dy=p.clientY-s.y;
+    if(!s.on){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dx)<Math.abs(dy)*1.3){s=null;return}s.on=true;s.x=p.clientX;s.c.classList.add("mv");return e.cancelable&&e.preventDefault()}
+    if(e.cancelable)e.preventDefault();
+    const dt=e.timeStamp-s.lt;if(dt>0){s.v=.6*(p.clientX-s.lx)/dt+.4*s.v;s.lx=p.clientX;s.lt=e.timeStamp}
+    if(dx)side(dx<0?1:-1);s.dx=s.n?Math.max(-s.w,Math.min(s.w,dx)):dx*.22;place(s.dx)},{passive:false});
+  function drop(ok){const g=s;s=null;if(!g||!g.on)return;const to=ok?-g.d*g.w:0,m=[g.c,g.n].filter(Boolean);let done=false,tm=0;
+    const end=()=>{if(done)return;done=true;clearTimeout(tm);swEnd=null;m.forEach(clean);if(ok)setTab(g.nt);else if(g.n)g.n.hidden=true};
+    swEnd=end;
+    if(ok){document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===g.nt?"page":"false"));$("ttl").textContent=NAMES[g.nt];if(!calm())$("ttl").animate([{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"none"}],{duration:260})}
+    if(calm()){end();return}
+    m.forEach(x=>x.classList.add("go"));void g.c.offsetWidth;g.c.style.transform=`translate3d(${to}px,0,0)`;if(g.n)g.n.style.transform=`translate3d(${to+g.d*g.w}px,0,0)`;tm=setTimeout(end,310)}
+  W.addEventListener("touchend",e=>{if(!s)return;if(e.timeStamp-s.lt>90)s.v=0;const x=s.dx||0,dir=-s.d;
+    drop(!!s.n&&(s.v*dir>.35||(Math.abs(x)>s.w*.32&&s.v*dir>-.2)))});
+  W.addEventListener("touchcancel",()=>drop(false));
+})();
 
 /* ---------- Recherche ---------- */
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
