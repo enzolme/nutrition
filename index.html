@@ -129,6 +129,14 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 .nmi{border:0;background:none;padding:0;min-height:30px;font-size:20px;font-weight:750;border-radius:6px}.nmi:placeholder-shown{border-bottom:2px solid #55555a;border-radius:0}
 .xb{width:44px;padding:0;border:0;border-radius:22px;background:#2b2b2f;display:grid;place-items:center}.sv{border:0;border-radius:22px;font-weight:750}.dl{width:100%;border:0;background:none;color:#ff6a5a;margin-top:6px}#sfd{width:auto;min-width:150px}
 .add .ti{--c:#a9a9a4}.nod .dnav{display:none}.nod .top{min-height:44px}
+/* poids et maintien */
+.pr{display:flex;align-items:center;gap:8px}.pr .fr{flex:1}.pr>.tg{flex:none}.ck.bl{background:#13273b;color:#5aa6f0}
+.nb{border-radius:18px;padding:12px 15px;font-size:15px;line-height:1.4;margin-bottom:14px;background:#2d2611;color:#f6e6bd}.nb b{color:#ffc53d}.nb.ok{background:#102a28;color:#d9f5f1;margin:0 0 12px}.nb.ok b{color:#2fd3c1}
+#pdw input{width:4.2ch}
+.mb{background:#0b0b0c;border-radius:22px;padding:14px 16px;margin:14px 0 10px;text-align:center;font-size:14px;font-weight:600;color:#a9a9a4}.mb b{display:block;font:850 50px/1.15 Archivo,system-ui,sans-serif;font-stretch:80%;color:#f4f4f1}.mb b.sm{font-size:40px}.mb b i{font-style:normal;font-size:22px}.mb small{font-size:13px;font-weight:500}
+.pb{height:12px;border-radius:9px;background:#2b2b2f;overflow:hidden;margin:4px 0 14px}.pb i{display:block;height:100%;border-radius:9px;background:#2fd3c1}
+#pdb .jl{background:#0b0b0c}#pdb .jl .fr{min-height:52px}#pdb .jl .fr>b{font-size:17px;font-weight:800;white-space:nowrap}#pdb p{font-size:14px;line-height:1.45;color:#a9a9a4;margin:0}
+.lg{display:flex;gap:18px;font-size:13px;color:#a9a9a4;margin:6px 0 12px}.lg i{display:inline-block;border-radius:9px;margin-right:6px}#pdb .re{grid-template-columns:repeat(3,1fr);margin-bottom:14px}#pdb .re b{color:#f4f4f1}
 /* passage d'un onglet à l'autre */
 .wrap{position:relative;overflow-x:clip;touch-action:pan-y pinch-zoom}
 .tab.nx{position:absolute;left:14px;right:14px}.tab.mv{will-change:transform,opacity}.tabs button{transition:color .2s}
@@ -260,7 +268,21 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
     <div class="msg" id="msg" aria-live="polite"></div>
     <div class="tl"><b id="jn"></b><span id="jt"></span></div>
     <ul class="jl" id="ent"></ul>
+    <ul class="jl" id="pdj"></ul>
     <ul class="jl" id="supj"></ul>
+
+    <div class="shade" id="pdsh" hidden></div>
+    <div class="sheet" id="pdf" role="dialog" aria-label="Pesée du matin" hidden>
+      <div class="sf"><span class="ti" style="--c:#5aa6f0"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9.500a7 7 0 0 1 10 0l-2.200 3a4 4 0 0 0-5.600 0z"/><path d="M12 11l1-2.500"/></svg></span><div class="fx"><b id="pdt" style="font-size:20px"></b><small>À jeun, après les toilettes</small></div><button id="pdx" class="xb" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <label class="wt" id="pdw"><input id="pdk" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Poids en kilos"><span>kg</span></label>
+      <div class="nb" id="pdn" aria-live="polite" hidden></div>
+      <button class="big sv" id="pdok">Enregistrer</button>
+      <button class="dl" id="pddel" hidden>Supprimer cette pesée</button>
+    </div>
+    <div class="sheet" id="pdd" role="dialog" aria-label="Poids et maintien" hidden>
+      <div class="sf"><span class="ti" style="--c:#5aa6f0"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9.500a7 7 0 0 1 10 0l-2.200 3a4 4 0 0 0-5.600 0z"/><path d="M12 11l1-2.500"/></svg></span><div class="fx"><b style="font-size:20px">Poids et maintien</b><small id="pds"></small></div><button id="pdy" class="xb" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="pdb"></div>
+    </div>
 
     <div class="shade" id="psh" hidden></div>
     <div class="sheet" id="pst" role="dialog" aria-label="Coller depuis Claude" hidden>
@@ -605,7 +627,7 @@ const Z={kcal:0,p:0,c:0,s:0,f:0,sel:0,k:0};
 // valeurs pour la dose d'une journée ; multivitamine : fiche Nutrimuscle « Multivitamines en gélules », 1 gélule
 const SUP0=[{id:"multi",n:"Multivitamines Nutrimuscle",i:"1 gélule",from:"2026-12-22",v:{...Z,m:{c:367.6,a:816,b9:282,d:60,b12:4.24}}},
 {id:"o3",n:"Oméga-3 Nutrimuscle",i:"4 capsules · EPA 1 520 mg · DHA 760 mg",from:"2026-12-22",v:{...Z,kcal:36,f:4,m:{}}}];
-let supps=SUP0,skip=[];
+let supps=SUP0,skip=[],kg=0,nc=false; // kg : pesée du matin ; nc : journée exclue du calcul du maintien
 const supOf=(d,sk)=>supps.filter(s=>!s.off&&d>=s.from).map(s=>({n:s.n,g:100,v:s.v,sup:s.id,no:(sk||[]).includes(s.id)}));
 const supOn=(d,sk)=>supOf(d,sk).filter(s=>!s.no);
 /* Icônes d'aliments (Lucide, Tabler et dessins maison), choisies d'après le type reconnu */
@@ -654,6 +676,7 @@ plat:["#ff9a56","<path d=\"M11.248 3c.273.1.808.53.747 1.36-.05.83-.938 1.2-.989
 boisson:["#5aa6f0","<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/><path d=\"M5 8h14\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/><path d=\"m12 8 1-6h2\"/>","cola|jus|eau"],
 cafe:["#f5b74e","<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","cafe|the"],
 autre:["#a9a9a4","<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>",""],
+scale:["#5aa6f0","<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M7 9.500a7 7 0 0 1 10 0l-2.200 3a4 4 0 0 0-5.600 0z\"/><path d=\"M12 11l1-2.500\"/>",""],
 pill:["#b9a2ff","<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\"/><path d=\"m8.5 8.5 7 7\"/>",""]};
 const FIT={};for(const k in FI)for(const t of FI[k][2].split("|"))if(t)FIT[t]=k;
 function icoOf(n,v){const s=fold(n||"");
@@ -719,11 +742,12 @@ function render(){
   {const je=totals(),S=supOf(d,skip),pr=S.filter(s=>!s.no).length;
   $("jn").textContent=entries.length?entries.length+(entries.length>1?" aliments":" aliment"):"Rien de noté";$("jt").textContent=entries.length?nf(je.kcal)+" kcal · "+nf(je.p)+" g prot.":"";
   $("ent").innerHTML=entries.length?entries.map((e,i)=>`<li><button class="fr" data-e="${i}" aria-label="Modifier ${esc(e.n)}">${tile(icoOf(e.n,e.v))}<span class="fx"><b>${esc(e.n)}</b><small>${nf(e.g,1)} g${e.h?" · "+esc(e.h):""}</small></span><span class="fk"><b>${nf(e.v.kcal*e.g/100)}<i>kcal</i></b><small>${nf(e.v.p*e.g/100)} g prot.</small></span></button></li>`).reverse().join(""):`<li class="empty"><svg class="ic" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">${FI.autre[1]}</svg>Scanne un produit ou cherche un aliment.</li>`;
+  drawPd();
   $("supj").hidden=!S.length;
   $("supj").innerHTML=`<li><button class="fr" data-so="1" aria-expanded="${supOpen}">${tile("pill")}<span class="fx"><b>Compléments</b><small>${S.map(s=>esc(s.n.replace(/ Nutrimuscle$/,""))).join(" · ")}</small></span><span class="ck${pr?"":" no"}">${pr===S.length?pr+(pr>1?" pris ✓":" pris ✓"):pr+" sur "+S.length}</span></button></li>`+(supOpen?S.map(s=>`<li class="sl2"><span>${esc(s.n)}</span><button class="tg" data-s="${esc(s.sup)}" aria-pressed="${!s.no}"><span class="ck${s.no?" no":""}">${s.no?"Pas pris":"Pris ✓"}</span></button></li>`).join(""):"")}
 }
-function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;skip=v&&Array.isArray(v.skip)?v.skip:[];render()}
-const saveDay=()=>put("day-"+iso(day),{entries,water,...(skip.length?{skip}:{})});
+function loadDay(){const v=get("day-"+iso(day));entries=v&&Array.isArray(v.entries)?v.entries:[];water=v&&+v.water>0?+v.water:0;skip=v&&Array.isArray(v.skip)?v.skip:[];kg=v&&+v.kg>0?+v.kg:0;nc=!!(v&&v.nc);render()}
+const saveDay=()=>put("day-"+iso(day),{entries,water,...(skip.length?{skip}:{}),...(kg?{kg}:{}),...(nc?{nc}:{})});
 document.querySelector(".wbtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;water=Math.max(0,water+ +b.dataset.w);saveDay();render()};
 
 /* ---------- Onglets ---------- */
@@ -894,7 +918,7 @@ function open(f,g,editIdx){
 function shut(){cur=null;document.activeElement&&document.activeElement.blur();$("pan").hidden=true;$("shade").hidden=true;$("pan").style.bottom=$("pan").style.maxHeight="";document.documentElement.style.overflow=""}
 // garde la fiche au-dessus du clavier de l'iPhone
 function lift(){const v=window.visualViewport;if(!v)return;const k=Math.max(0,innerHeight-v.height-v.offsetTop);
-  for(const id of["pan","supf","pst"]){const o=$(id);if(o.hidden)continue;o.style.bottom=k>60?k+"px":"";o.style.maxHeight=k>60?v.height-12+"px":""}}
+  for(const id of["pan","supf","pst","pdf","pdd"]){const o=$(id);if(o.hidden)continue;o.style.bottom=k>60?k+"px":"";o.style.maxHeight=k>60?v.height-12+"px":""}}
 if(window.visualViewport)for(const e of["resize","scroll"])visualViewport.addEventListener(e,lift);
 const fwg=()=>num($("fw").value.trim());
 function mHint(){if(!cur)return;const r=mRow($("fn").value.trim(),cur.v);MI.forEach(([k],i)=>{$("m_"+k).placeholder=r&&r[i]!=null?nf(r[i],2):"?"});
@@ -965,6 +989,64 @@ $("ptc").onclick=async()=>{try{await navigator.clipboard.writeText(CONSIGNE);$("
 $("ptadd").onclick=()=>{let ok=true;$("pls").querySelectorAll("input").forEach(x=>{const g=num(x.value.trim());pList[+x.dataset.pg].g=g;x.closest(".fr").classList.toggle("bad",!g);if(!g&&ok){ok=false;x.focus()}});if(!ok)return;
   for(const f of pList){const e={n:f.n,g:f.g,v:f.v};pushEntry(e);keepFood(e,f.src,f.code)}
   saveDay();shutPst();render()};
+
+/* ---------- Poids et maintien ----------
+   Tendance = pente médiane entre toutes les pesées (un matin gonflé d'eau ne la bouge presque pas).
+   Maintien = calories moyennes des jours bien notés - pente en kg par jour x 7700. */
+const KG=7700,WIN=42,NEED=21,LOW=2000,dAt=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n?(a[(n-1)>>1]+a[n>>1])/2:0};
+function pdStats(){
+  const now=new Date(),D=[];
+  for(let i=WIN-1;i>=0;i--){const d=iso(dAt(now,-i)),v=get("day-"+d)||{},en=Array.isArray(v.entries)?v.entries:[];
+    D.push({x:WIN-1-i,d,kg:+v.kg>0?+v.kg:0,nc:!!v.nc,kcal:en.length?totals([...en,...supOn(d,v.skip||[])]).kcal:0})}
+  const W=D.filter(o=>o.kg);if(!W.length)return{W,n:0};
+  const a=W[0].x,z=W[W.length-1].x,F=D.filter(o=>o.x>=a&&o.x<WIN-1),full=F.filter(o=>!o.nc&&o.kcal>=LOW),
+    eat=full.filter(o=>o.x<z),S=[];
+  for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++)S.push((W[j].kg-W[i].kg)/(W[j].x-W[i].x));
+  const sl=med(S),b=med(W.map(o=>o.kg-sl*o.x)),r={W,n:W.length,a,z,days:WIN-a,full:full.length,past:F.length,sl,b};
+  r.left=Math.max(0,NEED-(z-a+1),14-W.length,14-eat.length);
+  r.trend=r.left?med(W.slice(-7).map(o=>o.kg)):b+sl*z;
+  if(!r.left){r.kcal=eat.reduce((s,o)=>s+o.kcal,0)/eat.length;r.raw=r.kcal-sl*KG;
+    const mx=W.reduce((s,o)=>s+o.x,0)/W.length,sx=W.reduce((s,o)=>s+(o.x-mx)**2,0),e=W.map(o=>o.kg-b-sl*o.x),se=Math.sqrt(e.reduce((s,q)=>s+q*q,0)/Math.max(1,W.length-2)/sx);
+    r.err=Math.max(150,Math.ceil(2*se*KG/50)*50)}
+  return r}
+const r50=x=>Math.round(x/50)*50,kgf=x=>x.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}),sgn=x=>(x>0?"+":x<0?"−":"")+kgf(Math.abs(x));
+function drawPd(){const r=pdStats();
+  $("pdj").innerHTML=`<li class="pr"><button class="fr" id="pdo">${tile("scale")}<span class="fx"><b>Poids</b><small>${r.n>=3?"Tendance "+kgf(r.trend)+" kg":"Pour mesurer ton maintien"}</small></span></button><button class="tg" id="pdp"><span class="ck${kg?"":" bl"}">${kg?kgf(kg)+" kg ✓":"Me peser"}</span></button></li>`}
+const pdLock=o=>{$("pdsh").hidden=!o;document.documentElement.style.overflow=o?"hidden":""};
+function shutPd(){if(document.activeElement)document.activeElement.blur();for(const i of["pdf","pdd"]){$(i).hidden=true;$(i).style.bottom=$(i).style.maxHeight=""}pdLock(false)}
+const pdVal=()=>{const v=num($("pdk").value.trim());return v>=30&&v<=250?Math.round(v*10)/10:0};
+function pdNote(){const v=pdVal(),n=$("pdn");n.hidden=true;$("pdw").classList.remove("err");if(!v)return;
+  let k=0,o=0;for(k=1;k<=3;k++){const q=get("day-"+iso(dAt(day,-k)));if(q&&+q.kg>0){o=+q.kg;break}}if(!o)return;
+  const x=Math.round((v-o)*10)/10;if(Math.abs(x)<.7)return;
+  const r=pdStats(),q=k===1?"depuis hier":"en "+k+" jours";
+  n.innerHTML=Math.abs(x)>=4?`<b>${sgn(x)} kg ${q} : vérifie le chiffre</b>`:`<b>${sgn(x)} kg ${q} : surtout de l'eau</b><br>${r.n>=3?"Ta tendance est à "+kgf(r.trend)+" kg.":"C'est la tendance sur plusieurs semaines qui compte."}`;n.hidden=false}
+function openPd(){const t=iso(day)===iso(new Date());$("pdt").textContent=t?"Poids de ce matin":"Poids du "+day.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  let last=0;for(let k=1;k<=14&&!last;k++){const q=get("day-"+iso(dAt(day,-k)));last=q&&+q.kg||0}
+  $("pdk").value=kg?kgf(kg):"";$("pdk").placeholder=last?kgf(last):"0";$("pddel").hidden=!kg;$("pdd").hidden=true;$("pdf").hidden=false;pdLock(true);pdNote();lift();$("pdk").focus({preventScroll:true});$("pdk").select()}
+function pdChart(r){const W=r.W,all=W.map(o=>o.kg),y0=r.b+r.sl*r.a,y1=r.b+r.sl*r.z;let lo=Math.min(...all,y0,y1),hi=Math.max(...all,y0,y1);const st=hi-lo>3?2:hi-lo>1.4?1:.5;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi<=lo)hi=lo+st;
+  const X=x=>6+(x-r.a)/(r.z-r.a)*288,Y=v=>10+(hi-v)/(hi-lo)*130;let g="";for(let v=lo;v<=hi+.001;v+=st)g+=`<line x1="0" x2="300" y1="${Y(v)}" y2="${Y(v)}" stroke="#2b2b2f"/><text x="335" y="${Y(v)+4}" text-anchor="end" fill="#a9a9a4" font-size="12">${nf(v,1)}</text>`;
+  return`<svg viewBox="0 0 335 150" width="100%" style="display:block" role="img" aria-label="Poids : tendance de ${kgf(y0)} à ${kgf(y1)} kg">${g}${W.map(o=>`<circle cx="${X(o.x).toFixed(1)}" cy="${Y(o.kg).toFixed(1)}" r="3.400" fill="#77777c"/>`).join("")}<line x1="${X(r.a)}" y1="${Y(y0).toFixed(1)}" x2="${X(r.z)}" y2="${Y(y1).toFixed(1)}" stroke="#2fd3c1" stroke-width="4" stroke-linecap="round"/></svg>`}
+function drawPdd(){const r=pdStats(),t=iso(day)===iso(new Date()),low=!t&&totals([...entries,...supOn(iso(day),skip)]).kcal<LOW;let H="";
+  const lab=t?"Aujourd'hui":day.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}),
+    row=`<ul class="jl"><li class="pr"><span class="fr"><span class="fx"><b>${lab}</b><small>${nc?"Journée exclue du calcul":low?"Ignoré : moins de "+nf(LOW)+" kcal":t?"Compté demain, une fois fini":"Compté dans le calcul"}</small></span></span>${low&&!nc?"":`<button class="tg" id="pdnc" aria-pressed="${nc}"><span class="ck${nc?" bl":" no"}">${nc?"Remettre":"Exclure"}</span></button>`}</li></ul>`;
+  if(r.n&&!r.left){const pm=Math.round(r.sl*300)/10;$("pds").textContent=(r.z-r.a+1)+" jours mesurés";
+    H=`<div class="mb">Ton maintien mesuré<b>${nf(r50(r.raw))} <i>kcal</i></b><small>à ${nf(r.err)} kcal près environ</small></div>${pdChart(r)}
+    <div class="lg"><span><i style="width:7px;height:7px;background:#77777c;vertical-align:2px"></i>Pesée du matin</span><span><i style="width:18px;height:4px;background:#2fd3c1;vertical-align:3px"></i>Vraie tendance</span></div>
+    <div class="re"><div><b>${kgf(r.trend)} kg</b>tendance</div><div><b style="color:#2fd3c1">${sgn(pm)} kg</b>par mois</div><div><b>${nf(r.kcal)}</b>kcal par jour</div></div>
+    <div class="nb ok"><b>Prise propre : ${nf(r50(r.raw+.5*KG/30))} kcal par jour</b><br>Pour prendre environ 0,5 kg par mois.</div>${row}`}
+  else{const l=r.n?r.left:NEED;$("pds").textContent=r.n?"Mesure en cours":"Pas encore commencé";
+    H=`<div class="mb">Ton maintien mesuré<b class="sm">Encore ${l} jour${l>1?"s":""}</b><small>${r.n?"Il faut au moins "+NEED+" jours de mesure":"Pèse-toi un matin pour commencer"}</small></div><div class="pb"><i style="width:${Math.round((NEED-l)/NEED*100)}%"></i></div>
+    ${r.n?`<ul class="jl"><li><div class="fr"><span class="fx"><b>Pesées</b></span><b>${r.n} sur ${r.days} jour${r.days>1?"s":""}</b></div></li><li><div class="fr"><span class="fx"><b>Journées bien notées</b></span><b>${r.past?r.full+" sur "+r.past+" jour"+(r.past>1?"s":""):"dès demain"}</b></div></li></ul>`:""}${row}`}
+  H+=`<p>Les jours sous ${nf(LOW)} kcal sont ignorés, pour qu'un oubli ne fausse pas tout. Pour un jour mal noté, va sur ce jour et touche « Exclure ». S'il y en a beaucoup, le résultat est moins précis.</p>`;
+  $("pdb").innerHTML=H}
+function openPdd(){drawPdd();$("pdd").hidden=false;$("pdd").scrollTop=0;pdLock(true);lift()}
+$("pdj").onclick=e=>{if(e.target.closest("#pdp"))openPd();else if(e.target.closest("#pdo"))openPdd()};
+$("pdx").onclick=$("pdy").onclick=$("pdsh").onclick=shutPd;
+$("pdk").oninput=pdNote;$("pdk").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("pdok").click()}};
+$("pdok").onclick=()=>{const v=pdVal();if(!v){$("pdw").classList.add("err");$("pdk").focus();return}kg=v;saveDay();shutPd();render()};
+$("pddel").onclick=()=>{kg=0;saveDay();shutPd();render()};
+$("pdb").onclick=e=>{if(!e.target.closest("#pdnc"))return;nc=!nc;saveDay();render();drawPdd()};
 
 /* ---------- Compléments (réglages) ---------- */
 let supEd=null;
@@ -1054,8 +1136,8 @@ function importText(txt){
   const o=JSON.parse(txt);if(!o||o.app!=="suivi-nutrition"||!o.data)throw 0;let n=0,days=0;
   for(const k in o.data){if(!k.startsWith(P))continue;
     if(k.startsWith(P+"day-")){const inc=JSON.parse(o.data[k]),cur=get(k.slice(P.length));
-      if(cur&&Array.isArray(cur.entries)&&cur.entries.length){const seen=new Set(cur.entries.map(e=>JSON.stringify(e)));cur.entries.push(...(inc.entries||[]).filter(e=>!seen.has(JSON.stringify(e))));cur.water=Math.max(+cur.water||0,+inc.water||0);localStorage.setItem(k,JSON.stringify(cur))}
-      else localStorage.setItem(k,o.data[k]);days++}
+      if(cur&&Array.isArray(cur.entries)&&cur.entries.length){const seen=new Set(cur.entries.map(e=>JSON.stringify(e)));cur.entries.push(...(inc.entries||[]).filter(e=>!seen.has(JSON.stringify(e))));cur.water=Math.max(+cur.water||0,+inc.water||0);if(!cur.kg&&inc.kg)cur.kg=inc.kg;if(inc.nc)cur.nc=true;localStorage.setItem(k,JSON.stringify(cur))}
+      else{if(cur&&cur.kg&&!inc.kg)inc.kg=cur.kg;if(cur&&cur.nc)inc.nc=true;localStorage.setItem(k,JSON.stringify(inc))}days++}
     else if(k===P+"foods"){const cur=get("foods"),inc=JSON.parse(o.data[k]),m=new Map();for(const f of[...((inc&&inc.items)||[]),...((cur&&cur.items)||[])])m.set(String(f.n).toLowerCase(),f);localStorage.setItem(k,JSON.stringify({items:[...m.values()].slice(-400)}))}
     else localStorage.setItem(k,o.data[k]);n++}
   init();SY.dirtyAll();return days;
@@ -1067,10 +1149,10 @@ $("bkp").onclick=()=>{const t=$("bkt").value.trim();if(!t){$("bkt").focus();retu
 const cq=s=>{s=String(s);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const r1=x=>Math.round(x*10)/10;
 $("xbtn").onclick=()=>{
-  const n=+$("xper").value||90,now=new Date(),rows=[["date","kcal","proteines_g","glucides_g","sucres_g","lipides_g","sel_g","potassium_mg","ratio_k_na","eau_ml","nb_aliments","heure_dernier_aliment","aliments",...MI.map(m=>fold(m[1]).replace(/ /g,"_")+"_"+m[2].replace("µ","u"))].join(",")];let filled=0;
+  const n=+$("xper").value||90,now=new Date(),rows=[["date","kcal","proteines_g","glucides_g","sucres_g","lipides_g","sel_g","potassium_mg","ratio_k_na","eau_ml","nb_aliments","heure_dernier_aliment","aliments",...MI.map(m=>fold(m[1]).replace(/ /g,"_")+"_"+m[2].replace("µ","u")),"poids_kg"].join(",")];let filled=0;
   for(let i=n-1;i>=0;i--){const d=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i)),v=get("day-"+d),en=v&&Array.isArray(v.entries)?v.entries:[],w=v&&+v.water>0?+v.water:0;
-    if(!en.length&&!w)continue;filled++;const al=[...en,...supOn(d,v.skip)],t=totals(al),na=t.sel/2.5*1000,hs=en.map(e=>e.h).filter(Boolean).sort();
-    rows.push([d,Math.round(t.kcal),r1(t.p),r1(t.c),r1(t.s),r1(t.f),Math.round(t.sel*100)/100,Math.round(t.k),na>0?Math.round(t.k/na*100)/100:"",w,en.length,hs.length?hs[hs.length-1]:"",cq(en.map(e=>(e.h?e.h+" ":"")+e.n+" ("+Math.round(+e.g||0)+" g)").join(" | ")),...microTotals(al).t.map(x=>Math.round(x*100)/100)].join(","))}
+    const pk=v&&+v.kg>0?+v.kg:"";if(!en.length&&!w&&!pk)continue;filled++;const al=[...en,...supOn(d,v.skip)],t=totals(al),na=t.sel/2.5*1000,hs=en.map(e=>e.h).filter(Boolean).sort();
+    rows.push([d,Math.round(t.kcal),r1(t.p),r1(t.c),r1(t.s),r1(t.f),Math.round(t.sel*100)/100,Math.round(t.k),na>0?Math.round(t.k/na*100)/100:"",w,en.length,hs.length?hs[hs.length-1]:"",cq(en.map(e=>(e.h?e.h+" ":"")+e.n+" ("+Math.round(+e.g||0)+" g)").join(" | ")),...microTotals(al).t.map(x=>Math.round(x*100)/100),pk].join(","))}
   if(!filled){xmsg("Aucune journée remplie sur cette période.");return}
   download("nutrition_"+iso(now)+".csv",rows.join("\n")+"\n","text/csv");xmsg(filled+" jour(s) exporté(s).");
 };
@@ -1091,7 +1173,7 @@ const SY=(()=>{
   function dirty(k){const d=dirtyMap();d[k]=Date.now();ls("dirty",d);schedule(1500)}
   function dirtyAll(){const d=dirtyMap();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))d[k]=Date.now()}ls("dirty",d);schedule(500)}
   function schedule(ms){if(!sess)return;clearTimeout(timer);timer=setTimeout(run,ms)}
-  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);const sk=[...new Set([...(a.skip||[]),...(b.skip||[])])];if(sk.length)out.skip=sk;return out}
+  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);const sk=[...new Set([...(a.skip||[]),...(b.skip||[])])];if(sk.length)out.skip=sk;if(+a.kg||+b.kg)out.kg=+a.kg||+b.kg;if(a.nc||b.nc)out.nc=true;return out}
   function mergeFoods(a,b){const m=new Map();for(const f of[...((b&&b.items)||[]),...((a&&a.items)||[])])m.set(String(f.n).toLowerCase(),f);return{items:[...m.values()].slice(-400)}}
   async function run(){
     if(!sess)return;if(busy){again=true;return}busy=true;msg("Synchronisation…");
