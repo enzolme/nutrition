@@ -176,11 +176,12 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 .mh2 .rg{width:72px}.mh2 .rg>b{font-size:22px}.mh2 .rg small{font-size:11px;font-weight:600;font-stretch:100%;color:#a9a9a4}
 .mi{flex:1 1 0;font-size:13px;line-height:1.35;color:#a9a9a4}.mi b{display:block;font-size:18px;font-stretch:88%;color:#f4f4f1;margin-bottom:2px}
 .mseg{flex:none;display:grid;grid-template-columns:1fr 1fr;background:#19191b;border-radius:22px;padding:4px;margin-bottom:8px}.mseg button{border:0;background:none;border-radius:18px;min-height:32px;padding:0;font-size:14px;font-weight:650;color:#a9a9a4}.mseg button[aria-pressed=true]{background:#f4f4f1;color:#111}
-.mls{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-around;padding:5px 14px;margin-bottom:0}
-.mr{display:block;width:100%;border:0;border-radius:0;background:none;min-height:0;padding:4px 0;text-align:left;color:#f4f4f1}
+.mls{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-around;padding:4px 14px 4px 9px;margin-bottom:0}
+.mr{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;border:0;border-radius:0;background:none;min-height:0;padding:0;text-align:left;color:#f4f4f1}
 .mr .l{display:grid;grid-template-columns:1fr auto 44px;align-items:baseline;gap:8px;font-size:14px;font-weight:650;line-height:1.2}.mr .l small{font-size:12px;font-weight:500;color:#a9a9a4;white-space:nowrap}.mr .l b{text-align:right;font-weight:800}
-.mr .bar{display:block;height:7px;margin-top:3px;background:#2b2b2f}.mr .bar i{border-radius:4px}
-.fd{display:block;margin-top:7px;font-size:13px;font-weight:500;line-height:1.45;color:#a9a9a4}.fd .f{display:flex;justify-content:space-between;gap:10px}.fd .f span:first-child{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd .f span:last-child{color:#f4f4f1;white-space:nowrap}
+.mr>*{grid-column:2}.mr canvas{grid-column:1;grid-row:1/3;width:36px;height:36px;margin:-1px 0;display:block}.mr .l{align-self:end}.mr .bar{display:block;align-self:start;height:7px;margin-top:3px;background:#2b2b2f}.mr .bar i{border-radius:4px}
+@media(max-width:359px){.mr{grid-template-columns:28px minmax(0,1fr);column-gap:7px;padding:3px 0}.mr canvas{width:28px;height:28px}.mr .l{gap:5px;font-size:13px}.mr .l small{font-size:11px}}
+.fd{display:block;margin:5px 0 6px;font-size:13px;font-weight:500;line-height:1.45;color:#a9a9a4}.fd .f{display:flex;justify-content:space-between;gap:10px}.fd .f span:first-child{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd .f span:last-child{color:#f4f4f1;white-space:nowrap}
 #mq{flex:none;align-self:flex-start;border:0;background:none;padding:0 4px;min-height:28px;font-size:12px;font-weight:600;color:#a9a9a4;text-align:left;text-decoration:underline;text-underline-offset:3px}
 #mnote{flex:none;font-size:13px;line-height:1.4;color:#a9a9a4;margin:2px 4px 0}
 /* protéines : fibre musculaire */
@@ -689,7 +690,7 @@ function renderMicro(){
     return`<span class="fd">${top.map(([a,q])=>`<span class="f"><span>${esc(a)}</span><span>${nf(q/n,d)} ${u}</span></span>`).join("")||"Rien pour l'instant."}${P[i]<100?`<span style="display:block">Pense à : ${MIDEA[k]}.</span>`:""}</span>`};
   const all=P.map((p,i)=>i).sort((a,b)=>P[a]-P[b]),low=all.filter(i=>P[i]<100);
   $("mrows").innerHTML=all.map(i=>{const[k,l,u,,d]=MI[i],p=P[i],o=mOpen===k;
-    return`<button class="mr" data-m="${k}" aria-expanded="${o}"><span class="l"><span>${l}</span><small>${nf(t[i]/n,d)} / ${nf(mGoal(i),1)} ${u}</small><b>${Math.floor(p)}%</b></span><span class="bar"><i style="width:${Math.min(100,p)}%;background:${p>=100?"#4cc46e":p<50?"#ff5d6c":"#ffc53d"}"></i></span>${o?foods3(i):""}</button>`}).join("");
+    return`<button class="mr" data-m="${k}" aria-expanded="${o}"><canvas data-p="${k}" aria-hidden="true"></canvas><span class="l"><span>${l}</span><small>${nf(t[i]/n,d)} / ${nf(mGoal(i),1)} ${u}</small><b>${Math.floor(p)}%</b></span><span class="bar"><i style="width:${Math.min(100,p)}%;background:${p>=100?"#4cc46e":p<50?"#ff5d6c":"#ffc53d"}"></i></span>${o?foods3(i):""}</button>`}).join("");PIERRES.sync();
   const w=low[0];
   $("minfo").innerHTML=!en.length?"<b>Rien de noté</b>Ajoute un aliment dans Journal.":!low.length?"<b>Tout est atteint</b>Tes 12 objectifs sont remplis.":`<b>${low.length} à compléter</b>Surtout ${MI[w][1].replace(/^./,c=>c.toLowerCase())} : ${MIDEA[MI[w][0]]}.`;
   $("mq").textContent=miss.length?miss.length+(miss.length>1?" aliments non comptés":" aliment non compté"):"D'où viennent ces chiffres ?";
@@ -795,6 +796,21 @@ $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)goTab(b.da
 
 /* ---------- Recherche ---------- */
 function allFoods(){const m=new Map();for(const f of[...BASE,...foods])m.set(f.n.toLowerCase(),f);return[...m.values()]}
+/* ---------- Pierres (minéraux) et molécules (vitamines) devant chaque micronutriment ----------
+   Planches de 72 images de 104 px (12 par ligne) rendues en 3D, dossier pierres/. Deux images voisines sont fondues pour une rotation fluide. */
+const PIERRES=(()=>{
+const N=72,Z=104,I={},box=document.getElementById("t-micros"),still=matchMedia("(prefers-reduced-motion:reduce)"),seen=()=>!document.hidden&&!box.hidden;
+let C=[],id=0,last=0,T=0;
+const load=()=>MI.forEach(([k])=>{if(I[k])return;const g=I[k]=new Image();g.onload=()=>{g.ok=true;if(seen())draw()};g.onerror=()=>{delete I[k]};g.src="pierres/"+k+".webp"});
+function draw(){for(const o of C){const g=I[o.k];if(!g||!g.ok)continue;
+  if(!o.w){o.w=Math.round(o.e.clientWidth*Math.min(3,devicePixelRatio||1));if(!o.w)continue;o.e.width=o.e.height=o.w;o.c=o.e.getContext("2d")}
+  const p=(((T/11*N*o.s+o.o)%N)+N)%N,a=Math.floor(p),f=p-a,c=o.c;c.globalCompositeOperation="source-over";c.clearRect(0,0,o.w,o.w);c.globalCompositeOperation="lighter";
+  for(const[x,y]of[[a,1-f],[(a+1)%N,f]]){c.globalAlpha=y;c.drawImage(g,x%12*Z,(x/12|0)*Z,Z,Z,0,0,o.w,o.w)}}}
+function step(n){id=0;if(!seen())return;if(n-last>=30){T+=Math.min(.1,(n-last)/1000);last=n;draw()}if(!still.matches)id=requestAnimationFrame(step)}
+const wake=()=>{if(!seen())return;load();if(!id)id=requestAnimationFrame(step)};
+document.addEventListener("visibilitychange",wake);
+addEventListener("load",()=>setTimeout(load,1500)); // en mémoire dès le premier lancement, pour marcher hors connexion
+return{wake,sync(){C=[...box.querySelectorAll("canvas[data-p]")].map(e=>{const i=MI.findIndex(m=>m[0]===e.dataset.p);return{e,k:e.dataset.p,o:i*5.3,s:i%2?1:-1}});if(seen())draw();wake()}}})();
 /* ---------- Dessins animés de Macros : fibres, aurore, cristaux, eau, fils potassium / sodium ----------
    Dessinés à 30 images par seconde, seulement quand Macros est à l'écran. */
 const RONDS=(()=>{
@@ -864,6 +880,7 @@ document.addEventListener("visibilitychange",()=>wake());
 return{wake,splash(){eau.m.k=1},bars(w,p){eau.to=Math.max(0,Math.min(1,w||0));rap.to=p;wake()},set(...v){v.forEach((x,i)=>O[i].to=Math.max(0,Math.min(1,(+x||0)/100)));O[2].hot=v[2]>100;wake()}}})();
 // Agrandit les anneaux selon la place libre à l'écran (sans jamais faire défiler plus).
 function fit(){
+  PIERRES.wake();
   const m=$("t-macros");if(m.hidden)return;
   const H=m.querySelector(".mh"),T=[...m.querySelectorAll(".mt3 .mc")],all=[H,...T];all.forEach(x=>x.style.removeProperty("--s"));
   const small=innerWidth<360,hh=H.clientHeight,hw=H.clientWidth,t=T[0],th=t.clientHeight,tw=t.clientWidth,txt=t.querySelector(".n").offsetHeight+t.querySelector(".v").offsetHeight;

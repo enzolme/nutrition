@@ -25,3 +25,7 @@ L'ancien format de sauvegarde JSON est aussi accepté.
 La pesée du matin est enregistrée dans la journée (`kg`), une journée exclue porte `nc`.
 Fenêtre de 42 jours. Tendance = médiane des pentes entre toutes les pesées. Maintien = calories moyennes des jours comptés − pente (kg par jour) × 7 700.
 Affiché après 21 jours, 14 pesées et 14 journées d'au moins 2 000 kcal. La journée en cours n'est jamais comptée.
+
+## Pierres de l'onglet Micros
+
+`pierres/*.webp` : une planche de 72 images par nutriment (rotation complète), images créées pour cette app avec Blender.

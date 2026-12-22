@@ -1,5 +1,5 @@
 // Garde l'app utilisable hors connexion, en prenant toujours la dernière version quand il y a du réseau.
-const CACHE = 'nutrition-v25';
+const CACHE = 'nutrition-v26';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './html5-qrcode.min.js'];
 
 self.addEventListener('install', e => {
@@ -20,6 +20,14 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Les pierres de Micros ne changent pas : téléchargées une fois, gardées d'une version à l'autre. Changer le nom du cache si on les refait.
+  if (new URL(req.url).pathname.includes('/pierres/')) {
+    e.respondWith(caches.open('pierres-v1').then(async c => {
+      const old = await c.match(req.url); if (old) return old;
+      const res = await fetch(req.url); if (res.ok) c.put(req.url, res.clone()); return res;
+    }));
+    return;
+  }
   e.respondWith(
     // no-cache : on revérifie auprès du serveur, sinon GitHub laisse servir l'ancienne version 10 minutes.
     fetch(req.url, { cache: 'no-cache' })
