@@ -323,6 +323,7 @@ li+li>.ac{border-top:1px solid #2b2b2f!important}.cv{color:#6d6d70;display:grid;
 
     <h3 class="gh">Mes données</h3>
     <ul class="jl">
+      <li id="wdl" hidden><button class="fr" id="wdo"><span class="ti" style="--c:#f2cd3a"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></span><span class="fx"><b>Widget</b><small id="wds">Fenêtre flottante sur le bureau</small></span><span class="cv"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button></li>
       <li><details class="ac" id="sydet"><summary class="fr"><span class="ti" style="--c:#5aa6f0"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><span class="fx"><b>Synchronisation</b><small id="syst">Mac et téléphone</small></span><span class="cv"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
       <div class="ab">
         <div id="syout"><p>Connecte-toi avec le même compte sur chaque appareil. La première fois, crée ton compte.</p>
@@ -877,7 +878,7 @@ function step(n){id=0;if(!seen())return;if(big)size();
   id=requestAnimationFrame(step)}
 const wake=r=>{if(r)big=true;if(!id&&seen())id=requestAnimationFrame(step)};
 document.addEventListener("visibilitychange",()=>wake());
-return{wake,splash(){eau.m.k=1},bars(w,p){eau.to=Math.max(0,Math.min(1,w||0));rap.to=p;wake()},set(...v){v.forEach((x,i)=>O[i].to=Math.max(0,Math.min(1,(+x||0)/100)));O[2].hot=v[2]>100;wake()}}})();
+return{A,wake,splash(){eau.m.k=1},bars(w,p){eau.to=Math.max(0,Math.min(1,w||0));rap.to=p;wake()},set(...v){v.forEach((x,i)=>O[i].to=Math.max(0,Math.min(1,(+x||0)/100)));O[2].hot=v[2]>100;wake()}}})();
 // Agrandit les anneaux selon la place libre à l'écran (sans jamais faire défiler plus).
 function fit(){
   PIERRES.wake();
@@ -1232,6 +1233,46 @@ $("xbtn").onclick=()=>{
 };
 
 
+/* ---------- Widget : fenêtre flottante (Chrome sur ordinateur), toujours sur la journée en cours ---------- */
+const WIDGET=(()=>{
+  const api=window.documentPictureInPicture;let w=null;
+  const CSS=`*{box-sizing:border-box;margin:0}body{background:#0b0b0c;color:#f4f4f1;font:14px/1.3 Archivo,system-ui,sans-serif;height:100vh;padding:8px;display:grid;grid-template-rows:auto 1fr auto;gap:8px;overflow:hidden;user-select:none;cursor:pointer}
+.c{background:#19191b;border-radius:18px;padding:12px 14px}.g{color:#a9a9a4;font-size:12px;white-space:nowrap}
+.h{display:flex;align-items:center;gap:16px}.h svg{width:98px;flex:none;display:block;transform:rotate(-90deg)}.k{position:relative;flex:none}.k div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.k b{font-size:24px;font-weight:850;font-stretch:80%}
+.m{flex:1;display:grid;gap:7px}.m p{display:flex;justify-content:space-between;font-weight:600}.m b{font-weight:800}
+.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;padding:8px 4px}.r{position:relative;width:min(27vw,calc(100vh - 262px));min-width:64px;aspect-ratio:1;margin:0 auto 4px}.r canvas{width:100%;height:100%;display:block}.r b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:850;font-stretch:80%}.t p{font-weight:650}.t .bad{color:#ff6a5a}
+.e{display:flex;justify-content:space-between;font-weight:650}.b{height:9px;border-radius:5px;background:#2b2b2f;margin-top:7px;overflow:hidden}.b i{display:block;height:100%;border-radius:5px;background:#4a90f0;transition:width .5s}`;
+  const ring=(id,n)=>`<div><div class="r"><canvas id="${id}"></canvas><b id="${id}q"></b></div><p>${n}</p><div class="g" id="${id}v"></div></div>`;
+  const HTML=`<div class="c h"><div class="k"><svg viewBox="0 0 146 146" fill="none" stroke-width="14" stroke-linecap="round"><circle cx="73" cy="73" r="64" stroke="#2b2b2f" id="k0"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#ff5d6c" id="kp"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#f28b3c" id="kc"/><circle cx="73" cy="73" r="64" pathLength="100" stroke="#b9a2ff" id="kf"/></svg><div><b id="tk"></b><span class="g">kcal</span></div></div>
+<div class="m"><p><span style="color:#ff5d6c">Protéines</span><b id="vp"></b></p><p><span style="color:#f28b3c">Glucides</span><b id="vc"></b></p><p><span style="color:#b9a2ff">Lipides</span><b id="vf"></b></p></div></div>
+<div class="c t">${ring("rp","Protéines")}${ring("rk","Potassium")}${ring("rs","Sel")}</div>
+<div class="c"><div class="e"><span>Eau</span><span class="g" id="ev"></span></div><div class="b"><i id="eb"></i></div></div>`;
+  async function open(){
+    if(w){w.close();return}
+    try{w=await api.requestWindow({width:380,height:410})}catch(e){$("wds").textContent="Impossible d'ouvrir le widget ici";return}
+    const D=w.document,q=id=>D.getElementById(id),put=(id,x)=>{const e=q(id);if(e.textContent!==x)e.textContent=x};
+    D.documentElement.lang="fr";D.title="Nutrition";const f=document.querySelector('link[href*="fonts.googleapis.com/css2"]');if(f)D.head.append(D.importNode(f));
+    const st=D.createElement("style");st.textContent=CSS;D.head.append(st);D.body.innerHTML=HTML;
+    const O=[["rp",RONDS.A.faisceau],["rk",RONDS.A.aurore],["rs",RONDS.A.geode]].map(([id,a])=>({e:q(id),c:q(id).getContext("2d"),a,q:0,to:0}));
+    function data(){ // recalcule la journée en cours, même si l'appli affiche un autre jour
+      const d=iso(new Date()),v=get("day-"+d)||{},t=totals([...(v.entries||[]),...supOn(d,v.skip)]),wa=+v.water||0,Q=[t.p/goals.p,t.k/goals.k,t.sel/goals.sel];
+      put("tk",nf(t.kcal));put("vp",nf(t.p)+" g");put("vc",nf(t.c)+" g");put("vf",nf(t.f)+" g");
+      const E=[["kp",t.p*4],["kc",t.c*4],["kf",t.f*9]],es=E.reduce((a,x)=>a+x[1],0);let at=0;
+      for(const[id,x]of E){const s=es?x/es*100:0,o=q(id),one=s>99.5;o.style.opacity=s>0?1:0;o.setAttribute("stroke-dasharray",one?"100 0":Math.max(.01,s-5)+" 100");o.setAttribute("stroke-dashoffset",one?0:-(at+Math.min(2.5,s/2)));at+=s}
+      q("k0").style.opacity=es?0:1;
+      O.forEach((o,i)=>{const x=Q[i]||0;o.to=Math.max(0,Math.min(1,x));o.hot=i===2&&x>1;put(o.e.id+"q",nf(x*100)+"%")});
+      put("rpv",nf(t.p)+" / "+nf(goals.p)+" g");put("rkv",nf(t.k)+" / "+nf(goals.k)+" mg");put("rsv",nf(t.sel,1)+" / max "+nf(goals.sel,1)+" g");q("rsv").className=O[2].hot?"g bad":"g";
+      put("ev",nf(wa)+" / "+nf(goals.w)+" ml");q("eb").style.width=Math.min(100,wa/goals.w*100)+"%"}
+    const W=w,still=W.matchMedia("(prefers-reduced-motion:reduce)");let T=2,last=0;
+    const step=n=>{if(w!==W)return;W.requestAnimationFrame(step);if(n-last<30)return;const dt=Math.min(.1,(n-last)/1000);last=n;if(!still.matches)T+=dt;
+      for(const o of O){o.q=still.matches?o.to:o.q+(o.to-o.q)*(1-Math.exp(-dt*3.4));const z=Math.round(o.e.clientWidth*Math.min(3,W.devicePixelRatio||1));if(!z)continue;if(o.e.width!==z)o.e.width=o.e.height=z;const k=z/100;o.c.setTransform(k,0,0,k,0,0);o.c.clearRect(0,0,100,100);o.a(o.c,T,Math.max(.001,o.q),o.hot)}};
+    D.body.title="Ouvrir Suivi nutrition";D.body.onclick=()=>window.focus(); // un clic ramène l'appli devant
+    data();W.setInterval(data,1000);W.requestAnimationFrame(step);$("wds").textContent="Ouvert · toucher pour fermer";
+    W.addEventListener("pagehide",()=>{w=null;$("wds").textContent="Fenêtre flottante sur le bureau"});
+  }
+  if(api){$("wdl").hidden=false;$("wdo").onclick=open}
+  return{on:()=>!!w}
+})();
 /* ---------- Synchronisation (Supabase) ---------- */
 const SY=(()=>{
   const URL_="https://gwovfllaajfdhvhlmebo.supabase.co",KEY="sb_publishable_R6LCI35pz2_igutOEZ3-Ig_JGvslAkG";
@@ -1288,7 +1329,7 @@ const SY=(()=>{
   $("syout2").onclick=()=>{sess=null;["sess","seen","done","last"].forEach(k=>ls(k,null));ui();msg("Déconnecté. Tes données restent sur cet appareil.")};
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(200)});
   addEventListener("online",()=>schedule(200));
-  setInterval(()=>{if(!document.hidden)schedule(0)},60000);
+  setInterval(()=>{if(!document.hidden||WIDGET.on())schedule(0)},60000);
   return{dirty,dirtyAll,ui,run,start(){ui();if(sess)schedule(100)}};
 })();
 
