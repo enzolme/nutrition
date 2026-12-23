@@ -1204,11 +1204,13 @@ const bmsg=t=>{$("bmsg").textContent=t||""};
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 $("bkx").onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))data[k]=localStorage.getItem(k)}download("suivi-nutrition-sauvegarde-"+iso(new Date())+".json",JSON.stringify({app:"suivi-nutrition",v:1,data}),"application/json");bmsg("Sauvegarde exportée.")};
 $("bki").onclick=()=>$("bkf").click();
+/* Empreinte d'un aliment, sans dépendre de l'ordre des champs (la base les range autrement) */
+const canon=x=>x&&typeof x==="object"?(Array.isArray(x)?"["+x.map(canon).join()+"]":"{"+Object.keys(x).sort().map(k=>k+":"+canon(x[k])).join()+"}"):JSON.stringify(x);
 function importText(txt){
   const o=JSON.parse(txt);if(!o||o.app!=="suivi-nutrition"||!o.data)throw 0;let n=0,days=0;
   for(const k in o.data){if(!k.startsWith(P))continue;
     if(k.startsWith(P+"day-")){const inc=JSON.parse(o.data[k]),cur=get(k.slice(P.length));
-      if(cur&&Array.isArray(cur.entries)&&cur.entries.length){const seen=new Set(cur.entries.map(e=>JSON.stringify(e)));cur.entries.push(...(inc.entries||[]).filter(e=>!seen.has(JSON.stringify(e))));cur.water=Math.max(+cur.water||0,+inc.water||0);if(!cur.kg&&inc.kg)cur.kg=inc.kg;if(inc.nc)cur.nc=true;localStorage.setItem(k,JSON.stringify(cur))}
+      if(cur&&Array.isArray(cur.entries)&&cur.entries.length){const seen=new Set((inc.entries||[]).map(canon)),plus=cur.entries.filter(e=>{const c=canon(e);return!seen.has(c)&&seen.add(c)});cur.entries=[...(inc.entries||[]),...plus];cur.water=Math.max(+cur.water||0,+inc.water||0);if(!cur.kg&&inc.kg)cur.kg=inc.kg;if(inc.nc)cur.nc=true;localStorage.setItem(k,JSON.stringify(cur))}
       else{if(cur&&cur.kg&&!inc.kg)inc.kg=cur.kg;if(cur&&cur.nc)inc.nc=true;localStorage.setItem(k,JSON.stringify(inc))}days++}
     else if(k===P+"foods"){const cur=get("foods"),inc=JSON.parse(o.data[k]),m=new Map();for(const f of[...((inc&&inc.items)||[]),...((cur&&cur.items)||[])])m.set(String(f.n).toLowerCase(),f);localStorage.setItem(k,JSON.stringify({items:[...m.values()].slice(-400)}))}
     else localStorage.setItem(k,o.data[k]);n++}
@@ -1245,7 +1247,7 @@ const SY=(()=>{
   function dirty(k){const d=dirtyMap();d[k]=Date.now();ls("dirty",d);schedule(1500)}
   function dirtyAll(){const d=dirtyMap();for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))d[k]=Date.now()}ls("dirty",d);schedule(500)}
   function schedule(ms){if(!sess)return;clearTimeout(timer);timer=setTimeout(run,ms)}
-  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const seen=new Set(out.entries.map(e=>JSON.stringify(e)));for(const e of(b.entries||[]))if(!seen.has(JSON.stringify(e)))out.entries.push(e);const sk=[...new Set([...(a.skip||[]),...(b.skip||[])])];if(sk.length)out.skip=sk;if(+a.kg||+b.kg)out.kg=+a.kg||+b.kg;if(a.nc||b.nc)out.nc=true;return out}
+  function mergeDay(a,b){const out={entries:[...(a.entries||[])],water:Math.max(+a.water||0,+b.water||0)};const nb=new Map();for(const e of out.entries){const c=canon(e);nb.set(c,(nb.get(c)||0)+1)}for(const e of(b.entries||[])){const c=canon(e),n=nb.get(c)||0;if(n)nb.set(c,n-1);else out.entries.push(e)}const sk=[...new Set([...(a.skip||[]),...(b.skip||[])])];if(sk.length)out.skip=sk;if(+a.kg||+b.kg)out.kg=+a.kg||+b.kg;if(a.nc||b.nc)out.nc=true;return out}
   function mergeFoods(a,b){const m=new Map();for(const f of[...((b&&b.items)||[]),...((a&&a.items)||[])])m.set(String(f.n).toLowerCase(),f);return{items:[...m.values()].slice(-400)}}
   async function run(){
     if(!sess)return;if(busy){again=true;return}busy=true;msg("Synchronisation…");
