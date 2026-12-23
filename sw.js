@@ -1,6 +1,6 @@
 // Garde l'app utilisable hors connexion, en prenant toujours la dernière version quand il y a du réseau.
-const CACHE = 'nutrition-v26';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './html5-qrcode.min.js'];
+const CACHE = 'nutrition-v27';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icone-iphone-2.png', './html5-qrcode.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
